@@ -229,7 +229,7 @@ export const androidDirectDownload: {
   size: "141 MB",
   version: "1.64.0",
   minAndroid: "7.0",
-  sha256: "68201baeb93907e15dafa6546ff847bffd798b6ae011c7822a16a32604c21adb",
+  sha256: "f8e804556f8576ba805333fe3d99b89b160381eab57201148a91de5c779b011e",
 };
 
 // Detail untuk menghubungi tim Loka Kasir (bantuan pemasangan, pertanyaan, dll).
