@@ -1,5 +1,5 @@
 {
-  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat.",
+  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini).",
   "groups": [
     {
       "group": "Pesanan & pembayaran",
@@ -217,6 +217,15 @@
             "Buka Lainnya → Pembelian & Stok → Purchase Order, lalu Tambah.",
             "Pilih tab Produk, tambahkan produk/varian, jumlah, dan satuan belinya (mis. Dus). PO langsung berstatus Dipesan.",
             "Saat barang datang, buka PO itu dan Terima barang: stok outlet bertambah dan harga modal bisa ikut diperbarui."
+          ]
+        },
+        {
+          "title": "Pakai harga lain (Ecer, Reseller)",
+          "since": "1.64.0",
+          "steps": [
+            "Lainnya › Produk → pilih atau tambah produk. Di bagian harga, buka \"Harga lain\" → Tambah harga → isi nama (mis. \"Ecer\") dan harganya → Simpan. Bisa sampai 5 harga. (Khusus toko retail; bisa juga dari dasbor web.)",
+            "Di Kasir, ketuk barangnya: pilih \"Harga utama\" atau salah satu harga lain. Barisnya masuk keranjang dengan nama harganya, mis. \"Gula 1kg (Ecer)\".",
+            "Harga lain tidak tersedia untuk barang bervarian, barang timbang, harga bebas, harga dari ekstra, dan satuan dus/pak. Pindai barcode memakai harga utama."
           ]
         }
       ]
@@ -462,6 +471,58 @@
             "Setiap booking punya link kelola. Pelanggan online menerimanya setelah memesan; untuk booking dari kasir, ketuk Kirim konfirmasi WA di detail booking — link-nya ikut di pesan.",
             "Dari link itu pelanggan melihat jadwalnya, menghubungi toko, memilih jam baru (jam yang penuh terlihat dicoret), atau membatalkan booking yang belum ada DP.",
             "Setiap perubahan mengirim notifikasi ke kasir dan kalender langsung diperbarui. Booking yang sudah ada DP, sudah dibayar, atau terlalu mepet jam main diarahkan untuk menghubungi toko."
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Rental mobil",
+      "guides": [
+        {
+          "title": "Mulai pakai Loka untuk rental mobil",
+          "since": "1.64.0",
+          "steps": [
+            "Pengaturan › Akun & Aplikasi › Profil & Akun › Bidang Usaha → pilih Rental Mobil (usaha berjenis Penyewaan Lapangan). Pendaftar baru: pilih Penyewaan Lapangan, lalu Rental Mobil.",
+            "Bilah bawah berubah menjadi Beranda · Rental Mobil · Riwayat · Pelanggan. Menu jualan (meja, stok, bahan baku) disembunyikan; Kasir dan Produk tetap ada di menu Lainnya untuk penjualan sesekali.",
+            "Buka Rental Mobil → tab Unit → Tambah Unit: nama mobil (mis. \"Avanza Hitam B 1234 XY\"), tarif per hari (24 jam), denda telat per jam, toleransi telat, dan jaminan bawaan. Unit juga bisa diatur dari dasbor web (Pengaturan › Toko › Unit Mobil). (Khusus pemilik/manajer.)"
+          ]
+        },
+        {
+          "title": "Catat sewa baru",
+          "since": "1.64.0",
+          "steps": [
+            "Rental Mobil → Sewa Baru (atau tombol Sewa di kartu unit yang tersedia).",
+            "Pilih unit, jam ambil, dan jam kembali. Harga dihitung per 24 jam sejak jam ambil; sisa jam dibulatkan menjadi satu hari. Unit yang sudah dipesan di jam itu otomatis ditolak.",
+            "Isi nama dan nomor HP penyewa, plat nomor, jenis sewa (lepas kunci/dengan sopir), No. KTP/SIM, dan uang muka (DP) bila ada. DP dicatat ke kasir yang sedang buka."
+          ]
+        },
+        {
+          "title": "Serah terima mobil dan jaminan",
+          "since": "1.64.0",
+          "steps": [
+            "Saat penyewa datang: ketuk Serah Terima di kartu unit atau di kartu \"Hari ini\".",
+            "Isi jaminan (terisi otomatis dari jaminan bawaan unit), KM awal, dan BBM saat berangkat, lalu Serah Terima.",
+            "Jaminan masuk laci sebagai Kas Masuk titipan — tidak dihitung sebagai penjualan. Kasir harus dibuka lebih dulu; bila belum, aplikasi menawarkan Buka Kasir di tempat."
+          ]
+        },
+        {
+          "title": "Pengembalian, denda telat, dan pelunasan",
+          "since": "1.64.0",
+          "steps": [
+            "Saat mobil kembali: ketuk Pengembalian, isi KM akhir, dan tambahkan biaya lain bila ada (BBM, tol, cuci, kerusakan).",
+            "Denda telat dihitung otomatis: setelah lewat toleransi, setiap jam yang dimulai dikenai denda per jam, dan setiap 24 jam telat paling mahal sama dengan tarif satu hari.",
+            "Biarkan \"Kembalikan jaminan sekarang\" menyala untuk mengembalikan jaminan sebagai Kas Keluar. Ringkasan menunjukkan berapa yang diserahkan ke penyewa atau yang masih ditagih bila jaminan dipotong.",
+            "Nota langsung dibuka untuk dibayar. Sewa ber-DP hanya menagih sisanya; denda dan biaya pada sewa ber-DP masuk nota kedua yang bisa ditagih dari sewanya di papan.",
+            "Jaminan bisa juga ditahan dulu (matikan \"Kembalikan jaminan sekarang\") dan dikembalikan kemudian, sebagian atau seluruhnya, dari detail sewa → Kembalikan Jaminan."
+          ]
+        },
+        {
+          "title": "Pantau sewa setiap hari",
+          "since": "1.64.0",
+          "steps": [
+            "Kartu \"Hari ini\" di atas papan (di tablet: panel kanan) berisi mobil yang telat kembali, yang kembali dan diambil hari ini, serta sewa yang belum lunas atau jaminannya masih ditahan — masing-masing dengan tombol langsung.",
+            "Kartu unit menunjukkan keadaannya (Tersedia, Dipesan, Disewa, Telat), penyewa dan sisa waktu sewa, serta ketersediaan 7 hari ke depan. Gunakan kolom cari dan pil keadaan untuk menyaring.",
+            "Beranda menampilkan petak Rental Mobil: jumlah mobil yang sedang disewa dan yang telat."
           ]
         }
       ]
