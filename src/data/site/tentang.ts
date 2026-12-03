@@ -22,7 +22,7 @@ const id = {
     transactions: 'transaksi tercatat',
     setupTitle: 'Online',
     setup: 'bantuan setup lewat WhatsApp',
-    platformsTitle: 'Android & Windows',
+    platformsTitle: 'Android, iOS & Windows',
     platforms: 'plus Web Admin untuk pemilik',
   },
   contact: {

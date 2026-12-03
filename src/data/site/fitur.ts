@@ -11,7 +11,7 @@ const fitur = {
     title: 'Semua fitur Loka Kasir',
     desc: 'Dari meja kasir sampai laporan pemilik. Fitur bertanda Pro tersedia di paket Pro dan bisa dicoba gratis 14 hari.',
     jumpLabel: 'Lompat ke kategori',
-    platformNote: 'Kasir tersedia di Android dan Windows. Pemilik mengatur semuanya lewat Web Admin di browser, tanpa instal apa pun.',
+    platformNote: 'Kasir tersedia di Android, iPhone/iPad, dan Windows. Pemilik mengatur semuanya lewat Web Admin di browser, tanpa instal apa pun.',
     platformLink: 'Lihat Web Admin',
     videosEyebrow: 'Fitur unggulan',
     videosTitle: 'Lihat langsung cara kerjanya',

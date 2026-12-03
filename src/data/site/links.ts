@@ -1,4 +1,4 @@
-import { getAppDownload, getSignUp, getSupport, getWindowsDownload, getCta } from '@/data/cta';
+import { getAppDownload, getIosDownload, getSignUp, getSupport, getWindowsDownload, getCta } from '@/data/cta';
 import { siteDetails } from '@/data/siteDetails';
 import { localePath, type Locale } from '@/data/localized';
 import { ACCOUNTING_APP_URL } from '@/data/site/accounting';
@@ -9,7 +9,7 @@ export const PANDUAN_PDF = '/downloads/panduan-loka-kasir.pdf';
 /**
  * Semua alamat yang dipakai desain 2026 di satu tempat.
  *
- * Alamat luar (daftar, Play Store, Microsoft Store, WhatsApp) tetap diambil dari
+ * Alamat luar (daftar, Play Store, App Store, Microsoft Store, WhatsApp) tetap diambil dari
  * `data/cta.ts` supaya tidak ada dua salinan URL yang bisa berbeda.
  */
 export function siteLinks(locale: Locale) {
@@ -38,6 +38,7 @@ export function siteLinks(locale: Locale) {
     register: getSignUp(locale).url,
     login: getCta(locale).dashboardUrl,
     playStore: getAppDownload(locale).url,
+    appStore: getIosDownload(locale).url,
     windowsStore: getWindowsDownload(locale).url,
     email: `mailto:${support.email}`,
     instagram: `https://instagram.com/${support.instagram}`,

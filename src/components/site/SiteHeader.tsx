@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { ArrowRight, ChevronDown, ChevronRight, FileText, Menu, X } from 'lucide-react';
-import { FaAndroid, FaGooglePlay, FaWindows } from 'react-icons/fa';
+import { FaAndroid, FaApple, FaGooglePlay, FaWindows } from 'react-icons/fa';
 
 import { siteLinks } from '@/data/site/links';
 import type { Locale } from '@/data/localized';
@@ -52,6 +52,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   ];
   const downloads = [
     { icon: <FaGooglePlay size={20} />, title: 'Google Play', sub: 'HP & tablet Android', href: links.playStore, platform: 'android' as const },
+    { icon: <FaApple size={20} />, title: 'App Store', sub: 'iPhone & iPad', href: links.appStore, platform: 'ios' as const },
     { icon: <FaWindows size={20} />, title: 'Windows', sub: 'PC & laptop kasir', href: links.downloadWindows, platform: 'windows' as const },
     { icon: <FaAndroid size={20} />, title: 'File APK', sub: 'Perangkat POS tanpa Play Store', href: links.downloadAndroid, platform: 'android-apk' as const },
   ];

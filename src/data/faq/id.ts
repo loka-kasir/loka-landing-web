@@ -11,7 +11,7 @@ export const faqsId: IFAQ[] = [
     answer:
       `Pendaftaran bisa dilakukan lewat dua jalur, dan hasilnya sama — akun yang sama bisa dipakai di mana pun:
 • Lewat browser — buka ${siteDetails.dashboardUrl}/register dari laptop atau HP, tanpa memasang apa pun
-• Lewat aplikasi — pasang dulu dari Google Play (Android) atau Microsoft Store (Windows), lalu daftar di dalamnya
+• Lewat aplikasi — pasang dulu dari Google Play (Android), App Store (iPhone/iPad), atau Microsoft Store (Windows), lalu daftar di dalamnya
 
 Isinya sama: data akun Owner, jenis bisnis Anda (FNB, Retail, atau Jasa), dan outlet pertama. Kode verifikasi dikirim ke email. Setelah itu Anda mendapat 14 hari pertama gratis dengan akses penuh — tanpa komitmen.
 
@@ -581,13 +581,14 @@ Satu-satunya biaya tambahan yang mungkin berlaku adalah outlet tambahan pada pak
     category: "Teknis & Langganan",
     question: "Di perangkat apa saja App Kasir bisa dijalankan?",
     answer:
-      `App Kasir bisa diunduh gratis untuk dua platform, lewat tombol "Download Aplikasi" di situs ini:
+      `App Kasir bisa diunduh gratis untuk tiga platform, lewat tombol "Download Aplikasi" di situs ini:
 - Android (smartphone & tablet) — dari Google Play Store
+- iPhone & iPad (iOS/iPadOS 15 ke atas) — dari App Store
 - Windows 10/11 (PC & laptop) — dari Microsoft Store
 
 Web Admin dapat diakses dari browser apa pun (Chrome, Safari, Firefox, Edge) di PC, laptop, atau tablet.
 
-Untuk performa terbaik di App Kasir, disarankan menggunakan perangkat Android 8+ dengan RAM minimal 3 GB, atau PC/laptop Windows 10 versi 1809 ke atas.
+Untuk performa terbaik di App Kasir, disarankan menggunakan perangkat Android 8+ dengan RAM minimal 3 GB, iPhone/iPad dengan iOS 15 ke atas, atau PC/laptop Windows 10 versi 1809 ke atas.
 
 Versi Windows-nya ringan: file unduhannya hanya sekitar 30 MB dan pemakaian RAM-nya sekitar 200 MB saat dipakai, jadi PC atau laptop lama dengan RAM 2 GB pun masih nyaman.`,
   },

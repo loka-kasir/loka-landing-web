@@ -39,7 +39,7 @@ export const plans = {
 };
 
 export type DownloadOption = {
-  key: 'play' | 'windows' | 'apk';
+  key: 'play' | 'ios' | 'windows' | 'apk';
   title: string;
   desc: string;
   specs: string[];
@@ -50,6 +50,7 @@ export type DownloadOption = {
 export function getDownloadOptions(): DownloadOption[] {
   return [
     { key: 'play', title: 'Google Play', desc: 'Untuk HP dan tablet Android. Update otomatis lewat Play Store.', specs: ['Android 8 ke atas', 'RAM 3GB atau lebih disarankan'], cta: 'Download di Google Play', primary: true },
+    { key: 'ios', title: 'App Store', desc: 'Untuk iPhone dan iPad. Update otomatis lewat App Store.', specs: ['iOS / iPadOS 15 ke atas', 'iPhone dan iPad'], cta: 'Download di App Store', primary: true },
     { key: 'windows', title: 'Windows', desc: 'Untuk PC atau laptop kasir. Ringan, jalan di komputer lama sekalipun.', specs: ['Windows 10 (1809) atau 11', windowsDirectDownload ? `Ukuran unduhan ${windowsDirectDownload.size}` : 'Tersedia di Microsoft Store'], cta: 'Download untuk Windows' },
     { key: 'apk', title: 'File APK', desc: 'Untuk perangkat Android tanpa Play Store, seperti mesin POS.', specs: [androidDirectDownload ? `Android ${androidDirectDownload.minAndroid} ke atas` : 'Pasang manual dari file APK', 'Izinkan instalasi dari sumber lain'], cta: 'Download APK' },
   ];

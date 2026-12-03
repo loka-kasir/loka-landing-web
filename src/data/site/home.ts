@@ -8,7 +8,7 @@ import { pick, type Locale } from '@/data/localized';
  */
 const id = {
   hero: {
-    eyebrow: 'Loka Kasir / Android & Windows',
+    eyebrow: 'Loka Kasir / Android, iOS & Windows',
     titleA: 'Aplikasi kasir untuk',
     titleB: 'jualan sehari-hari.',
     desc: 'Layani pembeli dan cetak struk dari HP, tablet, atau PC yang sudah Anda punya. Pantau penjualan tiap outlet lewat Web Admin.',

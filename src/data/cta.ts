@@ -120,19 +120,19 @@ export const supportDetails = {
 const appDownloadByLocale: Record<Locale, { label: string; note: string }> = {
   id: {
     label: "Download di Google Play",
-    note: "Android & Windows · Gratis 14 hari pertama · Login dengan akun yang sama",
+    note: "Android, iPhone/iPad & Windows · Gratis 14 hari pertama · Login dengan akun yang sama",
   },
   en: {
     label: "Get it on Google Play",
-    note: "Android & Windows · 14 days free · Same account on every device",
+    note: "Android, iPhone/iPad & Windows · 14 days free · Same account on every device",
   },
   ms: {
     label: "Dapatkan di Google Play",
-    note: "Android & Windows · 14 hari percuma · Akaun sama pada semua peranti",
+    note: "Android, iPhone/iPad & Windows · 14 hari percuma · Akaun sama pada semua peranti",
   },
   ja: {
     label: "Google Play で入手",
-    note: "Android・Windows対応 · 14日間無料 · どの端末でも同じアカウント",
+    note: "Android・iPhone/iPad・Windows対応 · 14日間無料 · どの端末でも同じアカウント",
   },
 };
 
@@ -146,6 +146,22 @@ export const appDownloadDetails = {
   url: "https://play.google.com/store/apps/details?id=id.lokakasir.app",
   ...appDownloadByLocale.id,
 };
+
+// Versi iPhone & iPad, rilis di Apple App Store (iOS/iPadOS 15+). Versi Mac
+// (Mac App Store) belum ditampilkan sampai lolos review.
+const iosByLocale: Record<Locale, { label: string; note: string }> = {
+  id: { label: "Download di App Store", note: "iPhone & iPad · iOS 15 ke atas · Update otomatis lewat App Store" },
+  en: { label: "Download on the App Store", note: "iPhone & iPad · iOS 15 or later · Updates through the App Store" },
+  ms: { label: "Muat turun di App Store", note: "iPhone & iPad · iOS 15 ke atas · Dikemas kini melalui App Store" },
+  ja: { label: "App Store からダウンロード", note: "iPhone・iPad 対応 · iOS 15 以降 · 更新は App Store 経由" },
+};
+
+export const APP_STORE_URL = "https://apps.apple.com/app/id6840350923";
+
+export const getIosDownload = (locale: Locale) => ({
+  url: APP_STORE_URL,
+  ...pick(iosByLocale, locale),
+});
 
 // Versi desktop Loka Kasir untuk PC/laptop Windows, dirilis lewat Microsoft
 // Store sehingga pemasangan dan pembaruannya ditangani Store (tanpa installer

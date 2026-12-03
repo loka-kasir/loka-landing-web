@@ -68,9 +68,9 @@ function buildGuides(locale: Locale): Guide[] {
       youtubeId: undefined,
       image: { src: '/images/site/app-beranda.webp', alt: 'Beranda aplikasi Loka Kasir setelah login' },
       intro:
-        'Satu akun Loka dipakai di aplikasi kasir (Android dan Windows) maupun Web Admin. Akun dibuat sekali saat mendaftar, lewat browser atau dari dalam aplikasi.',
+        'Satu akun Loka dipakai di aplikasi kasir (Android, iPhone/iPad, dan Windows) maupun Web Admin. Akun dibuat sekali saat mendaftar, lewat browser atau dari dalam aplikasi.',
       steps: [
-        { title: 'Buka aplikasi Loka Kasir', body: 'Pasang dari Google Play (Android) atau Microsoft Store (Windows), lalu buka aplikasinya di perangkat toko.' },
+        { title: 'Buka aplikasi Loka Kasir', body: 'Pasang dari Google Play (Android), App Store (iPhone/iPad), atau Microsoft Store (Windows), lalu buka aplikasinya di perangkat toko.' },
         { title: 'Masukkan email atau username dan password', body: 'Gunakan data akun yang Anda pakai saat mendaftar, lalu ketuk Masuk.' },
         { title: 'Pilih outlet', body: 'Kalau usaha Anda punya lebih dari satu cabang, pilih outlet tempat Anda bekerja hari ini.' },
         { title: 'Masuk ke beranda', body: 'Data toko tersinkron, lalu Anda sampai di beranda dan siap membuka kasir.' },

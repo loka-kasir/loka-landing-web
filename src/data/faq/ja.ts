@@ -18,7 +18,7 @@ export const faqsJa: IFAQ[] = [
     answer:
       `入口は2つありますが、行き着く先は同じです。どちらで作っても、同じアカウントがどの端末でも使えます。
 • ブラウザから — パソコンでもスマホでも、${siteDetails.dashboardUrl}/register を開くだけ。インストールは不要です
-• アプリから — Google Play（Android）または Microsoft Store（Windows）から入れて、その中で登録します
+• アプリから — Google Play（Android）、App Store（iPhone・iPad）、または Microsoft Store（Windows）から入れて、その中で登録します
 
 どちらもオーナー情報、業種（飲食・小売・サービス）、最初の店舗を入力します。確認コードがメールに届きます。そのあとは14日間、すべての機能を無料でお使いいただけます。契約の縛りはありません。
 
@@ -485,11 +485,12 @@ PDF出力は現在開発中です。`,
     answer:
       `2つのプラットフォームで、無料でダウンロードできます：
 - Android のスマホ・タブレット（Google Play）
+- iPhone・iPad（iOS / iPadOS 15 以降、App Store）
 - Windows 10 / 11 のPC・ノートPC（Microsoft Store）
 
 管理画面は Chrome、Safari、Firefox、Edge など、どのブラウザからでもお使いいただけます。
 
-快適にお使いいただく目安は、Android 8以降・メモリ3GB以上、または Windows 10 バージョン1809以降です。Windows版は意図的に軽く作ってあり、ダウンロードは約30MB、使用中のメモリも約200MBなので、メモリ2GBの古いノートPCでも動きます。`,
+快適にお使いいただく目安は、Android 8以降・メモリ3GB以上、iOS 15 以降の iPhone・iPad、または Windows 10 バージョン1809以降です。Windows版は意図的に軽く作ってあり、ダウンロードは約30MB、使用中のメモリも約200MBなので、メモリ2GBの古いノートPCでも動きます。`,
   },
   {
     category: "技術とプラン",

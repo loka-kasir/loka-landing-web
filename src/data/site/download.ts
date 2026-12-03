@@ -11,9 +11,9 @@ import { pick, type Locale } from '@/data/localized';
 const id = {
   crumbs: { home: 'Beranda', download: 'Download', windows: 'Windows', android: 'File APK' },
   hub: {
-    metaTitle: 'Download Aplikasi Kasir untuk Android & Windows',
+    metaTitle: 'Download Aplikasi Kasir untuk Android, iPhone/iPad & Windows',
     metaDescription:
-      'Download Loka Kasir untuk HP dan tablet Android (Google Play), PC atau laptop Windows, dan file APK untuk mesin POS tanpa Play Store. Satu akun untuk semua perangkat. Gratis 14 hari pertama.',
+      'Download Loka Kasir untuk HP dan tablet Android (Google Play), iPhone dan iPad (App Store), PC atau laptop Windows, dan file APK untuk mesin POS tanpa Play Store. Satu akun untuk semua perangkat. Gratis 14 hari pertama.',
     title: 'Download aplikasi Loka Kasir',
     desc: 'Pilih sesuai perangkat kasir Anda. Satu akun bisa dipakai di HP, tablet, komputer, dan mesin POS.',
     howToTitle: 'Cara memasang',

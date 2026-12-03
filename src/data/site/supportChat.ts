@@ -200,8 +200,8 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       },
       download: {
         label: 'Unduh aplikasi',
-        matches: /\b(?:unduh|download|instal|install)(?:nya)?\b(?!\s+(?:laporan|struk|data|csv|excel|pdf|nota|template|panduan|buku|driver|printer|file|invoice|faktur))|\b(?:pasang aplikasi|apk|play ?store|google play|microsoft store)\b|^(?:android|windows)[?!.\s]*$/u,
-        answer: 'Loka Kasir tersedia untuk Android dan Windows. Pilih versi yang sesuai dengan perangkat Anda di halaman unduhan.',
+        matches: /\b(?:unduh|download|instal|install)(?:nya)?\b(?!\s+(?:laporan|struk|data|csv|excel|pdf|nota|template|panduan|buku|driver|printer|file|invoice|faktur))|\b(?:pasang aplikasi|apk|play ?store|app ?store|google play|microsoft store)\b|^(?:android|windows|iphone|ipad|ios)[?!.\s]*$/u,
+        answer: 'Loka Kasir tersedia untuk Android, iPhone/iPad, dan Windows. Pilih versi yang sesuai dengan perangkat Anda di halaman unduhan.',
         action: 'Pilih unduhan',
       },
       offline: {
@@ -289,8 +289,8 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       },
       download: {
         label: 'Download',
-        matches: /\b(?:download|install|apk|android|windows)\b/u,
-        answer: 'Loka Kasir is available for Android and Windows. Visit the downloads page to pick the version for your device.',
+        matches: /\b(?:download|install|apk|android|windows|iphone|ipad|app ?store)\b/u,
+        answer: 'Loka Kasir is available for Android, iPhone/iPad, and Windows. Visit the downloads page to pick the version for your device.',
         action: 'View downloads',
       },
       offline: {
@@ -370,8 +370,8 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       },
       download: {
         label: 'Muat turun',
-        matches: /\b(?:muat turun|download|pasang aplikasi|apk|android|windows)\b/u,
-        answer: 'Loka Kasir tersedia untuk Android dan Windows. Pilih versi yang sesuai dengan peranti anda di halaman muat turun.',
+        matches: /\b(?:muat turun|download|pasang aplikasi|apk|android|windows|iphone|ipad|app ?store)\b/u,
+        answer: 'Loka Kasir tersedia untuk Android, iPhone/iPad, dan Windows. Pilih versi yang sesuai dengan peranti anda di halaman muat turun.',
         action: 'Lihat muat turun',
       },
       offline: {
@@ -450,8 +450,8 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       },
       download: {
         label: 'ダウンロード',
-        matches: /ダウンロード|インストール|android|windows|apk/u,
-        answer: 'Loka KasirはAndroidとWindowsに対応しています。ダウンロードページで、お使いの端末に合った版をお選びください。',
+        matches: /ダウンロード|インストール|android|windows|apk|iphone|ipad|app ?store/u,
+        answer: 'Loka KasirはAndroid・iPhone/iPad・Windowsに対応しています。ダウンロードページで、お使いの端末に合った版をお選びください。',
         action: 'ダウンロードページを開く',
       },
       offline: {

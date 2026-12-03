@@ -12,7 +12,7 @@ export const faqsMs: IFAQ[] = [
     answer:
       `Ada dua jalan masuk, dan kedua-duanya berakhir di tempat yang sama — satu akaun yang boleh digunakan di mana-mana:
 • Melalui pelayar — buka ${siteDetails.dashboardUrl}/register daripada komputer riba atau telefon, tanpa memasang apa-apa
-• Melalui aplikasi — pasang daripada Google Play (Android) atau Microsoft Store (Windows), kemudian daftar di dalamnya
+• Melalui aplikasi — pasang daripada Google Play (Android), App Store (iPhone/iPad), atau Microsoft Store (Windows), kemudian daftar di dalamnya
 
 Kedua-duanya meminta maklumat pemilik, jenis perniagaan anda (makanan, runcit, atau perkhidmatan), dan cawangan pertama. Kod pengesahan dihantar ke e-mel anda. Selepas itu anda mendapat 14 hari percuma dengan semua ciri terbuka — tanpa kad, tanpa komitmen.
 
@@ -477,13 +477,14 @@ Satu-satunya tambahan ialah cawangan tambahan pada Pro, dikenakan bagi setiap ca
     category: "Teknikal & Pelan",
     question: "Aplikasi kaunter boleh berjalan pada peranti apa?",
     answer:
-      `Ia boleh dimuat turun secara percuma pada dua platform:
+      `Ia boleh dimuat turun secara percuma pada tiga platform:
 - Telefon dan tablet Android, daripada Google Play
+- iPhone dan iPad (iOS/iPadOS 15 ke atas), daripada App Store
 - PC dan komputer riba Windows 10 dan 11, daripada Microsoft Store
 
 Web Admin berjalan dalam mana-mana pelayar — Chrome, Safari, Firefox, Edge — pada PC, komputer riba, atau tablet.
 
-Untuk pengalaman yang selesa: Android 8 ke atas dengan RAM 3 GB, atau Windows 10 versi 1809 ke atas. Binaan Windows sengaja kecil: muat turun kira-kira 30 MB dan penggunaan memori kira-kira 200 MB, jadi komputer riba lama dengan 2 GB pun masih boleh.`,
+Untuk pengalaman yang selesa: Android 8 ke atas dengan RAM 3 GB, iPhone/iPad dengan iOS 15 ke atas, atau Windows 10 versi 1809 ke atas. Binaan Windows sengaja kecil: muat turun kira-kira 30 MB dan penggunaan memori kira-kira 200 MB, jadi komputer riba lama dengan 2 GB pun masih boleh.`,
   },
   {
     category: "Teknikal & Pelan",

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import clsx from 'clsx';
 import { ChartColumn, Download, Globe, HeartHandshake, Minus, Package, Plus, Quote, ShoppingCart, TriangleAlert, Users, Utensils } from 'lucide-react';
-import { FaAndroid, FaGooglePlay, FaWindows } from 'react-icons/fa';
+import { FaAndroid, FaApple, FaGooglePlay, FaWindows } from 'react-icons/fa';
 import type { ReactNode } from 'react';
 
 import { siteLinks } from '@/data/site/links';
@@ -22,14 +22,14 @@ export const featureIcon = (name: FeatureCategory['icon'], size = 22): ReactNode
   })[name];
 
 const downloadIcon = (key: DownloadOption['key'], size = 30) =>
-  key === 'play' ? <FaGooglePlay size={size - 4} /> : key === 'windows' ? <FaWindows size={size - 4} /> : <FaAndroid size={size} />;
+  key === 'play' ? <FaGooglePlay size={size - 4} /> : key === 'ios' ? <FaApple size={size} /> : key === 'windows' ? <FaWindows size={size - 4} /> : <FaAndroid size={size} />;
 
-/** Tiga kartu unduhan: Google Play, Windows, APK. */
+/** Empat kartu unduhan: Google Play, App Store, Windows, APK. */
 export function DownloadCards({ locale, bordered }: { locale: Locale; bordered?: boolean }) {
   const l = siteLinks(locale);
-  const hrefs = { play: l.playStore, windows: l.downloadWindows, apk: l.downloadAndroid };
+  const hrefs = { play: l.playStore, ios: l.appStore, windows: l.downloadWindows, apk: l.downloadAndroid };
   return (
-    <div className="grid gap-4 md:grid-cols-3 md:gap-6">
+    <div className="grid gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-4">
       {getDownloadOptions().map(d => (
         <div key={d.key} className={clsx('flex flex-col gap-5 rounded-2xl bg-white p-6 shadow-[0_24px_48px_-28px_rgba(8,30,90,0.45)] md:rounded-[20px] md:p-8', bordered && 'border border-line')}>
           <IconTile size="lg">{downloadIcon(d.key)}</IconTile>

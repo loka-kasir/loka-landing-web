@@ -17,7 +17,7 @@ export const faqsEn: IFAQ[] = [
     answer:
       `There are two ways in, and they end up in the same place — one account that works everywhere:
 • In a browser — open ${siteDetails.dashboardUrl}/register from a laptop or phone, with nothing to install
-• In the app — install from Google Play (Android) or the Microsoft Store (Windows) and sign up inside it
+• In the app — install from Google Play (Android), the App Store (iPhone/iPad), or the Microsoft Store (Windows) and sign up inside it
 
 Either way you'll enter your owner details, your type of business (food, retail, or services), and your first outlet. A verification code goes to your email. After that you have 14 free days with everything unlocked — no commitment.
 
@@ -492,13 +492,14 @@ The only thing that can be added is extra outlets on Pro, charged per outlet fro
     category: "Technical & Plans",
     question: "What devices does the register app run on?",
     answer:
-      `It's a free download on two platforms:
+      `It's a free download on three platforms:
 - Android phones and tablets, from Google Play
+- iPhone and iPad (iOS/iPadOS 15 or later), from the App Store
 - Windows 10 and 11 PCs and laptops, from the Microsoft Store
 
 Web Admin runs in any browser — Chrome, Safari, Firefox, Edge — on a PC, laptop, or tablet.
 
-For a comfortable experience, Android 8 or newer with 3 GB of RAM, or Windows 10 version 1809 or newer. The Windows build is deliberately small: about a 30 MB download and roughly 200 MB of memory in use, so an older laptop with 2 GB still copes.`,
+For a comfortable experience, Android 8 or newer with 3 GB of RAM, an iPhone or iPad on iOS 15 or later, or Windows 10 version 1809 or newer. The Windows build is deliberately small: about a 30 MB download and roughly 200 MB of memory in use, so an older laptop with 2 GB still copes.`,
   },
   {
     category: "Technical & Plans",
