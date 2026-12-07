@@ -29,7 +29,7 @@ export type BusinessPage = {
   faq: string[];
 };
 
-export const BUSINESS_SLUGS = ['kafe', 'resto', 'toko', 'warung'] as const;
+export const BUSINESS_SLUGS = ['kafe', 'resto', 'toko', 'warung', 'gym', 'renang', 'rental-mobil'] as const;
 export type BusinessSlug = (typeof BUSINESS_SLUGS)[number];
 
 const id: Record<BusinessSlug, BusinessPage> = {
@@ -162,6 +162,105 @@ const id: Record<BusinessSlug, BusinessPage> = {
     faq: [
       'Apakah ada masa percobaan gratis?',
       'Bagaimana jika koneksi internet terputus saat transaksi?',
+      'Di perangkat apa saja App Kasir bisa dijalankan?',
+    ],
+  },
+  gym: {
+    slug: 'gym',
+    name: 'Gym & Fitness',
+    short: 'gym',
+    metaTitle: 'Aplikasi Member Gym & Kasir Fitness Center',
+    metaDescription: 'Paket member, check-in QR, kelas grup, coach & honor per sesi, sampai perpanjang online lewat QRIS. Kelola gym dari HP atau tablet dengan Loka Kasir.',
+    h1: 'Aplikasi kasir & member untuk gym',
+    sub: 'Masa aktif dan kuota kunjungan terhitung sendiri. Member check-in dengan QR, coach melihat jadwal dan honornya, Anda melihat semuanya dari satu aplikasi.',
+    image: '/images/site/usaha-gym.webp',
+    imageAlt: 'Layar Rekap Coach Loka Kasir dengan jumlah pertemuan dan honor coach',
+    screenshot: '/images/site/app-gym.webp',
+    screenshotAlt: 'Rekap Coach di tablet: pertemuan, murid aktif, dan honor tiap coach',
+    painTitle: 'Member habis masa aktif tanpa ketahuan, honor coach dihitung manual',
+    pains: [
+      { before: 'Masa aktif member dicatat di buku, banyak yang lewat tanpa diperpanjang.', after: 'Masa aktif dan sisa kunjungan terhitung otomatis, member hampir habis tampil di daftar.' },
+      { before: 'Penjaga meja harus mencari nama member satu per satu saat datang.', after: 'Member cukup scan QR kartu atau QR di pintu masuk.' },
+      { before: 'Honor coach dihitung dari catatan absen yang tercecer.', after: 'Rekap coach menghitung pertemuan dan honor per sesi atau per kelas.' },
+    ],
+    featTitle: 'Dibuat untuk alur gym',
+    feats: [
+      { icon: 'user', title: 'Paket & masa aktif member', desc: 'Harian, bulanan, atau kuota kunjungan. Cuti dan tambah hari tercatat.', pro: true },
+      { icon: 'qr', title: 'Check-in QR', desc: 'Scan kartu member atau QR di pintu; kunjungan dobel tidak memotong kuota.', pro: true },
+      { icon: 'clock', title: 'Kelas grup & coach', desc: 'Jadwal kelas dengan kuota, plus coach pribadi per member.', pro: true },
+      { icon: 'wallet', title: 'Honor coach', desc: 'Tarif per sesi atau per kelas, langsung masuk ke slip gaji.', pro: true },
+    ],
+    planTitle: 'Pro, Rp59.000/bulan',
+    planNote: 'Member gym, check-in QR, kelas, dan honor coach ada di paket Pro. Coba gratis 14 hari dulu.',
+    faq: [
+      'Bagaimana Loka Kasir membantu gym mengelola member?',
+      'Apakah ada masa percobaan gratis?',
+      'Di perangkat apa saja App Kasir bisa dijalankan?',
+    ],
+  },
+  renang: {
+    slug: 'renang',
+    name: 'Kursus Renang & Kolam',
+    short: 'kursus renang',
+    metaTitle: 'Aplikasi Kursus Renang: Daftar Online, Absen Coach & Rapor Latihan',
+    metaDescription: 'Orang tua daftar online dan bayar QRIS atau transfer, dapat QR absen dan QR data siswa. Coach absen, scan murid, dan menulis catatan latihan. Coba Loka Kasir gratis 14 hari.',
+    h1: 'Aplikasi untuk kursus renang & kolam',
+    sub: 'Dari pendaftaran online sampai rapor latihan untuk orang tua. Coach memegang jadwal, absen murid, dan catatan latihan langsung dari HP-nya.',
+    image: '/images/site/usaha-renang.webp',
+    imageAlt: 'Daftar murid kursus renang di Loka Kasir lengkap dengan paket dan coach',
+    screenshot: '/images/site/app-renang.webp',
+    screenshotAlt: 'Menu Murid Renang di tablet: paket, masa aktif, coach, dan pertemuan terakhir',
+    painTitle: 'Pendaftaran lewat chat, absen di kertas, orang tua bertanya terus',
+    pains: [
+      { before: 'Orang tua mendaftar lewat chat; data, paket, dan bukti transfer tercecer.', after: 'Halaman daftar online: isi data siswa, pilih paket & coach, bayar QRIS atau transfer.' },
+      { before: 'Absen murid ditulis di kertas, sisa pertemuan sering selisih.', after: 'Coach scan QR murid; pertemuan terpotong sekali, scan dobel tidak dihitung.' },
+      { before: 'Orang tua tidak tahu perkembangan anaknya.', after: 'Catatan latihan dari coach tampil di halaman data siswa, seperti rapor.' },
+    ],
+    featTitle: 'Dibuat untuk alur kursus renang',
+    feats: [
+      { icon: 'qr', title: 'Daftar online + 2 QR', desc: 'QR absen yang bisa dicetak, dan QR data siswa untuk orang tua.', pro: true },
+      { icon: 'user', title: 'Aplikasi Coach', desc: 'Murid, jadwal klub & private, absen diri, scan murid, dan gaji saya.', pro: true },
+      { icon: 'notebook', title: 'Catatan latihan', desc: 'Coach menulis hasil latihan tiap sesi; orang tua membacanya.', pro: true },
+      { icon: 'clock', title: 'Jadwal private', desc: 'Hari & jam tetap tiap minggu tampil di jadwal coach dan halaman orang tua.', pro: true },
+    ],
+    planTitle: 'Pro, Rp59.000/bulan',
+    planNote: 'Daftar online, aplikasi coach, dan catatan latihan ada di paket Pro. Coba gratis 14 hari dulu.',
+    faq: [
+      'Apakah Loka Kasir bisa dipakai untuk kursus renang?',
+      'Apakah ada masa percobaan gratis?',
+      'Di perangkat apa saja App Kasir bisa dijalankan?',
+    ],
+  },
+  'rental-mobil': {
+    slug: 'rental-mobil',
+    name: 'Rental Mobil & Travel',
+    short: 'rental mobil',
+    metaTitle: 'Aplikasi Rental Mobil & Travel: Papan Unit, Serah Terima, Jaminan',
+    metaDescription: 'Papan unit 7 hari, sewa dengan atau tanpa sopir, foto kondisi saat serah terima & kembali, jaminan, dan denda telat. Kelola rental mobil dengan Loka Kasir.',
+    h1: 'Aplikasi untuk rental mobil & travel',
+    sub: 'Lihat unit mana yang tersedia minggu ini, catat serah terima dengan foto, dan tagih denda telat serta biaya tambahan di nota yang sama.',
+    image: '/images/site/usaha-rental-mobil.webp',
+    imageAlt: 'Papan unit Rental Mobil di Loka Kasir dengan ketersediaan 7 hari',
+    screenshot: '/images/site/app-rental-mobil.webp',
+    screenshotAlt: 'Menu Rental Mobil di tablet: unit tersedia, tarif per hari, dan jadwal hari ini',
+    painTitle: 'Jadwal unit bentrok, kondisi mobil diperdebatkan saat kembali',
+    pains: [
+      { before: 'Jadwal sewa dicatat di grup chat, unit yang sama terpesan dua kali.', after: 'Papan unit menampilkan ketersediaan 7 hari ke depan per mobil.' },
+      { before: 'Lecet dan sisa BBM diperdebatkan saat mobil kembali.', after: 'Foto kondisi bodi, interior, dan dasbor saat berangkat dan kembali, untuk dibandingkan.' },
+      { before: 'Jaminan dan denda telat dihitung manual.', after: 'Jaminan ditahan, denda telat per jam dengan toleransi, biaya tambahan masuk nota.' },
+    ],
+    featTitle: 'Dibuat untuk alur rental mobil',
+    feats: [
+      { icon: 'truck', title: 'Papan unit 7 hari', desc: 'Unit tersedia, disewa, atau telat — sekali lihat.' },
+      { icon: 'user', title: 'Dengan atau tanpa sopir', desc: 'Tarif sopir per hari ikut masuk total sewa.' },
+      { icon: 'receipt', title: 'Serah terima berfoto', desc: 'Foto kondisi saat berangkat dan kembali tersimpan di sewa itu.' },
+      { icon: 'wallet', title: 'Jaminan & denda telat', desc: 'Jaminan dikembalikan atau dipotong, denda telat otomatis.' },
+    ],
+    planTitle: 'Coba gratis 14 hari, lalu Rp59.000/bulan',
+    planNote: 'Semua fitur Pro terbuka selama 14 hari. Setelah itu pilih paket langganan untuk terus berjalan — data tetap aman.',
+    faq: [
+      'Bagaimana mengelola usaha rental mobil di Loka Kasir?',
+      'Apakah ada masa percobaan gratis?',
       'Di perangkat apa saja App Kasir bisa dijalankan?',
     ],
   },

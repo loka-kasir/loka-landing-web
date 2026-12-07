@@ -1,5 +1,5 @@
 {
-  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini). Ditambah: panduan 1.64.0 'Gaji per jam sesuai jadwal' (coach).",
+  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini). Ditambah: panduan 1.64.0 'Gaji per jam sesuai jadwal' (coach). Ditambah 7 Des 2026: bab Kursus renang & coach (1.68.0) — daftar online + 2 QR, menu Coach, catatan latihan, jadwal private, dan dasbor web.",
   "groups": [
     {
       "group": "Pesanan & pembayaran",
@@ -374,6 +374,57 @@
             "Paket Pro sudah termasuk 50 member aktif. Pemakaiannya tampil di kartu kuota di atas daftar Member Gym.",
             "Bila member aktif melewati kuota, ada masa tenggang 14 hari. Setelah itu hanya pendaftaran member baru yang ditahan; check-in dan perpanjangan member lama tetap jalan.",
             "Untuk menambah kuota, ketuk Tambah kuota lalu pilih 150, 400, atau tanpa batas, bulanan atau tahunan, dan bayar. Bisa juga dari halaman Langganan di Web Admin."
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Kursus renang & coach",
+      "guides": [
+        {
+          "title": "Buka pendaftaran online",
+          "since": "1.68.0",
+          "steps": [
+            "Buka menu Murid (Member di gym) → ⋮ → Pengaturan Daftar Online, isi rekening transfer dan pilih coach yang bisa dipilih orang tua, lalu Simpan. (Juga bisa dari dasbor web: Lainnya › Daftar Online.)",
+            "Buka menu Murid → ⋮ → QR Daftar & Info Harga, lalu cetak atau bagikan QR-nya ke orang tua.",
+            "Orang tua mengisi data siswa dan orang tua/wali, memilih paket dan coach, lalu membayar dengan QRIS atau transfer bank. Setelah itu mereka mendapat 2 QR: QR absen (bisa dicetak) dan QR data siswa.",
+            "Saat pesanan bertanda Cek Transfer masuk, cek mutasi rekening lalu ketuk Pembayaran masuk. Paket murid langsung aktif dengan coach pilihannya, dan coach mendapat notifikasi Murid baru."
+          ]
+        },
+        {
+          "title": "Pakai menu Coach",
+          "since": "1.68.0",
+          "steps": [
+            "Daftarkan coach sebagai karyawan dengan akun masuk, dan atur gajinya Per sesi (atau pasang ia sebagai coach di data murid). Coach masuk tanpa perlu memilih terminal kasir.",
+            "Coach membuka menu Coach: tab Murid (paket, sisa pertemuan, masa aktif), Jadwal (kelas klub dan sesi private 14 hari ke depan), dan Laporan kerja.",
+            "Saat latihan, ketuk Scan absen murid dan arahkan kamera ke QR kartu murid. Scan dua kali untuk murid yang sama tidak memotong kuota lagi.",
+            "Absen saya mencatat kehadiran coach dengan PIN dan foto; Gaji saya membuka slip gajinya sendiri."
+          ]
+        },
+        {
+          "title": "Tulis catatan latihan untuk orang tua",
+          "since": "1.68.0",
+          "steps": [
+            "Di menu Coach → Laporan kerja, ketuk pertemuan lalu tulis catatan hasil latihan (mis. \"Sudah bisa mengapung 10 detik\").",
+            "Orang tua membacanya di halaman data siswa (QR data siswa) bersama nama coach, seperti rapor latihan.",
+            "Pemilik juga bisa menulis atau mengubah catatan dari dasbor web: Member & Murid → detail murid → Riwayat latihan."
+          ]
+        },
+        {
+          "title": "Atur jadwal private",
+          "since": "1.68.0",
+          "steps": [
+            "Buka detail murid → pada paket private yang punya coach, ketuk Atur jadwal.",
+            "Pilih hari dan jam tetap tiap minggu (boleh lebih dari satu jam), lalu Simpan.",
+            "Sesinya tampil di tab Jadwal coach dan di halaman data siswa orang tua. Kosongkan semua hari untuk menghapus jadwal."
+          ]
+        },
+        {
+          "title": "Kelola dari dasbor web",
+          "since": "1.68.0",
+          "steps": [
+            "Dasbor web punya menu yang sama: Member & Murid, Kelas & Jadwal, Coach (rekap & tarif honor), Paket Member, dan Daftar Online.",
+            "Dari detail murid di web: cuti, tambah hari, ganti coach, atur jadwal private, tulis catatan latihan, dan kartu member (QR, ganti kartu)."
           ]
         }
       ]

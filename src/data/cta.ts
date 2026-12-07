@@ -240,12 +240,12 @@ export const androidDirectDownload: {
   minAndroid: string;
   sha256: string;
 } | null = {
-  url: "https://github.com/Kreativita-Sinergi/loka-landing-web/releases/download/android-v1.64.0/LokaKasir-1.64.0.apk",
+  url: "https://github.com/loka-kasir/loka-landing-web/releases/download/android-v1.68.0/LokaKasir-1.68.0.apk",
   fileLabel: "APK Android",
-  size: "141 MB",
-  version: "1.64.0",
+  size: "143 MB",
+  version: "1.68.0",
   minAndroid: "7.0",
-  sha256: "f8e804556f8576ba805333fe3d99b89b160381eab57201148a91de5c779b011e",
+  sha256: "00f42bc7097ff8cc753688da7da88c9d68711038022bd26449c4d8d729765420",
 };
 
 // Detail untuk menghubungi tim Loka Kasir (bantuan pemasangan, pertanyaan, dll).

@@ -68,6 +68,9 @@ Web Admin (browser) adalah pusat kendali untuk Owner, Manager, dan Admin — pan
 • Retail & Fashion — variasi produk (ukuran, warna), multi-outlet
 • Bakery & Minuman — BOM/resep untuk kalkulasi HPP bahan
 • Bengkel & Jasa — layanan dengan komponen bahan
+• Gym & Fitness — paket member, check-in QR, kelas grup, honor coach
+• Kursus Renang — daftar online, aplikasi coach, catatan latihan untuk orang tua
+• Rental Mobil & Travel — papan unit, serah terima berfoto, jaminan, denda telat
 
 Jenis bisnis menentukan alur order: Retail menggunakan INSTANT_SALE (bayar → selesai), FNB menggunakan PREPARED_ORDER (ada status dapur: PENDING → PREPARING → READY → SERVED).`,
   },
@@ -90,6 +93,41 @@ Hubungi admin lewat WhatsApp untuk mulai.`,
 
   // ─── Operasi Harian ─────────────────────────────────────────────────────────
 
+  {
+    category: "Operasi Harian",
+    question: "Bagaimana Loka Kasir membantu gym mengelola member?",
+    answer:
+      `Jual paket member (harian, bulanan, kuota kunjungan) dari kasir; masa aktif dan sisa kunjungan terhitung otomatis.
+
+• Check-in member dengan scan QR kartu atau QR di pintu masuk
+• Cuti member, tambah hari, dan riwayat paket tercatat
+• Kelas grup terjadwal dengan kuota, plus coach/personal trainer per member
+• Rekap coach dan honor per sesi atau per kelas
+• Halaman member online untuk cek masa aktif dan perpanjang sendiri lewat QRIS`,
+  },
+  {
+    category: "Operasi Harian",
+    question: "Apakah Loka Kasir bisa dipakai untuk kursus renang?",
+    answer:
+      `Bisa. Ada istilah Murid dan alur khusus kursus renang:
+
+• Daftar online: orang tua mengisi data siswa, memilih paket dan coach, lalu bayar QRIS atau transfer bank
+• Setelah daftar, orang tua dapat 2 QR: QR absen (bisa dicetak) dan QR data siswa (paket, coach, absensi, jadwal, catatan latihan)
+• Aplikasi Coach: daftar murid, jadwal kelas klub & private, absen diri sendiri, scan QR murid, catatan hasil latihan tiap sesi, laporan kerja, dan slip gaji
+• Jadwal private mingguan per murid tampil di jadwal coach dan halaman orang tua`,
+  },
+  {
+    category: "Operasi Harian",
+    question: "Bagaimana mengelola usaha rental mobil di Loka Kasir?",
+    answer:
+      `Menu Rental Mobil menampilkan papan unit dengan ketersediaan 7 hari ke depan:
+
+• Sewa harian per unit, dengan atau tanpa sopir (tarif sopir per hari otomatis)
+• Serah terima dan pengembalian dengan foto kondisi: bodi, interior, dan dasbor (KM & BBM)
+• Jaminan ditahan lalu dikembalikan atau dipotong untuk tagihan
+• Denda telat per jam dengan toleransi, plus biaya tambahan (BBM, tol, cuci) di nota yang sama
+• Jadwal ambil & kembali hari ini, serta unit yang sedang disewa atau telat`,
+  },
   {
     category: "Operasi Harian",
     question: "Bagaimana alur transaksi di App Kasir sehari-hari?",

@@ -101,6 +101,9 @@ const id = {
       { slug: 'resto', title: 'Rumah Makan & Resto', desc: 'Lihat meja yang terisi dan teruskan pesanan ke layar dapur.', image: '/images/site/foto-resto.webp' },
       { slug: 'toko', title: 'Toko & Kelontong', desc: 'Stok berkurang otomatis dan ada peringatan saat stok menipis.', image: '/images/site/foto-toko.webp' },
       { slug: 'warung', title: 'Warung & Usaha Kecil', desc: 'Catat belanja dan bon pelanggan dari HP Android.', image: '/images/site/foto-warung.webp' },
+      { slug: 'gym', title: 'Gym & Fitness', desc: 'Paket member, check-in QR, kelas, dan honor coach.', image: '/images/site/usaha-gym.webp' },
+      { slug: 'renang', title: 'Kursus Renang', desc: 'Daftar online, aplikasi coach, dan catatan latihan untuk orang tua.', image: '/images/site/usaha-renang.webp' },
+      { slug: 'rental-mobil', title: 'Rental Mobil & Travel', desc: 'Papan unit, serah terima berfoto, jaminan, dan denda telat.', image: '/images/site/usaha-rental-mobil.webp' },
     ],
   },
 };
