@@ -69,7 +69,7 @@ Web Admin (browser) adalah pusat kendali untuk Owner, Manager, dan Admin — pan
 • Bakery & Minuman — BOM/resep untuk kalkulasi HPP bahan
 • Bengkel & Jasa — layanan dengan komponen bahan
 • Gym & Fitness — paket member, check-in QR, kelas grup, honor coach
-• Kursus Renang — daftar online, aplikasi coach, catatan latihan untuk orang tua
+• Les Renang — daftar online, aplikasi coach, catatan latihan untuk orang tua
 • Rental Mobil & Travel — papan unit, serah terima berfoto, jaminan, denda telat
 
 Jenis bisnis menentukan alur order: Retail menggunakan INSTANT_SALE (bayar → selesai), FNB menggunakan PREPARED_ORDER (ada status dapur: PENDING → PREPARING → READY → SERVED).`,
@@ -107,9 +107,9 @@ Hubungi admin lewat WhatsApp untuk mulai.`,
   },
   {
     category: "Operasi Harian",
-    question: "Apakah Loka Kasir bisa dipakai untuk kursus renang?",
+    question: "Apakah Loka Kasir bisa dipakai untuk les renang?",
     answer:
-      `Bisa. Ada istilah Murid dan alur khusus kursus renang:
+      `Bisa. Ada istilah Murid dan alur khusus les renang:
 
 • Daftar online: orang tua mengisi data siswa, memilih paket dan coach, lalu bayar QRIS atau transfer bank
 • Setelah daftar, orang tua dapat 2 QR: QR absen (bisa dicetak) dan QR data siswa (paket, coach, absensi, jadwal, catatan latihan)

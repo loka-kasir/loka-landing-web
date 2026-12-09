@@ -1,5 +1,5 @@
 {
-  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini). Ditambah: panduan 1.64.0 'Gaji per jam sesuai jadwal' (coach). Ditambah 7 Des 2026: bab Kursus renang & coach (1.68.0) — daftar online + 2 QR, menu Coach, catatan latihan, jadwal private, dan dasbor web.",
+  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini). Ditambah: panduan 1.64.0 'Gaji per jam sesuai jadwal' (coach). Ditambah 7 Des 2026: bab Les renang & coach (1.68.0) — daftar online + 2 QR, menu Coach, catatan latihan, jadwal private, dan dasbor web. Ditambah 9 Des 2026: pembaruan lanjutan 1.68.0 — refund sebagian, tiket dapur & alasan batal, satuan kemasan bahan baku, paket timer berhenti sendiri, riwayat sewa & foto kondisi, Mulai Jaga/Buka Loket & absen otomatis, layar pelanggan di tablet/HP lain, QR ulasan Google, promo menu QR & layar pelanggan, dan suara pengumuman kasir.",
   "groups": [
     {
       "group": "Pesanan & pembayaran",
@@ -102,6 +102,25 @@
             "Surat jalan & kuitansi: buka transaksi di Riwayat, ketuk ⋮ › Surat jalan (dokumen) atau Cetak kuitansi. Alamat pembeli sama dengan yang diisi di faktur. Surat jalan untuk barang yang belum dibayar ada di Pesanan Berjalan.",
             "Tagihan bon: buka Riwayat › ⋮ › Rekap kasbon per pelanggan, pilih pelanggan, lalu ketuk Cetak tagihan. Kuitansi nota yang dicicil: pilih pembayaran mana yang dibuatkan kuitansi.",
             "PO ke supplier: di Pembelian ketuk ⋮ pada PO › Cetak / kirim PO. Surat jalan transfer: buka transfer di Transfer Stok, lalu ketuk Cetak surat jalan."
+          ]
+        },
+        {
+          "title": "Refund sebagian barang",
+          "since": "1.68.0",
+          "steps": [
+            "Buka Riwayat Penjualan, pilih nota yang sudah dibayar, lalu ketuk Kembalikan Dana.",
+            "Pilih Sebagian barang dan atur jumlah yang dikembalikan. Nominalnya dihitung dari harga yang benar-benar dibayar, termasuk diskon dan biaya.",
+            "Kasir yang tidak punya izin refund bisa lanjut setelah supervisor memasukkan PIN-nya.",
+            "Stok dan poin member kembali hanya untuk barang yang direfund, dan struk mencetak baris Refund sebagian. Paket dan booking tetap hanya bisa direfund seluruh nota."
+          ]
+        },
+        {
+          "title": "Tiket dapur otomatis & alasan batal",
+          "since": "1.68.0",
+          "steps": [
+            "Pesanan QR meja dan pesan online yang diterima kasir langsung mencetak tiket dapur. Tambahan ke nota yang sedang berjalan hanya mencetak barang barunya.",
+            "Stasiun dapur yang memakai printer yang sama mendapat satu tiket gabungan, dan nomor meja ikut tercetak.",
+            "Saat menghapus barang dari pesanan yang sudah masuk dapur, pilih alasannya (tamu batal, salah input, habis, atau lainnya). Dapur menerima slip BATAL — JANGAN DIBUAT."
           ]
         }
       ]
@@ -226,6 +245,16 @@
             "Lainnya › Produk → pilih atau tambah produk. Di bagian harga, buka \"Harga lain\" → Tambah harga → isi nama (mis. \"Ecer\") dan harganya → Simpan. Bisa sampai 5 harga. (Khusus toko retail; bisa juga dari dasbor web.)",
             "Di Kasir, ketuk barangnya: pilih \"Harga utama\" atau salah satu harga lain. Barisnya masuk keranjang dengan nama harganya, mis. \"Gula 1kg (Ecer)\".",
             "Harga lain tidak tersedia untuk barang bervarian, barang timbang, harga bebas, harga dari ekstra, dan satuan dus/pak. Pindai barcode memakai harga utama."
+          ]
+        },
+        {
+          "title": "Satuan kemasan bahan baku",
+          "since": "1.68.0",
+          "steps": [
+            "Buka Bahan Baku, pilih bahannya, lalu tambahkan satuan kemasan, misalnya 1 pcs = 1000 mL.",
+            "Saat stok masuk dan menyusun resep, pilih satuan kemasan atau satuan dasarnya.",
+            "Stok terbaca dalam kemasan dan sisanya, misalnya 7 pcs + 450 mL.",
+            "Untuk produk baru, ketuk Simpan & atur resep supaya produk tersimpan dan resepnya langsung terbuka."
           ]
         }
       ]
@@ -379,7 +408,7 @@
       ]
     },
     {
-      "group": "Kursus renang & coach",
+      "group": "Les renang & coach",
       "guides": [
         {
           "title": "Buka pendaftaran online",
@@ -491,6 +520,14 @@
             "Isi nomor meja persis sama dengan yang terhapus (besar-kecil huruf tidak berpengaruh), pilih jenisnya, lalu simpan.",
             "Meja kembali dengan QR lamanya. Pindai QR yang tertempel untuk memastikan menunya terbuka lagi."
           ]
+        },
+        {
+          "title": "Paket timer berhenti sendiri",
+          "since": "1.68.0",
+          "steps": [
+            "Meja atau unit dengan paket waktu kini berhenti otomatis saat paketnya habis dan bertanda WAKTU HABIS. Tagihannya tidak bertambah lagi.",
+            "Bila tamu ingin lanjut, ketuk Tambah paket pada meja itu."
+          ]
         }
       ]
     },
@@ -575,6 +612,15 @@
             "Kartu unit menunjukkan keadaannya (Tersedia, Dipesan, Disewa, Telat), penyewa dan sisa waktu sewa, serta ketersediaan 7 hari ke depan. Gunakan kolom cari dan pil keadaan untuk menyaring.",
             "Beranda menampilkan petak Rental Mobil: jumlah mobil yang sedang disewa dan yang telat."
           ]
+        },
+        {
+          "title": "Riwayat sewa & foto kondisi",
+          "since": "1.68.0",
+          "steps": [
+            "Semua sewa yang selesai ada di menu Riwayat Sewa.",
+            "Saat serah terima dan pengembalian, isi 6 foto kondisi berlabel: Depan, Belakang, Samping kiri, Samping kanan, Interior, dan Dasbor (KM & BBM).",
+            "Plat nomor tidak perlu diisi lagi saat sewa; cukup tulis di nama unit."
+          ]
         }
       ]
     },
@@ -633,6 +679,14 @@
             "Tim › pilih karyawan (mis. coach) → bagian Gaji: pilih dasar gaji Per jam dan isi upah per jamnya.",
             "Pastikan karyawan punya jadwal shift (mis. 14.00–15.00), lalu nyalakan \"Bayar sesuai jam jadwal\" → Simpan.",
             "Slip gaji hanya menghitung jam di dalam jadwal: absen 13.50 dan pulang 15.30 dengan jadwal 14.00–15.00 dibayar 1 jam. Datang terlambat atau pulang lebih awal dihitung sesuai jam hadirnya di dalam jadwal."
+          ]
+        },
+        {
+          "title": "Mulai Jaga, Buka Loket & absen otomatis",
+          "since": "1.68.0",
+          "steps": [
+            "Rental mobil dan les renang memakai Mulai Jaga / Selesai Jaga. Tombolnya tidak lagi menempel di atas; lembar jaga ditawarkan sendiri saat ada uang diterima. Gym memakai Buka Loket / Tutup Loket.",
+            "Membuka dan menutup kasir atau jaga otomatis mencatat absen masuk dan pulang kasirnya. Bila ia sudah absen manual hari itu, tidak tercatat dua kali."
           ]
         }
       ]
@@ -721,6 +775,43 @@
             "Ketuk tombol \"?\" di pojok kanan atas layar yang membingungkan.",
             "Bagian \"Tentang <nama layar>\" terbuka paling atas dengan istilah yang dipakai di layar itu.",
             "Gulir ke \"Kamus Istilah\" untuk semua istilah, atau ketuk Chat CS — CS langsung tahu layar mana yang Anda maksud."
+          ]
+        },
+        {
+          "title": "Layar pelanggan di tablet/HP lain",
+          "since": "1.68.0",
+          "steps": [
+            "Di kasir: buka Pengaturan → Perangkat Ini → Layar Pelanggan di Tablet/HP Lain, lalu nyalakan Kirim ke layar pelanggan lewat Wi-Fi.",
+            "Di tablet/HP untuk pembeli (Wi-Fi yang sama): pasang Loka Kasir, ketuk Jadikan layar pelanggan di layar masuk, lalu pindai QR dari kasir. Tidak perlu internet dan tidak perlu login.",
+            "Layar menampilkan produk terlaris dengan foto dan harga saat kasir diam, daftar belanjaan saat transaksi, dan total besar saat bayar.",
+            "Untuk keluar dari mode layar pelanggan, tekan lama pojok kiri atas layar."
+          ]
+        },
+        {
+          "title": "QR ulasan Google",
+          "since": "1.68.0",
+          "steps": [
+            "Di Google Maps, buka profil usaha Anda → Minta ulasan (atau Bagikan formulir ulasan) → salin link-nya.",
+            "Buka Pengaturan → Toko → Ulasan Google, tempel link-nya (Place ID juga bisa), lalu Simpan.",
+            "QR beri bintang tampil di layar pelanggan saat kasir diam dan di layar terima kasih setelah bayar. Kosongkan isiannya untuk menyembunyikan QR."
+          ]
+        },
+        {
+          "title": "Promo di menu QR & layar pelanggan",
+          "since": "1.68.0",
+          "steps": [
+            "Buka Pengaturan → Toko → Promo Menu QR.",
+            "Tambahkan hingga 5 banner dan satu gambar popup: tampil di menu QR meja dan pesan online (popup sekali per 12 jam per HP).",
+            "Tambahkan hingga 10 foto atau video untuk layar pelanggan; slide berganti sendiri saat pembeli menunggu dan saat belanja."
+          ]
+        },
+        {
+          "title": "Suara pengumuman kasir",
+          "since": "1.68.0",
+          "steps": [
+            "Buka Pengaturan → Akun & Aplikasi → Suara pengumuman kasir, lalu nyalakan. Bawaannya mati.",
+            "Saat pertama dinyalakan, suara Loka Kasir diunduh sekali (±3 MB). Setelah itu berjalan tanpa internet.",
+            "Kasir mendengar QRIS lunas beserta nominalnya, pesanan QR meja, pesanan siap diantar, dan waktu sewa yang hampir atau sudah habis. Bunyi notifikasi tetap ada walau suara dimatikan."
           ]
         }
       ]
