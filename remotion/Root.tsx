@@ -3,6 +3,8 @@ import { Composition } from 'remotion';
 
 import InstagramReel, { REEL_FEATURES, reelMeta, type ReelProps } from './InstagramReel';
 import Explainer, { EXPLAINER_IDS, explainerCalculateMetadata, explainerMeta, type ExplainerProps } from './Explainers';
+import IklanSatuKasir, { satuKasirCalculateMetadata, satuKasirMeta, type SatuKasirProps } from './IklanSatuKasir';
+import IklanUangLaci, { iklanCalculateMetadata, iklanMeta, type IklanProps } from './IklanUangLaci';
 import WhatsNewReel, { WHATS_NEW_FEATURES, whatsNewMeta, type WhatsNewProps } from './WhatsNewReel';
 import { FEATURE_VIDEOS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from '../src/components/site/videos/registry';
 
@@ -31,6 +33,10 @@ export const RemotionRoot = () => (
     ] as { id: string; props: WhatsNewProps }[]).map(({ id, props }) => (
       <Composition key={id} id={id} component={WhatsNewReel} defaultProps={props} fps={VIDEO_FPS} {...whatsNewMeta(props)} />
     ))}
+    {/* Iklan berbayar Instagram, Konsep A: "Uang laci kurang lagi?" */}
+    <Composition id="Iklan-UangLaci-Reel" component={IklanUangLaci} defaultProps={{} as IklanProps} fps={VIDEO_FPS} {...iklanMeta({})} calculateMetadata={iklanCalculateMetadata} />
+    {/* Iklan berbayar Meta, Konsep B: "Satu kasir, semua usaha". */}
+    <Composition id="Iklan-SatuKasir-Reel" component={IklanSatuKasir} defaultProps={{} as SatuKasirProps} fps={VIDEO_FPS} {...satuKasirMeta({})} calculateMetadata={satuKasirCalculateMetadata} />
     {/* Tiga konten penjelas (satu fitur per video), Reels 9:16 dan Threads 4:5. */}
     {EXPLAINER_IDS.flatMap((ex, i) =>
       (['reel', 'threads'] as const).map(format => {
