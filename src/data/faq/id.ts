@@ -72,6 +72,10 @@ Web Admin (browser) adalah pusat kendali untuk Owner, Manager, dan Admin — pan
 • Les Renang — daftar online, aplikasi coach, catatan latihan untuk orang tua
 • Rental PS & Biliar — timer per meja, paket jam, QR meja, promo jam malam
 • Rental Mobil & Travel — papan unit, serah terima berfoto, jaminan, denda telat
+• Laundry — nota kiloan, berat & jumlah potong, antrean cucian sampai diambil
+• Salon & Barbershop — jadwal per stylist, komisi karyawan, paket treatment
+• Bengkel & Servis HP — data kendaraan/perangkat, antrean servis, jasa & sparepart
+• Lapangan Padel, Futsal & Badminton — kalender per lapangan, tarif jam sibuk, DP, booking online
 
 Jenis bisnis menentukan alur order: Retail menggunakan INSTANT_SALE (bayar → selesai), FNB menggunakan PREPARED_ORDER (ada status dapur: PENDING → PREPARING → READY → SERVED).`,
   },
@@ -131,6 +135,65 @@ Hubungi admin lewat WhatsApp untuk mulai.`,
 • Opsi meja gratis hari ini dan bayar pakai saldo member dari QR
 
 Daftar Meja untuk rental tersedia di masa percobaan dan paket Pro.`,
+  },
+  {
+    category: "Operasi Harian",
+    question: "Apakah Loka Kasir bisa dipakai untuk usaha laundry?",
+    answer:
+      `Bisa. Pilih bidang usaha Laundry, lalu setiap cucian dicatat di kasir dan masuk ke Antrean Pekerjaan:
+
+• Jual layanan per kg, ons, gram, atau satuan (misalnya bed cover, jas, sepatu)
+• Isi berat (kg), jumlah potong, parfum, dan estimasi selesai di nota; semuanya tercetak di struk
+• Catatan per cucian, misalnya noda di kerah atau minta dilipat
+• Antrean cucian dengan status Diterima → Diproses → Siap diambil → Diambil, cucian terlama tampil di atas
+• Cari cucian lewat nama pelanggan, nomor nota, atau catatan
+• Tanda Lunas atau Belum lunas di setiap cucian, jadi bisa bayar di muka atau saat diambil
+
+Semua fitur bisa dicoba gratis 14 hari.`,
+  },
+  {
+    category: "Operasi Harian",
+    question: "Apakah Loka Kasir bisa dipakai untuk salon dan barbershop?",
+    answer:
+      `Bisa. Pilih bidang usaha Salon & Barbershop, lalu:
+
+• Jadwal Stylist menampilkan kolom per stylist dengan slot waktu; janji pelanggan bisa memuat layanan yang dipesan
+• Di kasir, pilih siapa yang mengerjakan setiap layanan
+• Komisi diatur per layanan atau produk, lalu dihitung di laporan Komisi Karyawan; stylist bisa melihat Komisi Saya
+• Jual paket treatment (misalnya 10x creambath); sisa sesi tersimpan atas nama pelanggan dan berkurang saat dipakai
+• Jual jasa dan produk perawatan dalam satu nota
+
+Semua fitur bisa dicoba gratis 14 hari.`,
+  },
+  {
+    category: "Operasi Harian",
+    question: "Apakah Loka Kasir bisa dipakai untuk bengkel dan servis HP?",
+    answer:
+      `Bisa. Pilih bidang usaha Bengkel Kendaraan atau Konter & Servis HP, lalu setiap servis dicatat di kasir dan masuk ke Antrean Pekerjaan:
+
+• Bengkel: isi plat nomor, merk/tipe kendaraan, kilometer, dan keluhan di nota
+• Servis HP: isi merk/tipe HP dan catatan kerusakan
+• Jasa dan sparepart dijual dalam satu nota; stok sparepart terpotong otomatis
+• Harga jasa bisa diketik saat transaksi, sesuai pekerjaan yang dilakukan
+• Antrean servis dengan status Diterima → Diproses → Siap diambil → Diambil, bisa dicari lewat nama, nomor nota, atau plat
+• Penawaran harga (estimasi biaya) bisa dibuat dulu, lalu diubah jadi transaksi
+
+Semua fitur bisa dicoba gratis 14 hari.`,
+  },
+  {
+    category: "Operasi Harian",
+    question: "Apakah Loka Kasir bisa dipakai untuk sewa lapangan padel, futsal, dan badminton?",
+    answer:
+      `Bisa. Pilih bidang usaha Lapangan Padel, Mini Soccer / Futsal, atau Lapangan Badminton, lalu kelola semua lapangan dari Kalender Lapangan:
+
+• Kolom per lapangan dan slot per jam; jam buka dan durasi slot diatur per lapangan
+• Tarif dasar per jam, plus tarif jam sibuk berdasarkan jam dan hari yang berlaku otomatis
+• Catat uang muka (DP) dan catatan di setiap booking
+• Booking rutin untuk tim yang main tiap minggu
+• Pindah jadwal booking dan kirim konfirmasinya lewat WhatsApp
+• Link booking online: pelanggan memilih lapangan dan jam sendiri, booking ditandai Online di kalender, dan pelanggan bisa mengubah atau membatalkan lewat link (pembatalan hanya untuk booking tanpa DP)
+
+Link booking online tersedia di masa percobaan dan paket Pro.`,
   },
   {
     category: "Operasi Harian",

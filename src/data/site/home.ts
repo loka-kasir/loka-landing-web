@@ -105,6 +105,10 @@ const id = {
       { slug: 'renang', title: 'Les Renang', desc: 'Daftar online, aplikasi coach, dan catatan latihan untuk orang tua.', image: '/images/site/usaha-renang.webp' },
       { slug: 'rental-ps', title: 'Rental PS & Biliar', desc: 'Timer per meja, paket jam, dan perpanjang sewa lewat QR meja.', image: '/images/site/usaha-rental-ps.webp' },
       { slug: 'rental-mobil', title: 'Rental Mobil & Travel', desc: 'Papan unit, serah terima berfoto, jaminan, dan denda telat.', image: '/images/site/usaha-rental-mobil.webp' },
+      { slug: 'laundry', title: 'Laundry', desc: 'Nota kiloan, detail cucian, dan antrean sampai siap diambil.', image: '/images/site/usaha-laundry.webp' },
+      { slug: 'salon', title: 'Salon & Barbershop', desc: 'Jadwal per stylist, komisi karyawan, dan paket treatment.', image: '/images/site/usaha-salon.webp' },
+      { slug: 'bengkel', title: 'Bengkel & Servis HP', desc: 'Data kendaraan, antrean servis, jasa dan sparepart satu nota.', image: '/images/site/usaha-bengkel.webp' },
+      { slug: 'lapangan', title: 'Lapangan Olahraga', desc: 'Kalender per lapangan, tarif jam sibuk, DP, dan booking online.', image: '/images/site/usaha-lapangan.webp' },
     ],
   },
 };
