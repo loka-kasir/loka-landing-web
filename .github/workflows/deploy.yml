@@ -15,6 +15,11 @@ jobs:
   deploy:
     name: Build and deploy
     runs-on: ubuntu-latest
+    # ID publik (ikut ke HTML), diatur di Settings → Secrets and variables → Actions → Variables.
+    # Kosong = skrip tidak dimuat. Di level job karena `vinext-cloudflare deploy` membangun ulang.
+    env:
+      NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+      NEXT_PUBLIC_META_PIXEL_ID: ${{ vars.NEXT_PUBLIC_META_PIXEL_ID }}
     steps:
       - uses: actions/checkout@v4
 
@@ -26,11 +31,6 @@ jobs:
       - run: npm ci
 
       - name: Build
-        env:
-          # ID publik (ikut ke HTML), diatur di Settings → Secrets and variables → Actions → Variables.
-          # Kosong = skrip tidak dimuat.
-          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
-          NEXT_PUBLIC_META_PIXEL_ID: ${{ vars.NEXT_PUBLIC_META_PIXEL_ID }}
         run: npm run build:vinext
 
       - name: Deploy to Cloudflare
