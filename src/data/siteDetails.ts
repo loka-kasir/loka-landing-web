@@ -17,6 +17,8 @@ export const siteDetails = {
   siteLogo: '/images/logo.png', // ✅ Perbaikan: tanda kutip ditutup
   // ID GA4 (G-XXXX). Diisi lewat env var NEXT_PUBLIC_GA_ID — biarkan kosong jika belum ada.
   googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID || '',
+  // ID Meta Pixel (angka). Diisi lewat env var NEXT_PUBLIC_META_PIXEL_ID — kosong berarti Pixel tidak dimuat.
+  metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || '',
   sitemapUrl: 'https://www.lokakasir.id/sitemap.xml',
   robotsUrl: 'https://www.lokakasir.id/robots.txt',
   social: {

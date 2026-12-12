@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import MetaPixel from "@/components/site/MetaPixel";
 import SupportChat from "@/components/site/SupportChat";
 import { getAppRequest } from '@/data/cta';
 import { siteLinks } from '@/data/site/links';
@@ -189,6 +190,7 @@ export default async function RootLayout({
         className={`${jakarta.variable} font-sans antialiased`}
       >
         {siteDetails.googleAnalyticsId && <GoogleAnalytics gaId={siteDetails.googleAnalyticsId} />}
+        {siteDetails.metaPixelId && <MetaPixel pixelId={siteDetails.metaPixelId} />}
         <SiteHeader locale={active} />
         <main>
           {children}
