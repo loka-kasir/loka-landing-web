@@ -167,6 +167,18 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                     <Link key={d.title} href={d.href} aria-label={label} title={d.title} className={cls} onClick={onClick}>{d.icon}</Link>
                   );
                 })}
+                {/* Panduan Pengguna PDF: diunduh langsung, dipisah garis dari ikon toko. */}
+                <span aria-hidden className="mx-1 h-6 w-px bg-line" />
+                <a
+                  href={links.panduanPdf}
+                  download
+                  aria-label="Download Panduan Pengguna (PDF)"
+                  title="Panduan Pengguna (PDF)"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-tint text-brand transition-colors hover:bg-brand hover:text-white"
+                  onClick={() => trackGuidePdfClick('header')}
+                >
+                  <FileText size={17} aria-hidden />
+                </a>
               </li>
             </ul>
           </nav>
