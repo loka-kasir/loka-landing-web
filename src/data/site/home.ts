@@ -103,6 +103,7 @@ const id = {
       { slug: 'warung', title: 'Warung & Usaha Kecil', desc: 'Catat belanja dan bon pelanggan dari HP Android.', image: '/images/site/foto-warung.webp' },
       { slug: 'gym', title: 'Gym & Fitness', desc: 'Paket member, check-in QR, kelas, dan honor coach.', image: '/images/site/usaha-gym.webp' },
       { slug: 'renang', title: 'Les Renang', desc: 'Daftar online, aplikasi coach, dan catatan latihan untuk orang tua.', image: '/images/site/usaha-renang.webp' },
+      { slug: 'rental-ps', title: 'Rental PS & Biliar', desc: 'Timer per meja, paket jam, dan perpanjang sewa lewat QR meja.', image: '/images/site/usaha-rental-ps.webp' },
       { slug: 'rental-mobil', title: 'Rental Mobil & Travel', desc: 'Papan unit, serah terima berfoto, jaminan, dan denda telat.', image: '/images/site/usaha-rental-mobil.webp' },
     ],
   },

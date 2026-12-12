@@ -70,6 +70,7 @@ Web Admin (browser) adalah pusat kendali untuk Owner, Manager, dan Admin — pan
 • Bengkel & Jasa — layanan dengan komponen bahan
 • Gym & Fitness — paket member, check-in QR, kelas grup, honor coach
 • Les Renang — daftar online, aplikasi coach, catatan latihan untuk orang tua
+• Rental PS & Biliar — timer per meja, paket jam, QR meja, promo jam malam
 • Rental Mobil & Travel — papan unit, serah terima berfoto, jaminan, denda telat
 
 Jenis bisnis menentukan alur order: Retail menggunakan INSTANT_SALE (bayar → selesai), FNB menggunakan PREPARED_ORDER (ada status dapur: PENDING → PREPARING → READY → SERVED).`,
@@ -115,6 +116,21 @@ Hubungi admin lewat WhatsApp untuk mulai.`,
 • Setelah daftar, orang tua dapat 2 QR: QR absen (bisa dicetak) dan QR data siswa (paket, coach, absensi, jadwal, catatan latihan)
 • Aplikasi Coach: daftar murid, jadwal kelas klub & private, absen diri sendiri, scan QR murid, catatan hasil latihan tiap sesi, laporan kerja, dan slip gaji
 • Jadwal private mingguan per murid tampil di jadwal coach dan halaman orang tua`,
+  },
+  {
+    category: "Operasi Harian",
+    question: "Apakah Loka Kasir bisa dipakai untuk rental PS dan biliar?",
+    answer:
+      `Bisa. Pilih bidang usaha Rental PS atau Biliar, lalu semua meja dijalankan dari Daftar Meja:
+
+• Timer per meja dengan tarif per jam, paket jam, atau harga tetap
+• Meja berjalan, selesai tapi belum ditagih, dan lewat waktu terlihat dalam tampilan kotak atau daftar
+• Pelanggan scan QR di meja untuk mulai sewa, melihat sisa atau lama waktu, membayar paket lewat QRIS, dan minta perpanjang; kasir tinggal menerima atau menolak
+• Promo berdasarkan jam dan hari (misalnya tarif malam) berlaku otomatis, harga sesi terkunci saat mulai
+• Makanan dan minuman yang dipesan ke meja masuk ke Pesanan Dapur dan tagihan meja yang sama
+• Opsi meja gratis hari ini dan bayar pakai saldo member dari QR
+
+Daftar Meja untuk rental tersedia di masa percobaan dan paket Pro.`,
   },
   {
     category: "Operasi Harian",

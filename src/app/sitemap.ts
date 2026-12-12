@@ -25,6 +25,7 @@ const paths = [
   { path: "/usaha/warung", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/usaha/gym", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/usaha/renang", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/usaha/rental-ps", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/usaha/rental-mobil", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/web-admin", changeFrequency: "monthly" as const, priority: 0.9 },
   ...(COMPANION_PRODUCTS_LIVE ? [{ path: "/accounting", changeFrequency: "monthly" as const, priority: 0.8 }] : []),

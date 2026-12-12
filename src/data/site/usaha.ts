@@ -29,7 +29,7 @@ export type BusinessPage = {
   faq: string[];
 };
 
-export const BUSINESS_SLUGS = ['kafe', 'resto', 'toko', 'warung', 'gym', 'renang', 'rental-mobil'] as const;
+export const BUSINESS_SLUGS = ['kafe', 'resto', 'toko', 'warung', 'gym', 'renang', 'rental-ps', 'rental-mobil'] as const;
 export type BusinessSlug = (typeof BUSINESS_SLUGS)[number];
 
 const id: Record<BusinessSlug, BusinessPage> = {
@@ -227,6 +227,39 @@ const id: Record<BusinessSlug, BusinessPage> = {
     planNote: 'Daftar online, aplikasi coach, dan catatan latihan ada di paket Pro. Coba gratis 14 hari dulu.',
     faq: [
       'Apakah Loka Kasir bisa dipakai untuk les renang?',
+      'Apakah ada masa percobaan gratis?',
+      'Di perangkat apa saja App Kasir bisa dijalankan?',
+    ],
+  },
+  'rental-ps': {
+    slug: 'rental-ps',
+    name: 'Rental PS & Biliar',
+    short: 'rental PS & biliar',
+    metaTitle: 'Aplikasi Rental PS & Biliar: Timer Meja, Paket Jam, QR Meja',
+    metaDescription: 'Timer per meja, tarif per jam atau paket, promo jam malam otomatis, mulai & perpanjang lewat QR meja, bayar QRIS, plus pesan makanan ke meja. Kelola rental PS dan biliar dengan Loka Kasir.',
+    h1: 'Aplikasi kasir untuk rental PS & biliar',
+    sub: 'Setiap meja punya timer sendiri. Tagihan jam main dan makanan terhitung otomatis, pelanggan bisa mulai dan memperpanjang sewa dari QR di meja.',
+    image: '/images/site/usaha-rental-ps.webp',
+    imageAlt: 'Daftar Meja rental PS di Loka Kasir dengan timer dan tagihan tiap meja',
+    screenshot: '/images/site/app-rental-ps.webp',
+    screenshotAlt: 'Daftar Meja di tablet: meja berjalan, paket 3 jam, dan meja yang selesai tapi belum ditagih',
+    painTitle: 'Jam main dicatat manual, meja lewat waktu tanpa ketahuan',
+    pains: [
+      { before: 'Jam mulai ditulis di buku, tagihan dihitung kira-kira saat pelanggan selesai.', after: 'Timer jalan per meja; tagihan per jam, paket, atau harga tetap terhitung sendiri.' },
+      { before: 'Penjaga bolak-balik ke meja untuk menawarkan perpanjangan.', after: 'Pelanggan scan QR di meja untuk mulai, melihat sisa waktu, dan minta perpanjang; kasir tinggal terima.' },
+      { before: 'Minuman dan camilan yang dipesan di meja sering lupa ditagih.', after: 'Pesanan makanan masuk ke meja yang sama dan ikut di satu tagihan.' },
+    ],
+    featTitle: 'Dibuat untuk alur rental PS & biliar',
+    feats: [
+      { icon: 'clock', title: 'Timer per meja', desc: 'Meter berjalan per jam atau paket jam; meja selesai & lewat waktu langsung kelihatan.', pro: true },
+      { icon: 'qr', title: 'Mulai & perpanjang dari QR', desc: 'Pelanggan scan QR meja, bayar paket lewat QRIS, dan minta tambah waktu.', pro: true },
+      { icon: 'wallet', title: 'Promo jam & hari', desc: 'Tarif malam atau akhir pekan berlaku otomatis; harga sesi terkunci saat mulai.', pro: true },
+      { icon: 'chef', title: 'Pesan makanan ke meja', desc: 'Camilan dan minuman masuk ke Pesanan Dapur dan tagihan meja.', pro: true },
+    ],
+    planTitle: 'Pro, Rp59.000/bulan',
+    planNote: 'Daftar Meja, timer, QR meja, dan promo jam ada di paket Pro. Coba gratis 14 hari dulu.',
+    faq: [
+      'Apakah Loka Kasir bisa dipakai untuk rental PS dan biliar?',
       'Apakah ada masa percobaan gratis?',
       'Di perangkat apa saja App Kasir bisa dijalankan?',
     ],
