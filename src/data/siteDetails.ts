@@ -88,7 +88,7 @@ export function getHomeShareMetadata(locale: Locale) {
     title,
     description,
     image: {
-      url: new URL(`/images/share/loka-kasir-${locale}-v1.jpg`, siteDetails.siteUrl),
+      url: new URL(`/images/share/loka-kasir-${locale}-v2.jpg`, siteDetails.siteUrl),
       width: 1200,
       height: 630,
       alt,

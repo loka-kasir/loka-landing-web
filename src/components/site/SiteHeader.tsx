@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import { ArrowRight, ChevronDown, ChevronRight, FileText, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronRight, FileText, Menu, X } from 'lucide-react';
 import { FaAndroid, FaApple, FaGooglePlay, FaWindows } from 'react-icons/fa';
 
 import { siteLinks } from '@/data/site/links';
@@ -18,8 +18,6 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const isHome = pathname === links.home || pathname === `/${locale}`;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dlOpen, setDlOpen] = useState(false);
-  const dlRef = useRef<HTMLLIElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const bannerRef = useRef<HTMLDivElement>(null);
   // Tinggi banner promo: header menempel dengan `top` negatif sebesar ini, jadi
@@ -40,8 +38,6 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  // Jeda kecil sebelum menutup, supaya dropdown tidak hilang saat kursor melewati celah.
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const nav = [
     { label: 'Fitur', href: links.fitur },
@@ -56,6 +52,8 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     { icon: <FaWindows size={20} />, title: 'Windows', sub: 'PC & laptop kasir', href: links.downloadWindows, platform: 'windows' as const },
     { icon: <FaAndroid size={20} />, title: 'File APK', sub: 'Perangkat POS tanpa Play Store', href: links.downloadAndroid, platform: 'android-apk' as const },
   ];
+  // Ikon toko yang tampil langsung di header desktop: Play Store, App Store, Windows.
+  const storeIcons = downloads.filter(d => d.platform !== 'android-apk').map(d => ({ ...d, icon: d.platform === 'android' ? <FaGooglePlay size={17} /> : d.platform === 'ios' ? <FaApple size={19} /> : <FaWindows size={17} /> }));
   // Panduan Pengguna PDF: diunduh langsung, bukan halaman — dan dicatat sebagai
   // unduhan panduan, bukan unduhan aplikasi.
   const guidePdf = (compact = false) => (
@@ -80,17 +78,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setMenuOpen(false);
-    setDlOpen(false);
   }
-  // Tutup dropdown saat klik di luar atau menekan Escape.
-  useEffect(() => {
-    if (!dlOpen) return;
-    const onClick = (e: MouseEvent) => { if (!dlRef.current?.contains(e.target as Node)) setDlOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDlOpen(false); };
-    document.addEventListener('mousedown', onClick);
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onClick); document.removeEventListener('keydown', onKey); };
-  }, [dlOpen]);
   // Kunci scroll di <html>, bukan <body>: overflow di body menjadikannya
   // kontainer scroll sendiri sehingga header `sticky` ikut hilang dari layar.
   useEffect(() => {
@@ -163,35 +151,22 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                   </Link>
                 </li>
               ))}
-              <li
-                ref={dlRef}
-                className="relative"
-                onMouseEnter={() => { if (closeTimer.current) clearTimeout(closeTimer.current); setDlOpen(true); }}
-                onMouseLeave={() => { closeTimer.current = setTimeout(() => setDlOpen(false), 150); }}
-              >
-                <button
-                  type="button"
-                  aria-expanded={dlOpen}
-                  aria-haspopup="true"
-                  onClick={() => setDlOpen(v => !v)}
-                  className={clsx('flex items-center gap-1 transition-colors hover:text-brand', (dlOpen || pathname?.includes('/download')) && 'text-brand')}
-                >
-                  Download <ChevronDown size={16} className={clsx(dlOpen && 'rotate-180')} />
-                </button>
-                {dlOpen && (
-                  <div className="absolute top-full right-0 w-[360px] pt-4">
-                  <div className="rounded-2xl border border-line bg-white p-3 shadow-[0_16px_40px_rgba(16,24,40,0.14)]">
-                    {downloads.map(d => downloadLink(d))}
-                    <div className="my-1 h-px bg-line" />
-                    {guidePdf()}
-                    <div className="my-1 h-px bg-line" />
-                    <Link href={links.webAdmin} className="flex items-center justify-between px-3 pt-3 pb-1.5 text-sm">
-                      <span className="text-body">Web Admin untuk pemilik</span>
-                      <span className="font-semibold text-brand">Buka →</span>
-                    </Link>
-                  </div>
-                  </div>
-                )}
+              {/* Download tampil langsung (tanpa dropdown): label ke /download + ikon tiap toko. */}
+              <li className="flex items-center gap-2 border-l border-line pl-5 xl:pl-8">
+                <Link href={links.download} aria-current={pathname?.includes('/download') ? 'page' : undefined} className={clsx('mr-1 transition-colors hover:text-brand', pathname?.includes('/download') ? 'font-bold text-brand' : 'text-ink')}>
+                  Download
+                </Link>
+                {storeIcons.map(d => {
+                  const external = d.href.startsWith('http');
+                  const cls = 'inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-tint text-brand transition-colors hover:bg-brand hover:text-white';
+                  const onClick = () => trackDownloadClick('header', d.platform);
+                  const label = `Download Loka Kasir di ${d.title}`;
+                  return external ? (
+                    <a key={d.title} href={d.href} target="_blank" rel="noopener noreferrer" aria-label={label} title={d.title} className={cls} onClick={onClick}>{d.icon}</a>
+                  ) : (
+                    <Link key={d.title} href={d.href} aria-label={label} title={d.title} className={cls} onClick={onClick}>{d.icon}</Link>
+                  );
+                })}
               </li>
             </ul>
           </nav>
@@ -224,10 +199,10 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                 {item.label}<ChevronRight size={18} aria-hidden className="text-mute" />
               </Link>
             ))}
-            <button type="button" onClick={() => setDlOpen(v => !v)} aria-expanded={dlOpen} className={clsx('flex w-full items-center justify-between py-4 text-lg font-semibold', dlOpen && 'text-brand')}>
-              Download <ChevronDown size={18} className={clsx(dlOpen && 'rotate-180')} />
-            </button>
-            {dlOpen && <div className="flex flex-col gap-1 pb-3">{downloads.map(d => downloadLink(d, true))}{guidePdf(true)}</div>}
+            <Link href={links.download} onClick={() => setMenuOpen(false)} className="flex items-center justify-between pt-5 pb-3 text-lg font-semibold">
+              Download<ChevronRight size={18} aria-hidden className="text-mute" />
+            </Link>
+            <div className="flex flex-col gap-1 pb-3">{downloads.map(d => downloadLink(d, true))}{guidePdf(true)}</div>
             <div className="border-b border-line" />
           </nav>
           <div className="mt-auto flex flex-col gap-2.5 px-5 pb-8">
