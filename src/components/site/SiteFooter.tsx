@@ -4,7 +4,7 @@ import { Mail } from 'lucide-react';
 import { FaInstagram, FaYoutube } from 'react-icons/fa';
 
 import { siteLinks, SUPPORT_EMAIL, WHATSAPP_DISPLAY, INSTAGRAM_HANDLE } from '@/data/site/links';
-import { companionProducts } from '@/data/site/products';
+import { COMPANION_PRODUCTS_LIVE, companionProducts } from '@/data/site/products';
 import type { Locale } from '@/data/localized';
 import { Container, WhatsAppIcon } from './ui';
 
@@ -12,7 +12,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
   const l = siteLinks(locale);
   const columns: { title: string; items: { label: string; href: string }[] }[] = [
     { title: 'Loka Kasir', items: [{ label: 'Fitur kasir', href: l.fitur }, { label: 'Harga', href: l.harga }, { label: 'Download aplikasi', href: l.download }, { label: 'Web Admin', href: l.webAdmin }] },
-    { title: 'Produk lain', items: companionProducts.map(p => ({ label: p.name, href: p.url })) },
+    ...(COMPANION_PRODUCTS_LIVE ? [{ title: 'Produk lain', items: companionProducts.map(p => ({ label: p.name, href: p.url })) }] : []),
     { title: 'Bantuan', items: [{ label: 'Panduan Pengguna', href: l.panduan }, { label: 'FAQ', href: l.faq }, { label: SUPPORT_EMAIL, href: l.email }, { label: `WA ${WHATSAPP_DISPLAY}`, href: l.whatsapp() }, { label: INSTAGRAM_HANDLE, href: l.instagram }] },
     { title: 'Lainnya', items: [{ label: 'Tentang Kami', href: l.tentang }, { label: 'Blog', href: l.blog }, { label: 'Syarat & Ketentuan', href: l.syarat }, { label: 'Kebijakan Privasi', href: l.privasi }, { label: 'Hapus Akun', href: l.hapusAkun }] },
   ];
@@ -46,7 +46,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 md:gap-6">
+          <div className={`grid grid-cols-2 gap-x-5 gap-y-8 md:gap-6 ${COMPANION_PRODUCTS_LIVE ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
             {columns.map(col => (
               <div key={col.title} className="flex flex-col gap-3 text-sm md:w-[180px]">
                 <p className="font-bold text-white">{col.title}</p>

@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Gamepad2, Play, Users } from 'lucid
 
 import type { Locale } from '@/data/localized';
 import type { HomeCopy } from '@/data/site/home';
-import { companionProducts } from '@/data/site/products';
+import { COMPANION_PRODUCTS_LIVE, companionProducts } from '@/data/site/products';
 import { ButtonLink, Container, Eyebrow } from '@/components/site/ui';
 import { ProBusinessProof } from './ProBusinesses';
 
@@ -42,6 +42,7 @@ export default function Hero({ locale, copy, register, harga }: { locale: Locale
               {copy.trialNote}{' '}
               <Link href={harga} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">{copy.pricing} <ArrowRight size={14} aria-hidden /></Link>
             </p>
+            {COMPANION_PRODUCTS_LIVE && (
             <nav id="produk-lain" aria-labelledby="produk-lain-title" className="w-full max-w-[510px]">
               <h2 id="produk-lain-title" className="mb-2 text-sm font-bold text-ink">{copy.productsLabel}</h2>
               <ul className="grid grid-cols-[1fr_1fr_1.12fr] gap-1.5 sm:gap-2">
@@ -61,6 +62,7 @@ export default function Hero({ locale, copy, register, harga }: { locale: Locale
                 })}
               </ul>
             </nav>
+            )}
           </div>
           <Image src="/images/site/hero-perangkat.webp" alt={copy.imageAlt} width={1400} height={1344} sizes="(min-width: 520px) 480px, calc(100vw - 40px)" fetchPriority="high" loading="eager" className="mx-auto h-auto w-full max-w-[480px] mix-blend-multiply" />
         </div>

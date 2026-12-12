@@ -9,6 +9,7 @@ import { ArrowRight, ChevronRight, FileText, Menu, X } from 'lucide-react';
 import { FaAndroid, FaApple, FaGooglePlay, FaWindows } from 'react-icons/fa';
 
 import { siteLinks } from '@/data/site/links';
+import { COMPANION_PRODUCTS_LIVE } from '@/data/site/products';
 import type { Locale } from '@/data/localized';
 import { trackDownloadClick, trackGuidePdfClick, trackSignUpClick } from '@/utils/analytics';
 import { ButtonLink } from './ui';
@@ -43,7 +44,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     { label: 'Fitur', href: links.fitur },
     { label: 'Jenis Usaha', href: links.jenisUsaha },
     { label: 'Harga', href: links.harga },
-    { label: 'Produk lain', href: links.produkLain },
+    ...(COMPANION_PRODUCTS_LIVE ? [{ label: 'Produk lain', href: links.produkLain }] : []),
     { label: 'FAQ', href: links.faq },
   ];
   const downloads = [
@@ -109,8 +110,8 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header ref={headerRef} className="sticky z-40" style={{ top: -bannerH }}>
-      <div ref={bannerRef} className={isHome ? 'bg-accent text-ink' : 'bg-ink px-5 py-2.5 text-center text-xs text-white md:text-[13px]'}>
-        {isHome ? (
+      <div ref={bannerRef} className={isHome && COMPANION_PRODUCTS_LIVE ? 'bg-accent text-ink' : 'bg-ink px-5 py-2.5 text-center text-xs text-white md:text-[13px]'}>
+        {isHome && COMPANION_PRODUCTS_LIVE ? (
           <a href="#produk-lain" onClick={() => setMenuOpen(false)} className="group mx-auto flex min-h-11 w-fit items-center gap-2.5 px-4 py-2 text-[13px] leading-snug sm:gap-3 sm:text-sm">
             <span className="rounded bg-ink px-1.5 py-1 text-[10px] font-extrabold tracking-widest text-white uppercase">Baru</span>
             <span className="flex flex-col sm:flex-row sm:items-center sm:gap-2">

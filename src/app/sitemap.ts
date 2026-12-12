@@ -3,6 +3,7 @@ import { siteDetails } from "@/data/siteDetails";
 import { DEFAULT_LOCALE, LOCALES, localePath } from "@/data/localized";
 import { getGuides } from "@/data/site/panduan";
 import { getPublishedPosts } from "@/data/site/blog";
+import { COMPANION_PRODUCTS_LIVE } from "@/data/site/products";
 
 /**
  * Setiap halaman didaftarkan sekali per bahasa, dan setiap entri menyebut
@@ -26,7 +27,7 @@ const paths = [
   { path: "/usaha/renang", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/usaha/rental-mobil", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/web-admin", changeFrequency: "monthly" as const, priority: 0.9 },
-  { path: "/accounting", changeFrequency: "monthly" as const, priority: 0.8 },
+  ...(COMPANION_PRODUCTS_LIVE ? [{ path: "/accounting", changeFrequency: "monthly" as const, priority: 0.8 }] : []),
   { path: "/download", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/faq", changeFrequency: "monthly" as const, priority: 0.7 },
   { path: "/panduan", changeFrequency: "monthly" as const, priority: 0.7 },

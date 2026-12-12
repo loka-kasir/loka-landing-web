@@ -1,5 +1,12 @@
 import { ACCOUNTING_APP_URL } from '@/data/site/accounting';
 
+/**
+ * Saklar produk lain (HRIS, Billing, Accounting). `false` = disembunyikan dari
+ * landing: banner beranda, menu & bagian "Produk lain", kolom footer, halaman
+ * /accounting (404) dan entri sitemap-nya. Ubah ke `true` untuk menampilkan lagi.
+ */
+export const COMPANION_PRODUCTS_LIVE = false;
+
 export const companionProducts = [
   {
     key: 'hris',

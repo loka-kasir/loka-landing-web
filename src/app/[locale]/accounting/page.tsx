@@ -5,6 +5,7 @@ import { ArrowRight, Boxes, ChartColumn, Check, ExternalLink, FileText, Landmark
 import { siteDetails } from '@/data/siteDetails';
 import { getAccountingCopy } from '@/data/site/accounting';
 import { siteLinks } from '@/data/site/links';
+import { COMPANION_PRODUCTS_LIVE } from '@/data/site/products';
 import { LOCALES, type Locale } from '@/data/localized';
 import { alternatesFor } from '@/lib/hreflang';
 import { ButtonLink, Container, IconTile, PageHero, SectionHeading } from '@/components/site/ui';
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (!(LOCALES as readonly string[]).includes(locale)) notFound();
+  if (!COMPANION_PRODUCTS_LIVE || !(LOCALES as readonly string[]).includes(locale)) notFound();
   const copy = getAccountingCopy(locale as Locale);
   return {
     title: `${copy.metaTitle} | ${siteDetails.siteName}`,
@@ -36,7 +37,8 @@ const FLOW_ICONS: LucideIcon[] = [Store, BookOpen, FileText];
 
 export default async function AccountingPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
-  if (!(LOCALES as readonly string[]).includes(raw)) notFound();
+  // Dimatikan sementara bersama produk lain; lihat COMPANION_PRODUCTS_LIVE.
+  if (!COMPANION_PRODUCTS_LIVE || !(LOCALES as readonly string[]).includes(raw)) notFound();
   const locale = raw as Locale;
   const c = getAccountingCopy(locale);
   const l = siteLinks(locale);
