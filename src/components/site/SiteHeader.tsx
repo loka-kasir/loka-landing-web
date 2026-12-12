@@ -143,7 +143,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           </Link>
 
           <nav aria-label="Menu utama" className="hidden lg:block">
-            <ul className="flex items-center gap-5 text-[15px] font-medium xl:gap-8">
+            <ul className="flex items-center gap-5 text-[15px] font-medium xl:gap-6">
               {nav.map(item => (
                 <li key={item.label}>
                   <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className={clsx('transition-colors hover:text-brand', isActive(item.href) ? 'font-bold text-brand' : 'text-ink')}>
@@ -168,16 +168,18 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                   );
                 })}
                 {/* Panduan Pengguna PDF: diunduh langsung, dipisah garis dari ikon toko. */}
-                <span aria-hidden className="mx-1 h-6 w-px bg-line" />
+                <span aria-hidden className="h-6 w-px bg-line" />
                 <a
                   href={links.panduanPdf}
                   download
                   aria-label="Download Panduan Pengguna (PDF)"
-                  title="Panduan Pengguna (PDF)"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-tint text-brand transition-colors hover:bg-brand hover:text-white"
+                  title="Download Panduan Pengguna (PDF)"
+                  className="inline-flex h-9 w-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-tint text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white xl:w-auto xl:px-3"
                   onClick={() => trackGuidePdfClick('header')}
                 >
-                  <FileText size={17} aria-hidden />
+                  <FileText size={16} aria-hidden />
+                  {/* Label teks hanya di layar lebar; di bawah xl header tidak muat. */}
+                  <span className="hidden xl:inline">Panduan Pengguna</span>
                 </a>
               </li>
             </ul>
