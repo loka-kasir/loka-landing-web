@@ -3,20 +3,20 @@
 import Link from 'next/link';
 import clsx from 'clsx';
 import { Bot, MessageCircle, Send, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 
 import type { Locale } from '@/data/localized';
 import { chatSuggestions, matchChatTopic, supportChatCopy, technicalChatCopy, type ChatTopic } from '@/data/site/supportChat';
 import { fetchPrices, formatPrice } from '@/lib/pricing';
 import { guideReply, quickReply, type ChatReply } from '@/lib/supportChatReply';
 import type { GuideAnswer } from '@/lib/supportGuideSearch';
-import { trackContactClick } from '@/utils/analytics';
+import { TANYA_LOKA_PATH } from '@/lib/tanyaLoka/path';
 import FloatingWa from './FloatingWa';
-import { WhatsAppIcon } from './ui';
 
 type ChatLinks = Record<'pricing' | 'register' | 'download' | 'guide' | 'faq' | 'whatsapp', string>;
 type ProPrice = { monthly: string; yearly: string };
-type Reply = ChatReply | { kind: 'pending' } | { kind: 'unavailable' };
+type Reply = ChatReply | { kind: 'pending' } | { kind: 'unavailable' } | { kind: 'ai'; text: string };
+type AiMessage = { role: 'user' | 'assistant'; content: string };
 type Turn = { id: number; question: string; reply: Reply; price?: ProPrice };
 
 // Jeda sebelum balasan tampil. Jawaban yang muncul di milidetik yang sama
@@ -24,6 +24,9 @@ type Turn = { id: number; question: string; reply: Reply; price?: ProPrice };
 const typingDelay = 550;
 
 const backofficeOrigin = 'https://app.lokakasir.id';
+
+// Basa-basi yang tetap dijawab di perangkat: instan dan tanpa biaya AI.
+const localTalks = new Set(['greeting', 'thanks', 'bye', 'ack', 'empty']);
 
 // Dibuka di dalam panel Web Admin, yang sudah punya tombol tutupnya sendiri.
 const subscribeNever = () => () => {};
@@ -66,18 +69,20 @@ function TypingDots({ label }: { label: string }) {
   );
 }
 
-function WhatsAppReply({ href, children }: { href: string; children: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => trackContactClick('whatsapp', 'support_chat_reply')}
-      className={`${suggestionButton} mt-3 inline-flex items-center gap-2`}
-    >
-      <WhatsAppIcon size={16} />{children}
-    </a>
-  );
+const linkPattern = /(https?:\/\/[^\s)]+[^\s).,!?])|\*\*([^*]+)\*\*/g;
+
+function AiText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(linkPattern)) {
+    parts.push(text.slice(last, match.index));
+    parts.push(match[1]
+      ? <a key={match.index} href={match[1]} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-dark underline underline-offset-2">{match[1].replace(/^https:\/\/www\.lokakasir\.id/, 'lokakasir.id')}</a>
+      : <strong key={match.index}>{match[2]}</strong>);
+    last = match.index + match[0].length;
+  }
+  parts.push(text.slice(last));
+  return <p className="whitespace-pre-line">{parts}</p>;
 }
 
 function GuideReply({ guide, closeChat, embedded }: { guide: GuideAnswer; closeChat: () => void; embedded: boolean }) {
@@ -161,10 +166,42 @@ export default function SupportChat({ locale, links, embedded = false }: { local
     return prices.current;
   }
 
+  function history(question: string): AiMessage[] {
+    const messages = turns.flatMap(({ question: asked, reply }): AiMessage[] => {
+      const answer = reply.kind === 'ai' || reply.kind === 'talk' ? reply.text : reply.kind === 'guide' ? reply.guide.title : '';
+      return answer ? [{ role: 'user', content: asked }, { role: 'assistant', content: answer }] : [{ role: 'user', content: asked }];
+    });
+    return [...messages, { role: 'user', content: question }];
+  }
+
+  /** Jawaban AI dialirkan ke gelembungnya; `false` bila AI tidak bisa dipakai sama sekali. */
+  async function askAi(id: number, question: string) {
+    const update = (text: string) => setTurns((current) => current.map((turn) => turn.id === id ? { ...turn, reply: { kind: 'ai', text } } : turn));
+    let text = '';
+    try {
+      const response = await fetch(TANYA_LOKA_PATH, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history(question), locale, page: embedded ? 'Web Admin (pemilik usaha yang sudah login)' : window.location.pathname }),
+      });
+      if (!response.ok || !response.body) return false;
+      const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        text += value;
+        update(text);
+      }
+    } catch {
+      // Jawaban yang terputus di tengah tetap dibiarkan tampil.
+    }
+    return text.trim().length > 0;
+  }
+
   function ask(question: string, direct?: ChatReply) {
     const id = nextId.current++;
     const last = turns.at(-1)?.reply;
-    const previous = last && last.kind !== 'pending' && last.kind !== 'unavailable' ? last : undefined;
+    const previous = last && last.kind !== 'pending' && last.kind !== 'unavailable' && last.kind !== 'ai' ? last : undefined;
     const quick = direct ?? quickReply(copy, locale, question, previous);
     setTurns((current) => [...current, { id, question, reply: { kind: 'pending' } }]);
 
@@ -172,6 +209,15 @@ export default function SupportChat({ locale, links, embedded = false }: { local
     const finish = (reply: Reply, price?: ProPrice) => void typed.then(() => {
       setTurns((current) => current.map((turn) => turn.id === id ? { ...turn, reply, price } : turn));
     });
+    if (!direct && !(quick?.kind === 'talk' && localTalks.has(quick.talk))) {
+      // Bot kata kunci lama menjadi cadangan saat AI tidak menjawab.
+      void askAi(id, question).then((answered) => answered || answerLocally(question, previous, quick, finish));
+      return;
+    }
+    answerLocally(question, previous, quick, finish);
+  }
+
+  function answerLocally(question: string, previous: ChatReply | undefined, quick: ChatReply | undefined, finish: (reply: Reply, price?: ProPrice) => void) {
     if (quick) {
       // Harga rupiah diambil dari sumber yang sama dengan halaman harga.
       if (locale === 'id' && quick.kind === 'topic' && quick.topic === 'pricing') void loadPrice().then((price) => finish(quick, price));
@@ -184,10 +230,6 @@ export default function SupportChat({ locale, links, embedded = false }: { local
       const topic = matchChatTopic(copy, question);
       finish(topic ? { kind: 'topic', topic } : { kind: 'unavailable' });
     });
-  }
-
-  function whatsappAbout(question: string) {
-    return `${links.whatsapp.split('?')[0]}?text=${encodeURIComponent(technicalChatCopy.handoffMessage(question))}`;
   }
 
   function sendQuestion(event: FormEvent<HTMLFormElement>) {
@@ -294,19 +336,11 @@ export default function SupportChat({ locale, links, embedded = false }: { local
                         </>
                       )}
                       {reply.kind === 'pending' && <TypingDots label={copy.typing} />}
+                      {reply.kind === 'ai' && <AiText text={reply.text} />}
                       {reply.kind === 'talk' && <p>{reply.text}</p>}
                       {talk && talk.suggest && <div className="mt-3">{suggestions}</div>}
-                      {talk && talk.whatsapp && <WhatsAppReply href={links.whatsapp}>{copy.whatsapp}</WhatsAppReply>}
-                      {reply.kind === 'handoff' && (
-                        <>
-                          <p>{technicalChatCopy.handoff}</p>
-                          <WhatsAppReply href={whatsappAbout(question)}>{technicalChatCopy.handoffAction}</WhatsAppReply>
-                        </>
-                      )}
+                      {reply.kind === 'handoff' && <p>{technicalChatCopy.handoff}</p>}
                       {reply.kind === 'fallback' && <p>{copy.fallback}</p>}
-                      {reply.kind === 'fallback' && locale === 'id' && (
-                        <WhatsAppReply href={whatsappAbout(question)}>{technicalChatCopy.handoffAction}</WhatsAppReply>
-                      )}
                       {response && <p>{price ? technicalChatCopy.price(price.monthly, price.yearly) : response.answer}</p>}
                       {response && response.action && link && (
                         <ChatLink href={links[link]} onClick={closeChat} embedded={embedded} className={answerLink}>
@@ -341,10 +375,7 @@ export default function SupportChat({ locale, links, embedded = false }: { local
                 className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white hover:bg-brand-dark disabled:bg-tint disabled:text-brand-dark"
               ><Send size={18} aria-hidden /></button>
             </form>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContactClick('whatsapp', 'support_chat')} className="inline-flex min-h-8 items-center gap-1.5 text-sm font-semibold text-brand-dark hover:underline">
-                <WhatsAppIcon size={16} />{copy.whatsapp}
-              </a>
+            <div className="mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
               <ChatLink href={links.faq} onClick={closeChat} embedded={embedded} className="inline-flex min-h-8 items-center text-sm font-semibold text-body hover:underline">{copy.faq}</ChatLink>
             </div>
           </footer>

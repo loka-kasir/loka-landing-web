@@ -1,5 +1,5 @@
 import type { Locale } from '@/data/localized';
-import { SERVICE_HOURS } from '@/data/site/links';
+import { SERVICE_HOURS, WHATSAPP_DISPLAY } from '@/data/site/links';
 
 const topics = ['offline', 'printer', 'qris', 'trial', 'pricing', 'register', 'download'] as const;
 export type ChatTopic = (typeof topics)[number];
@@ -19,8 +19,6 @@ export type ChatTalk = (typeof talks)[number] | 'empty' | 'pick';
 type TalkCopy = {
   matches: RegExp;
   answer: string;
-  /** Tombol WhatsApp ikut tampil di balasannya. */
-  whatsapp?: boolean;
   /** Contoh pertanyaan ikut tampil di balasannya. */
   suggest?: boolean;
 };
@@ -71,9 +69,7 @@ export const technicalChatCopy = {
   chooseNearest: 'Saya belum yakin maksudnya. Mungkin salah satu dari ini?',
   price: (monthly: string, yearly: string) =>
     `Paket Pro ${monthly} per bulan atau ${yearly} per tahun, semua fitur sudah termasuk. Akun baru bisa mencoba gratis 14 hari sejak transaksi pertama. Paket 3 tahun dan rinciannya ada di halaman harga.`,
-  handoff: 'Kendala seperti ini sebaiknya dicek langsung oleh admin supaya tidak salah langkah. Kirim lewat WhatsApp, dan sertakan nama toko serta tangkapan layarnya bila ada.',
-  handoffAction: 'Kirim pertanyaan ini ke admin',
-  handoffMessage: (question: string) => `Halo Admin Loka Kasir, saya butuh bantuan: “${question}”`,
+  handoff: 'Saya belum menemukan panduan untuk kendala ini. Ceritakan lebih detail: perangkatnya apa, pesan galat yang muncul, dan langkah yang sudah dicoba. Bisa juga cek Buku Panduan.',
   guide: 'Buka panduan lengkap',
   faq: 'Buka FAQ terkait',
   pdf: 'Buka bagian ini di Buku Panduan (PDF)',
@@ -90,7 +86,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
     close: 'Tutup chat',
     whatsapp: 'Hubungi admin via WhatsApp',
     faq: 'Lihat FAQ',
-    fallback: 'Maaf, saya belum menemukan jawabannya di Buku Panduan. Coba tulis dengan kata lain atau sebutkan fiturnya, misalnya “cara refund” atau “printer tidak mencetak”. Bisa juga langsung tanya admin lewat WhatsApp.',
+    fallback: 'Maaf, saya belum menemukan jawabannya di Buku Panduan. Coba tulis dengan kata lain atau sebutkan fiturnya, misalnya “cara refund” atau “printer tidak mencetak”. ',
     typing: 'Tanya Loka sedang mengetik',
     yesNo: /^(?:apakah|apa|bisa|boleh|ada|mendukung)\b|\b(?:ga|gak|nggak|ngga|tidak|kah)(?: (?:kak|min|ya|sih))*[?!.\s]*$/u,
     hello: 'Halo!',
@@ -126,8 +122,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
           'siapa bot robot manusia mesin ai nama namamu namanya chatbot',
           'ini kamu anda lu lo kau saya aku gw gue ngobrol bicara chat ngomong dengan sama atau apa bukan asli beneran orang admin cs kah',
         ),
-        answer: 'Saya Tanya Loka, bot bantuan Loka Kasir, bukan manusia. Saya mencarikan jawaban dari Buku Panduan dan FAQ. Kalau perlu bicara dengan orang, admin kami ada di WhatsApp.',
-        whatsapp: true,
+        answer: 'Saya Tanya Loka, bot bantuan Loka Kasir, bukan manusia. Saya mencarikan jawaban dari Buku Panduan dan FAQ.',
       },
       capabilities: {
         matches: /^(?:(?:kamu|anda|bot|loka) )?(?:bisa|dapat) (?:(?:bantu|membantu|tanya|nanya|jawab|ngapain) )?apa(?: (?:saja|aja))?$|^(?:help|bantuan|tolong|apa (?:saja |aja )?yang bisa (?:di)?(?:tanya|tanyakan|bantu))$/u,
@@ -146,8 +141,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
           'admin cs operator wa whatsapp kontak telepon telpon telp nomor nomer customer teknisi sales marketing email',
           'mau ingin pengen bisa boleh minta tolong hubungi menghubungi dihubungi bicara ngomong ngobrol chat chatting call no hp service orang orangnya langsung sama dengan ke ada yang saya aku aja saja sambungkan sambungin tim loka kasir gimana bagaimana cara dimana mana berapa support bantuan lewat via',
         ),
-        answer: `Bisa. Admin kami melayani lewat WhatsApp. ${SERVICE_HOURS}.`,
-        whatsapp: true,
+        answer: `Bisa. Admin kami melayani lewat WhatsApp ${WHATSAPP_DISPLAY}. ${SERVICE_HOURS}.`,
       },
       miss: {
         matches: new RegExp(
@@ -155,12 +149,11 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
           + '|^(?:ga|gak|nggak|ngga|tidak|tdk|kurang|belum) (?:jelas|nyambung|membantu|ngerti|mengerti|paham|guna|berguna|sesuai|pas|tepat|cocok|menjawab|terjawab)$',
           'u',
         ),
-        answer: 'Maaf, jawaban saya belum pas. Coba tulis ulang dengan menyebut fiturnya, misalnya “stok opname” atau “printer”. Kalau masih belum ketemu, admin kami bisa membantu lewat WhatsApp.',
-        whatsapp: true,
+        answer: 'Maaf, jawaban saya belum pas. Coba tulis ulang dengan menyebut fiturnya, misalnya “stok opname” atau “printer”.',
       },
       next: {
         matches: /^(?:terus|trus|lalu|selanjutnya|lanjut|next|kemudian|(?:abis|habis|setelah|sehabis) itu)(?: (?:gimana|bagaimana|apa|apalagi|apa lagi|ngapain))?$/u,
-        answer: 'Itu sudah semua langkahnya. Kalau ada yang macet di tengah jalan, tulis kendalanya di sini atau tanya admin lewat WhatsApp.',
+        answer: 'Itu sudah semua langkahnya. Kalau ada yang macet di tengah jalan, tulis kendalanya di sini.',
       },
       pick: {
         matches: /^$/u,
@@ -231,7 +224,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
     close: 'Close chat',
     whatsapp: 'Contact support on WhatsApp',
     faq: 'View FAQ',
-    fallback: 'I don’t have an answer for that yet. Check the FAQ or ask our support team on WhatsApp.',
+    fallback: 'I don’t have an answer for that yet. Try rephrasing, or check the FAQ.',
     typing: 'Ask Loka is typing',
     hello: 'Hi!',
     talk: {
@@ -249,8 +242,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       },
       identity: {
         matches: /^(?:who are you|what are you|are you (?:a )?(?:bot|robot|human|real(?: person)?)|is this a (?:bot|robot|human|real person))$/u,
-        answer: 'I’m Ask Loka, an automated help bot for Loka Kasir, not a person. If you’d rather talk to someone, our team is on WhatsApp.',
-        whatsapp: true,
+        answer: 'I’m Ask Loka, an automated help bot for Loka Kasir, not a person.',
       },
       capabilities: {
         matches: /^(?:help|what can you do|what can i ask)$/u,
@@ -259,8 +251,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       },
       human: {
         matches: /^(?:(?:can|may|could) i )?(?:(?:talk|speak|chat) (?:to|with) )?(?:a |an |the |your )?(?:human|agent|person|someone|support|staff|representative|real person|team)$|^(?:contact|phone|whatsapp|email)(?: number)?$/u,
-        answer: 'Sure. Our team answers on WhatsApp.',
-        whatsapp: true,
+        answer: 'Sure. Our team answers on WhatsApp at +62 838-7896-0539.',
       },
       ack: {
         matches: /^(?:ok|okay|got it|i see|alright|cool|great|nice|perfect|understood)$/u,
@@ -320,7 +311,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
     close: 'Tutup sembang',
     whatsapp: 'Hubungi pasukan kami di WhatsApp',
     faq: 'Lihat soalan lazim',
-    fallback: 'Saya belum ada jawapan untuk soalan itu. Semak soalan lazim atau tanya pasukan kami melalui WhatsApp.',
+    fallback: 'Saya belum ada jawapan untuk soalan itu. Cuba tulis semula, atau semak soalan lazim.',
     typing: 'Tanya Loka sedang menaip',
     hello: 'Hai!',
     salutes: [[/\bass?alamu/u, 'Waalaikumussalam!']],
@@ -335,13 +326,11 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       },
       identity: {
         matches: /^(?:(?:awak|anda|ini) (?:siapa|bot|robot|manusia)(?: ke)?|siapa (?:awak|anda|ini))$/u,
-        answer: 'Saya Tanya Loka, bot bantuan automatik Loka Kasir, bukan manusia. Untuk bercakap dengan orang sebenar, pasukan kami ada di WhatsApp.',
-        whatsapp: true,
+        answer: 'Saya Tanya Loka, bot bantuan automatik Loka Kasir, bukan manusia.',
       },
       human: {
         matches: /^(?:(?:nak|mahu|boleh) (?:cakap|bercakap|hubungi|sembang) (?:dengan )?)?(?:admin|staf|orang|pasukan|manusia|ejen)$|^(?:nombor|hubungi|whatsapp|telefon)(?: (?:telefon|whatsapp|admin))?$/u,
-        answer: 'Boleh. Pasukan kami menjawab melalui WhatsApp.',
-        whatsapp: true,
+        answer: 'Boleh. Pasukan kami menjawab melalui WhatsApp di +62 838-7896-0539.',
       },
       ack: {
         matches: /^(?:ok|okay|okey|baik|baiklah|faham|bagus)$/u,
@@ -401,7 +390,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
     close: 'チャットを閉じる',
     whatsapp: 'WhatsAppで担当者に相談',
     faq: 'よくある質問',
-    fallback: 'その質問にはまだお答えできません。よくある質問をご覧いただくか、WhatsAppで担当者にご相談ください。',
+    fallback: 'その質問にはまだお答えできません。言い換えてみるか、よくある質問をご覧ください。',
     typing: '入力中です',
     hello: 'こんにちは。',
     talk: {
@@ -415,13 +404,11 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       },
       identity: {
         matches: /^(?:あなたは)?(?:誰|だれ|ボット|ロボット|人間)(?:ですか|なの|か)?$/u,
-        answer: 'Loka Kasirの自動応答ボットです。担当者とのやり取りをご希望の場合は、WhatsAppでご相談ください。',
-        whatsapp: true,
+        answer: 'Loka Kasirの自動応答ボットです。',
       },
       human: {
         matches: /担当者|オペレーター|人と話|電話|問い合わせ/u,
-        answer: '承知しました。WhatsAppで担当者がご案内します。',
-        whatsapp: true,
+        answer: '承知しました。WhatsApp（+62 838-7896-0539）で担当者がご案内します。',
       },
       ack: {
         matches: /^(?:わかりました|分かりました|了解(?:です|しました)?|なるほど|ok|はい)$/u,
