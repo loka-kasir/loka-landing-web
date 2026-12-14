@@ -2,21 +2,19 @@
 
 import Link from 'next/link';
 import clsx from 'clsx';
-import { Bot, MessageCircle, Send, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
+import { Bot, MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 
 import type { Locale } from '@/data/localized';
-import { chatSuggestions, matchChatTopic, supportChatCopy, technicalChatCopy, type ChatTopic } from '@/data/site/supportChat';
+import { chatSuggestions, matchChatTopic, supportChatCopy, technicalChatCopy, type ChatCopy, type ChatTopic } from '@/data/site/supportChat';
 import { fetchPrices, formatPrice } from '@/lib/pricing';
 import { guideReply, quickReply, type ChatReply } from '@/lib/supportChatReply';
 import type { GuideAnswer } from '@/lib/supportGuideSearch';
-import { TANYA_LOKA_PATH } from '@/lib/tanyaLoka/path';
 import FloatingWa from './FloatingWa';
 
-type ChatLinks = Record<'pricing' | 'register' | 'download' | 'guide' | 'faq' | 'whatsapp', string>;
+type ChatLinks = Record<'pricing' | 'register' | 'login' | 'download' | 'guide' | 'faq' | 'whatsapp', string>;
 type ProPrice = { monthly: string; yearly: string };
-type Reply = ChatReply | { kind: 'pending' } | { kind: 'unavailable' } | { kind: 'ai'; text: string };
-type AiMessage = { role: 'user' | 'assistant'; content: string };
+type Reply = ChatReply | { kind: 'pending' } | { kind: 'unavailable' };
 type Turn = { id: number; question: string; reply: Reply; price?: ProPrice };
 
 // Jeda sebelum balasan tampil. Jawaban yang muncul di milidetik yang sama
@@ -24,9 +22,6 @@ type Turn = { id: number; question: string; reply: Reply; price?: ProPrice };
 const typingDelay = 550;
 
 const backofficeOrigin = 'https://app.lokakasir.id';
-
-// Basa-basi yang tetap dijawab di perangkat: instan dan tanpa biaya AI.
-const localTalks = new Set(['greeting', 'thanks', 'bye', 'ack', 'empty']);
 
 // Dibuka di dalam panel Web Admin, yang sudah punya tombol tutupnya sendiri.
 const subscribeNever = () => () => {};
@@ -69,20 +64,21 @@ function TypingDots({ label }: { label: string }) {
   );
 }
 
-const linkPattern = /(https?:\/\/[^\s)]+[^\s).,!?])|\*\*([^*]+)\*\*/g;
-
-function AiText({ text }: { text: string }) {
-  const parts: ReactNode[] = [];
-  let last = 0;
-  for (const match of text.matchAll(linkPattern)) {
-    parts.push(text.slice(last, match.index));
-    parts.push(match[1]
-      ? <a key={match.index} href={match[1]} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-dark underline underline-offset-2">{match[1].replace(/^https:\/\/www\.lokakasir\.id/, 'lokakasir.id')}</a>
-      : <strong key={match.index}>{match[2]}</strong>);
-    last = match.index + match[0].length;
-  }
-  parts.push(text.slice(last));
-  return <p className="whitespace-pre-line">{parts}</p>;
+/**
+ * Live chat AI hanya untuk yang sudah punya akun: dijawab di Web Admin dan
+ * aplikasi, atas nama akunnya. Di situs publik bot kata kunci yang menjawab.
+ */
+function LiveChatInvite({ copy, links, compact }: { copy: ChatCopy['liveChat']; links: ChatLinks; compact?: boolean }) {
+  return (
+    <div className={clsx('rounded-xl border border-brand/25 bg-tint p-3', compact ? 'mt-3' : '')}>
+      <p className="flex items-center gap-1.5 text-sm font-bold text-brand-dark"><Sparkles size={16} aria-hidden />{copy.title}</p>
+      {!compact && <p className="mt-1 text-sm">{copy.body}</p>}
+      <div className="mt-2 flex flex-wrap gap-2">
+        <a href={links.register} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center rounded-full bg-brand px-3 text-sm font-bold text-white hover:bg-brand-dark">{copy.register}</a>
+        <a href={links.login} target="_blank" rel="noopener noreferrer" className={suggestionButton + ' inline-flex min-h-9 items-center'}>{copy.login}</a>
+      </div>
+    </div>
+  );
 }
 
 function GuideReply({ guide, closeChat, embedded }: { guide: GuideAnswer; closeChat: () => void; embedded: boolean }) {
@@ -166,42 +162,10 @@ export default function SupportChat({ locale, links, embedded = false }: { local
     return prices.current;
   }
 
-  function history(question: string): AiMessage[] {
-    const messages = turns.flatMap(({ question: asked, reply }): AiMessage[] => {
-      const answer = reply.kind === 'ai' || reply.kind === 'talk' ? reply.text : reply.kind === 'guide' ? reply.guide.title : '';
-      return answer ? [{ role: 'user', content: asked }, { role: 'assistant', content: answer }] : [{ role: 'user', content: asked }];
-    });
-    return [...messages, { role: 'user', content: question }];
-  }
-
-  /** Jawaban AI dialirkan ke gelembungnya; `false` bila AI tidak bisa dipakai sama sekali. */
-  async function askAi(id: number, question: string) {
-    const update = (text: string) => setTurns((current) => current.map((turn) => turn.id === id ? { ...turn, reply: { kind: 'ai', text } } : turn));
-    let text = '';
-    try {
-      const response = await fetch(TANYA_LOKA_PATH, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history(question), locale, page: embedded ? 'Web Admin (pemilik usaha yang sudah login)' : window.location.pathname }),
-      });
-      if (!response.ok || !response.body) return false;
-      const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        text += value;
-        update(text);
-      }
-    } catch {
-      // Jawaban yang terputus di tengah tetap dibiarkan tampil.
-    }
-    return text.trim().length > 0;
-  }
-
   function ask(question: string, direct?: ChatReply) {
     const id = nextId.current++;
     const last = turns.at(-1)?.reply;
-    const previous = last && last.kind !== 'pending' && last.kind !== 'unavailable' && last.kind !== 'ai' ? last : undefined;
+    const previous = last && last.kind !== 'pending' && last.kind !== 'unavailable' ? last : undefined;
     const quick = direct ?? quickReply(copy, locale, question, previous);
     setTurns((current) => [...current, { id, question, reply: { kind: 'pending' } }]);
 
@@ -209,15 +173,6 @@ export default function SupportChat({ locale, links, embedded = false }: { local
     const finish = (reply: Reply, price?: ProPrice) => void typed.then(() => {
       setTurns((current) => current.map((turn) => turn.id === id ? { ...turn, reply, price } : turn));
     });
-    if (!direct && !(quick?.kind === 'talk' && localTalks.has(quick.talk))) {
-      // Bot kata kunci lama menjadi cadangan saat AI tidak menjawab.
-      void askAi(id, question).then((answered) => answered || answerLocally(question, previous, quick, finish));
-      return;
-    }
-    answerLocally(question, previous, quick, finish);
-  }
-
-  function answerLocally(question: string, previous: ChatReply | undefined, quick: ChatReply | undefined, finish: (reply: Reply, price?: ProPrice) => void) {
     if (quick) {
       // Harga rupiah diambil dari sumber yang sama dengan halaman harga.
       if (locale === 'id' && quick.kind === 'topic' && quick.topic === 'pricing') void loadPrice().then((price) => finish(quick, price));
@@ -306,6 +261,8 @@ export default function SupportChat({ locale, links, embedded = false }: { local
           <div ref={conversation} className="relative flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-soft p-4 [overflow-wrap:anywhere]">
             <p className={botBubble}>{copy.welcome}</p>
             {suggestions}
+            {/* Di Web Admin orangnya sudah login; ajakan membuat akun tidak berlaku. */}
+            {!embedded && <LiveChatInvite copy={copy.liveChat} links={links} />}
             <div role="log" aria-labelledby={`${panelId}-title`} className="flex flex-col gap-3">
               {turns.map(({ id, question, reply, price }, index) => {
                 const response = reply.kind === 'topic' && copy.topics[reply.topic];
@@ -336,11 +293,13 @@ export default function SupportChat({ locale, links, embedded = false }: { local
                         </>
                       )}
                       {reply.kind === 'pending' && <TypingDots label={copy.typing} />}
-                      {reply.kind === 'ai' && <AiText text={reply.text} />}
                       {reply.kind === 'talk' && <p>{reply.text}</p>}
                       {talk && talk.suggest && <div className="mt-3">{suggestions}</div>}
                       {reply.kind === 'handoff' && <p>{technicalChatCopy.handoff}</p>}
                       {reply.kind === 'fallback' && <p>{copy.fallback}</p>}
+                      {!embedded && (reply.kind === 'handoff' || reply.kind === 'fallback' || (reply.kind === 'talk' && (reply.talk === 'human' || reply.talk === 'miss'))) && (
+                        <LiveChatInvite copy={copy.liveChat} links={links} compact />
+                      )}
                       {response && <p>{price ? technicalChatCopy.price(price.monthly, price.yearly) : response.answer}</p>}
                       {response && response.action && link && (
                         <ChatLink href={links[link]} onClick={closeChat} embedded={embedded} className={answerLink}>

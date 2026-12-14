@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Tanya Loka AI
 
-- Widget `src/components/site/SupportChat.tsx` (juga di-embed Web Admin lewat `/tanya-loka/embed`) mengirim pertanyaan ke `POST /api/tanya-loka`, ditangani `worker.ts` → `src/lib/tanyaLoka/server.ts` (DeepSeek `deepseek-chat`, streaming teks). Bahan jawaban: `src/lib/tanyaLoka/knowledge.ts` (Panduan, FAQ id, harga) — jangan masukkan kode/detail internal.
-- Status selain 200 → widget jatuh ke bot kata kunci lama (`npm run chat:check`; 11 kasus memang sudah gagal sebelum AI ditambahkan).
-- Secret: `npx wrangler secret put DEEPSEEK_API_KEY`; lokal isi `.dev.vars`. Rate limit binding `TANYA_LOKA_LIMIT` (10/menit/IP) di `wrangler.jsonc`.
+- Live chat AI hanya untuk pengguna yang login: aplikasi (Flutter) dan Web Admin (`loka-kasir-web` `TanyaLokaChat`) memanggil `POST /tanya-loka` di `loka-kasir-service` (DeepSeek + alat baca angka toko dengan token pengguna, 30 pertanyaan/jam per usaha).
+- Situs publik (`src/components/site/SupportChat.tsx`) tetap bot kata kunci + kartu ajakan Daftar/Masuk (`liveChat` di `src/data/site/supportChat.ts`). Regresi bot: `npm run chat:check` (11 kasus memang sudah gagal sebelum AI ditambahkan).
+- Situs ini hanya menyajikan bahannya: `GET /api/tanya-loka/knowledge` (`worker.ts` → `src/lib/tanyaLoka/server.ts`, isi dari `knowledge.ts`: Panduan, FAQ id, harga). Jangan masukkan kode/detail internal — model bisa dipancing membocorkan isi prompt.
 - Uji worker hasil build: `npm run build:vinext` lalu `npx wrangler dev --config dist/server/wrangler.json --local --local-upstream localhost:8799 --port 8799` (tanpa `--local-upstream` semua request jadi 307 karena host ditulis ulang ke `lokakasir.id`).

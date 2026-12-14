@@ -1,6 +1,6 @@
 import handler from 'vinext/server/app-router-entry'
 
-import { handleTanyaLoka, TANYA_LOKA_PATH, type TanyaLokaEnv } from './src/lib/tanyaLoka/server'
+import { handleTanyaLokaKnowledge, TANYA_LOKA_KNOWLEDGE_PATH } from './src/lib/tanyaLoka/server'
 
 export default {
   fetch(...[request, env, ctx]: Parameters<typeof handler.fetch>) {
@@ -11,7 +11,7 @@ export default {
       return Response.redirect(url, 307)
     }
 
-    if (url.pathname === TANYA_LOKA_PATH) return handleTanyaLoka(request, env as TanyaLokaEnv)
+    if (url.pathname === TANYA_LOKA_KNOWLEDGE_PATH) return handleTanyaLokaKnowledge(request)
 
     return handler.fetch(request, env, ctx)
   },

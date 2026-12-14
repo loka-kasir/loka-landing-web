@@ -21,15 +21,6 @@
       "id": "995922d7c5924b73a24deb08fff3cab0"
     }
   ],
-  // Tanya Loka AI: maksimal 10 pertanyaan per IP per menit (src/lib/tanyaLoka/server.ts).
-  // Kunci DeepSeek disimpan sebagai secret: `npx wrangler secret put DEEPSEEK_API_KEY`.
-  "ratelimits": [
-    {
-      "name": "TANYA_LOKA_LIMIT",
-      "namespace_id": "1001",
-      "simple": { "limit": 10, "period": 60 }
-    }
-  ],
   "routes": [
     {
       "pattern": "lokakasir.id/*",

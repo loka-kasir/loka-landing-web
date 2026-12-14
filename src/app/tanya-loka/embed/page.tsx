@@ -9,6 +9,7 @@ export default function ChatEmbedPage() {
     <SupportChat locale="id" embedded links={{
       pricing: links.harga,
       register: links.register,
+      login: links.login,
       download: links.download,
       guide: links.panduan,
       faq: links.faq,

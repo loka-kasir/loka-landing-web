@@ -46,6 +46,8 @@ export type ChatCopy = {
   salutes?: [RegExp, string][];
   hello: string;
   talk: Partial<Record<ChatTalk, TalkCopy>>;
+  /** Ajakan membuat akun: live chat AI hanya untuk yang sudah login. */
+  liveChat: { title: string; body: string; register: string; login: string };
 };
 
 /**
@@ -69,7 +71,7 @@ export const technicalChatCopy = {
   chooseNearest: 'Saya belum yakin maksudnya. Mungkin salah satu dari ini?',
   price: (monthly: string, yearly: string) =>
     `Paket Pro ${monthly} per bulan atau ${yearly} per tahun, semua fitur sudah termasuk. Akun baru bisa mencoba gratis 14 hari sejak transaksi pertama. Paket 3 tahun dan rinciannya ada di halaman harga.`,
-  handoff: 'Saya belum menemukan panduan untuk kendala ini. Ceritakan lebih detail: perangkatnya apa, pesan galat yang muncul, dan langkah yang sudah dicoba. Bisa juga cek Buku Panduan.',
+  handoff: 'Saya belum menemukan panduan untuk kendala ini. Kendala seperti ini bisa dibahas tuntas di live chat Tanya Loka AI setelah Anda masuk akun.',
   guide: 'Buka panduan lengkap',
   faq: 'Buka FAQ terkait',
   pdf: 'Buka bagian ini di Buku Panduan (PDF)',
@@ -77,6 +79,12 @@ export const technicalChatCopy = {
 
 export const supportChatCopy: Record<Locale, ChatCopy> = {
   id: {
+    liveChat: {
+      title: 'Live chat Tanya Loka AI',
+      body: 'Buat akun gratis atau masuk untuk bertanya apa saja: cara pakai, kendala, sampai angka penjualan toko Anda. Jawabannya langsung, tanpa antre admin.',
+      register: 'Buat akun gratis',
+      login: 'Masuk',
+    },
     title: 'Tanya Loka',
     bot: 'Bot bantuan',
     you: 'Anda',
@@ -215,6 +223,12 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
     },
   },
   en: {
+    liveChat: {
+      title: 'Ask Loka AI live chat',
+      body: 'Create a free account or sign in to ask anything: how-tos, problems, even your store’s sales numbers. Answers come right away, no waiting for support.',
+      register: 'Create free account',
+      login: 'Sign in',
+    },
     title: 'Ask Loka',
     bot: 'Support bot',
     you: 'You',
@@ -302,6 +316,12 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
     },
   },
   ms: {
+    liveChat: {
+      title: 'Sembang langsung Tanya Loka AI',
+      body: 'Cipta akaun percuma atau log masuk untuk bertanya apa sahaja: cara guna, masalah, hingga angka jualan kedai anda. Jawapan terus, tanpa menunggu pasukan sokongan.',
+      register: 'Cipta akaun percuma',
+      login: 'Log masuk',
+    },
     title: 'Tanya Loka',
     bot: 'Bot bantuan',
     you: 'Anda',
@@ -381,6 +401,12 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
     },
   },
   ja: {
+    liveChat: {
+      title: 'Ask Loka AI ライブチャット',
+      body: '無料アカウントを作成またはログインすると、使い方やトラブル、お店の売上まで何でも質問できます。サポートを待たずにすぐ回答します。',
+      register: '無料で登録',
+      login: 'ログイン',
+    },
     title: 'Lokaに質問',
     bot: 'サポートボット',
     you: 'あなた',
