@@ -1,4 +1,5 @@
 import { faqsId } from '@/data/faq/id';
+import { featureGuideGroups } from '@/data/site/featureGuides';
 import { getHargaCopy } from '@/data/site/harga';
 import { PANDUAN_PDF, SERVICE_HOURS, SUPPORT_EMAIL, WHATSAPP_DISPLAY } from '@/data/site/links';
 import { getGuides } from '@/data/site/panduan';
@@ -9,7 +10,7 @@ import { fetchPrices, formatPrice } from '@/lib/pricing';
  * Bahan jawaban Tanya Loka AI.
  *
  * Hanya konten yang memang sudah tampil untuk publik di situs ini: Buku
- * Panduan, FAQ, dan halaman harga. Kode sumber, struktur database, dan detail
+ * Panduan, panduan fitur, FAQ, dan halaman harga. Kode sumber, struktur database, dan detail
  * internal sengaja tidak ikut — model yang bisa diajak ngobrol siapa saja bisa
  * dipancing membocorkan apa pun yang ada di promptnya.
  *
@@ -28,6 +29,13 @@ function guidesText() {
     ...(guide.steps ?? []).map((step, i) => `${i + 1}. ${step.title}: ${step.body}`),
     guide.tip && `Tips: ${guide.tip}`,
   ].filter(Boolean).join('\n')).join('\n\n');
+}
+
+function featureGuidesText() {
+  return featureGuideGroups.map(({ group, guides }) => [
+    `## ${group}`,
+    ...guides.map((guide) => [`### ${guide.title}`, ...guide.steps.map((step, i) => `${i + 1}. ${step}`)].join('\n')),
+  ].join('\n\n')).join('\n\n');
 }
 
 function faqText() {
@@ -65,6 +73,9 @@ ${pricingText()}
 
 # Buku Panduan
 ${guidesText()}
+
+# Panduan fitur (dari "Yang baru" di aplikasi)
+${featureGuidesText()}
 
 # FAQ
 ${faqText()}
