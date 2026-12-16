@@ -1,5 +1,5 @@
 {
-  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini). Ditambah: panduan 1.64.0 'Gaji per jam sesuai jadwal' (coach). Ditambah 7 Des 2026: bab Les renang & coach (1.68.0) — daftar online + 2 QR, menu Coach, catatan latihan, jadwal private, dan dasbor web. Ditambah 9 Des 2026: pembaruan lanjutan 1.68.0 — refund sebagian, tiket dapur & alasan batal, satuan kemasan bahan baku, paket timer berhenti sendiri, riwayat sewa & foto kondisi, Mulai Jaga/Buka Loket & absen otomatis, layar pelanggan di tablet/HP lain, QR ulasan Google, promo menu QR & layar pelanggan, dan suara pengumuman kasir.",
+  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini). Ditambah: panduan 1.64.0 'Gaji per jam sesuai jadwal' (coach). Ditambah 7 Des 2026: bab Les renang & coach (1.68.0) — daftar online + 2 QR, menu Coach, catatan latihan, jadwal private, dan dasbor web. Ditambah 9 Des 2026: pembaruan lanjutan 1.68.0 — refund sebagian, tiket dapur & alasan batal, satuan kemasan bahan baku, paket timer berhenti sendiri, riwayat sewa & foto kondisi, Mulai Jaga/Buka Loket & absen otomatis, layar pelanggan di tablet/HP lain, QR ulasan Google, promo menu QR & layar pelanggan, dan suara pengumuman kasir. Ditambah 16 Des 2026: panduan 1.70.0 — peminjaman barang, tanggal terima barang, akun lawan Uang Masuk/Keluar, tanggal saldo awal kas & bank, Nilai Persediaan per tanggal, batas transaksi susulan, lokasi latihan kelas, foto coach di halaman daftar, dan Tanya Loka dengan AI.",
   "groups": [
     {
       "group": "Pesanan & pembayaran",
@@ -121,6 +121,16 @@
             "Pesanan QR meja dan pesan online yang diterima kasir langsung mencetak tiket dapur. Tambahan ke nota yang sedang berjalan hanya mencetak barang barunya.",
             "Stasiun dapur yang memakai printer yang sama mendapat satu tiket gabungan, dan nomor meja ikut tercetak.",
             "Saat menghapus barang dari pesanan yang sudah masuk dapur, pilih alasannya (tamu batal, salah input, habis, atau lainnya). Dapur menerima slip BATAL — JANGAN DIBUAT."
+          ]
+        },
+        {
+          "title": "Pinjamkan barang ke pelanggan",
+          "since": "1.70.0",
+          "steps": [
+            "Buka Riwayat Penjualan, ketuk tombol Alat (…), lalu pilih Peminjaman Barang › Pinjamkan barang.",
+            "Pilih pelanggan atau ketik nama peminjam, tambahkan barang dan jumlahnya, lalu Simpan peminjaman. Peminjaman gratis dan tidak tercatat sebagai penjualan.",
+            "Cetak Nota Peminjaman ke printer struk, atau Kirim PDF ke peminjam lewat WhatsApp. Nota memuat tanda tangan petugas dan peminjam.",
+            "Stok berkurang selama barang dipinjam. Saat barang kembali, buka peminjamannya lalu ketuk Terima pengembalian, sebagian atau semua; stok bertambah lagi."
           ]
         }
       ]
@@ -255,6 +265,16 @@
             "Saat stok masuk dan menyusun resep, pilih satuan kemasan atau satuan dasarnya.",
             "Stok terbaca dalam kemasan dan sisanya, misalnya 7 pcs + 450 mL.",
             "Untuk produk baru, ketuk Simpan & atur resep supaya produk tersimpan dan resepnya langsung terbuka."
+          ]
+        },
+        {
+          "title": "Pilih tanggal terima barang",
+          "since": "1.70.0",
+          "steps": [
+            "Di Pembelian, buka PO lalu ketuk Terima Barang.",
+            "Isi Tanggal terima sesuai hari barang datang, mis. 31 Oktober untuk PO akhir bulan yang baru dicatat sekarang. Bawaannya hari ini, paling awal tanggal PO.",
+            "Stok, hutang supplier, dan saldo Persediaan di neraca ikut bertanggal itu. Pembelian langsung otomatis memakai tanggal belinya.",
+            "Bila ada barang yang Lacak Stok-nya mati, muncul peringatan: stoknya tidak akan bertambah. Nyalakan Lacak Stok di Produk sebelum menerima barang."
           ]
         }
       ]
@@ -404,6 +424,15 @@
             "Bila member aktif melewati kuota, ada masa tenggang 14 hari. Setelah itu hanya pendaftaran member baru yang ditahan; check-in dan perpanjangan member lama tetap jalan.",
             "Untuk menambah kuota, ketuk Tambah kuota lalu pilih 150, 400, atau tanpa batas, bulanan atau tahunan, dan bayar. Bisa juga dari halaman Langganan di Web Admin."
           ]
+        },
+        {
+          "title": "Lokasi latihan kelas",
+          "since": "1.70.0",
+          "steps": [
+            "Di Kelola Kelas, isi nama tempat latihan dan tempel link Google Maps-nya, atau ketuk Pakai lokasi saya sekarang.",
+            "Bila latihan hari itu pindah tempat, buka sesinya lalu ketuk Ganti lokasi. Perubahan hanya berlaku untuk sesi itu.",
+            "Dari layar sesi, ketuk Buka di Maps atau Bagikan lokasi ke WhatsApp. Member dan orang tua melihat lokasi beserta tombol peta saat memesan kelas."
+          ]
         }
       ]
     },
@@ -454,6 +483,15 @@
           "steps": [
             "Dasbor web punya menu yang sama: Member & Murid, Kelas & Jadwal, Coach (rekap & tarif honor), Paket Member, dan Daftar Online.",
             "Dari detail murid di web: cuti, tambah hari, ganti coach, atur jadwal private, tulis catatan latihan, dan kartu member (QR, ganti kartu)."
+          ]
+        },
+        {
+          "title": "Foto coach di halaman daftar",
+          "since": "1.70.0",
+          "steps": [
+            "Buka Murid Renang (atau Member Gym) › tab Daftar Online.",
+            "Ketuk Tambah foto di samping nama coach, lalu ambil foto atau pilih dari galeri. Foto langsung tersimpan.",
+            "Orang tua yang mendaftar online melihat foto coach saat memilih coach. Coach tanpa foto tampil dengan inisial namanya."
           ]
         }
       ]
@@ -688,6 +726,42 @@
             "Rental mobil dan les renang memakai Mulai Jaga / Selesai Jaga. Tombolnya tidak lagi menempel di atas; lembar jaga ditawarkan sendiri saat ada uang diterima. Gym memakai Buka Loket / Tutup Loket.",
             "Membuka dan menutup kasir atau jaga otomatis mencatat absen masuk dan pulang kasirnya. Bila ia sudah absen manual hari itu, tidak tercatat dua kali."
           ]
+        },
+        {
+          "title": "Catat uang masuk & keluar ke akun yang tepat",
+          "since": "1.70.0",
+          "steps": [
+            "Buka Kas & Rekening, pilih kas atau rekeningnya, lalu ketuk Catat › Catat keluar (atau Catat masuk).",
+            "Isi nominal, lalu ketuk Akun lawan dan cari perkiraannya, mis. Beban Transport untuk bensin atau Hutang Pinjaman untuk pinjaman yang masuk.",
+            "Simpan. Daftar mutasi menampilkan akun lawannya dan jurnal langsung memakai akun itu. Kosongkan Akun lawan untuk tetap memakai akun dari kategori."
+          ]
+        },
+        {
+          "title": "Tanggal saldo awal kas & bank",
+          "since": "1.70.0",
+          "steps": [
+            "Buka Kas & Rekening, lalu ubah akun kas atau rekening yang saldo awalnya ingin diberi tanggal.",
+            "Isi Tanggal saldo awal, mis. 31 Oktober bila Anda memindahkan neraca akhir bulan dari pembukuan lama.",
+            "Jurnal saldo awalnya ikut bertanggal itu, sehingga neraca per tanggal tersebut sudah memuatnya. Ketuk ✕ untuk kembali memakai tanggal akun dibuat."
+          ]
+        },
+        {
+          "title": "Nilai Persediaan per tanggal",
+          "since": "1.70.0",
+          "steps": [
+            "Buka Laporan › Nilai Persediaan, lalu pilih Per tanggal, mis. 31 Oktober.",
+            "Laporan menampilkan jumlah dan nilai stok tiap barang per akhir hari itu. Unduh CSV bila perlu dilampirkan ke laporan keuangan.",
+            "Pemilik juga melihat kotak Cocokkan dengan Neraca: nilai stok dibandingkan dengan saldo akun Persediaan di neraca tanggal yang sama, beserta selisih dan penyebab umumnya."
+          ]
+        },
+        {
+          "title": "Batas transaksi susulan",
+          "since": "1.70.0",
+          "steps": [
+            "Buka Pengaturan › Batas transaksi susulan (khusus pemilik).",
+            "Pilih 7, 14, 30, 60, atau 90 hari. Bawaannya 7 hari.",
+            "Penjualan yang lupa dicatat kini bisa diinput sampai sejauh itu lewat Waktu transaksi di layar bayar. Notanya tetap masuk ke shift kasir yang buka pada tanggal itu."
+          ]
         }
       ]
     },
@@ -812,6 +886,15 @@
             "Buka Pengaturan → Akun & Aplikasi → Suara pengumuman kasir, lalu nyalakan. Bawaannya mati.",
             "Saat pertama dinyalakan, suara Loka Kasir diunduh sekali (±3 MB). Setelah itu berjalan tanpa internet.",
             "Kasir mendengar QRIS lunas beserta nominalnya, pesanan QR meja, pesanan siap diantar, dan waktu sewa yang hampir atau sudah habis. Bunyi notifikasi tetap ada walau suara dimatikan."
+          ]
+        },
+        {
+          "title": "Tanya Loka dengan AI",
+          "since": "1.70.0",
+          "steps": [
+            "Ketuk Tanya Loka di aplikasi atau di Web Admin.",
+            "Tanyakan cara pakai dengan bahasa sehari-hari, atau minta angka toko seperti \"bandingkan penjualan per metode bayar bulan ini\". Angkanya dibaca sesuai hak akses akun Anda.",
+            "Setiap pengguna punya 50 pertanyaan AI per bulan; sisanya tampil di atas kolom ketik. Saat offline atau jatahnya habis, Tanya Loka tetap menjawab dengan jawaban bawaan."
           ]
         }
       ]

@@ -446,7 +446,7 @@ function buildGuides(locale: Locale): Guide[] {
       title: 'Mencatat Transaksi yang Terlupa (Transaksi Susulan)',
       desc: 'Catat penjualan kemarin di tanggal dan shift yang benar.',
       intro:
-        'Lupa mencatat penjualan kemarin? Atur Waktu transaksi di layar bayar, paling lama 7 hari ke belakang. Transaksinya masuk ke tanggal dan shift kasir yang buka saat itu, jadi laporan harian dan kas laci hari ini tetap benar. Hanya untuk pemilik, manajer, dan supervisor.',
+        'Lupa mencatat penjualan kemarin? Atur Waktu transaksi di layar bayar, bawaannya paling lama 7 hari ke belakang. Pemilik bisa melonggarkannya sampai 90 hari di Pengaturan › Batas transaksi susulan. Transaksinya masuk ke tanggal dan shift kasir yang buka saat itu, jadi laporan harian dan kas laci hari ini tetap benar. Hanya untuk pemilik, manajer, dan supervisor.',
       steps: [
         { title: 'Masukkan barang ke keranjang', body: 'Di tab Kasir, pilih barang yang terjual seperti biasa, lalu buka layar bayar.' },
         { title: 'Ketuk Waktu transaksi', body: 'Di bagian Informasi Tagihan, ketuk Waktu transaksi (awalnya tertulis Sekarang).' },
