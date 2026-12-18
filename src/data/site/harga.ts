@@ -17,7 +17,7 @@ const harga = {
   id: {
     metaTitle: 'Harga Loka Kasir',
     metaDescription:
-      'Harga Loka Kasir jelas tanpa biaya tersembunyi. Paket Pro Rp59.000/bulan dengan semua fitur, bisa bulanan, tahunan, atau 3 tahun. Coba gratis 14 hari sejak transaksi pertama.',
+      'Harga Loka Kasir jelas tanpa biaya tersembunyi. Paket Pro Rp59.000/bulan atau Rp590.000/tahun dengan semua fitur kasir; Akuntansi tersedia sebagai add-on. Coba gratis 14 hari sejak transaksi pertama.',
     crumbHome: 'Beranda',
     crumb: 'Harga',
     title: 'Harga jelas, tanpa biaya tersembunyi',
@@ -74,7 +74,7 @@ const harga = {
         'Transaksi tanpa batas',
         'Multi-outlet hingga 5 cabang',
         'Dihitung dari transaksi pertama, bukan saat daftar',
-        'Setelah itu pilih Pro bulanan, tahunan, atau 3 tahun untuk terus berjualan',
+        'Setelah itu pilih Pro bulanan atau tahunan untuk terus berjualan',
         'Data tetap aman dan bisa dilihat kapan saja, walau belum berlangganan',
       ],
     },

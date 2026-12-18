@@ -18,7 +18,7 @@ import { ButtonLink, CheckItem } from './ui';
  * aplikasi dan dasbor). Selama permintaan belum selesai atau gagal, yang tampil
  * adalah harga rupiah bawaan.
  */
-export default function PricingPlans({ locale, showThreeYear }: { locale: Locale; showThreeYear?: boolean }) {
+export default function PricingPlans({ locale }: { locale: Locale }) {
   const l = siteLinks(locale);
   const [annual, setAnnual] = useState(false);
   const [prices, setPrices] = useState<SubscriptionPrice[] | null>(null);
@@ -36,7 +36,6 @@ export default function PricingPlans({ locale, showThreeYear }: { locale: Locale
   };
   const monthly = price('pro', 59000);
   const yearly = price('pro-yearly', 590000);
-  const threeYear = price('pro-3year', 1490000);
 
   return (
     <div className="flex w-full flex-col items-center gap-8 md:gap-10">
@@ -70,7 +69,6 @@ export default function PricingPlans({ locale, showThreeYear }: { locale: Locale
             </p>
             <p className="text-sm text-body">
               {annual ? `Setara 10 bulan. ${plans.pro.note}` : `Atau ${yearly} per tahun. ${plans.pro.note}`}
-              {showThreeYear && ` Paket 3 tahun ${threeYear}.`}
             </p>
           </div>
           <div className="flex flex-col gap-2.5">

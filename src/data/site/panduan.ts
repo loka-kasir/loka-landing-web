@@ -694,7 +694,7 @@ function buildGuides(locale: Locale): Guide[] {
         'Lihat paket langganan Loka Anda, perpanjang, atau naik ke paket Pro langsung dari aplikasi. Pembayaran lewat Duitku, dan paket aktif otomatis setelah pembayaran dikonfirmasi.',
       steps: [
         { title: 'Buka Langganan & Pembayaran', body: 'Masuk dengan akun pemilik, lalu buka Lainnya › Langganan & Pembayaran. Kartu Paket Anda menampilkan paket aktif dan masa berlakunya.' },
-        { title: 'Pilih periode tagihan', body: 'Pilih Bulanan, Tahunan, atau 3 Tahun. Harga paket Pro menyesuaikan periode yang dipilih.' },
+        { title: 'Pilih periode tagihan', body: 'Pilih Bulanan atau Tahunan, lalu centang tambahan yang ingin ikut satu tagihan (outlet, pengguna, member aktif, Akuntansi).' },
         { title: 'Pilih atau perpanjang paket', body: 'Ketuk Pilih Pro, atau Perpanjang Pro bila paket Anda sedang aktif. Bila masih ada sisa hari dari paket lama, potongannya ditampilkan di kartu paket.' },
         { title: 'Bayar', body: 'Periksa totalnya, lalu ketuk Bayar Sekarang. Halaman pembayaran Duitku terbuka di peramban. Selesaikan pembayaran, lalu kembali ke aplikasi.' },
         { title: 'Tunggu konfirmasi', body: 'Setelah pembayaran dikonfirmasi, muncul Pembayaran Berhasil. Ketuk Selesai. Halaman pembayaran yang tertutup bisa dibuka lagi lewat Buka Lagi.' },

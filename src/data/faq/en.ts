@@ -52,7 +52,7 @@ If you run a food business, also add your tables and turn on the kitchen display
 
 One detail worth knowing: the 14 days are counted from your first sale, not from the day you sign up. So you can create the account, take your time entering products, and install the app when you're actually ready — none of that eats into the trial.
 
-There's no free plan. When the trial ends, pick a Pro subscription — monthly, yearly, or 3 years — to keep selling. Pro covers every POS feature, multiple outlets, analytics, attendance, suppliers, purchase orders, food cost, price suggestions, profitability, and loyalty. The first outlet is included.
+There's no free plan. When the trial ends, pick a Pro subscription — monthly or yearly — to keep selling. Pro covers every POS feature, multiple outlets, analytics, attendance, suppliers, purchase orders, food cost, price suggestions, profitability, and loyalty. The first outlet is included. Accounting (balance sheet, profit & loss, journal, ledger) is an optional add-on on top of Pro.
 
 If you haven't subscribed by then, your account switches to view-only: products, customers, sales history, and reports stay safe and you can still look at them anytime. New sales and changes open up again as soon as you subscribe.`,
   },
@@ -365,7 +365,7 @@ No separate membership app is involved; it all happens at the counter.`,
     category: "Customers & Loyalty",
     question: "Are customer records on every plan?",
     answer:
-      `Yes. Customer records — name, phone, email, address — come with Pro, whether you pay monthly, yearly, or for 3 years, and they're already open during the 14-day trial.
+      `Yes. Customer records — name, phone, email, address — come with Pro, whether you pay monthly or yearly, and they're already open during the 14-day trial.
 
 On Pro, each customer also carries a loyalty balance you can see and adjust from Web Admin.`,
   },
@@ -478,7 +478,7 @@ It keeps cashiers from needing permissions they shouldn't have, without holding 
 • The 14-day trial — full Pro access, up to 5 outlets
 • Pro — unlimited outlets; the first is included and each additional one is charged monthly
 
-Staff are unlimited on every plan, the trial included. You can switch between monthly, yearly, and 3-year billing at any time without losing data.`,
+Staff are unlimited on every plan, the trial included. You can switch between monthly and yearly billing at any time without losing data.`,
   },
   {
     category: "Technical & Plans",

@@ -45,7 +45,8 @@ Untuk bisnis FNB: tambahkan juga data meja dan aktifkan Kitchen Display System (
       `Ya! Setiap akun baru mendapat 14 hari gratis dengan akses penuh ke semua fitur Pro — tanpa batas transaksi, multi-outlet sampai 5 cabang, dan tanpa komitmen. Masa 14 hari dihitung sejak transaksi pertama, bukan sejak mendaftar.
 
 Loka Kasir tidak punya paket gratis. Setelah masa trial habis, pilih paket langganan untuk terus berjualan:
-• Pro — Rp 59.000/bulan, Rp 590.000/tahun, atau Rp 1.490.000/3 tahun — semua fitur kasir, Analitik, Absensi, Supplier, PO, HPP, Smart Pricing, Profitabilitas, dan Loyalty. Outlet pertama termasuk. Biaya ini sudah mencakup server cloud, penyimpanan dan backup data, sinkronisasi, keamanan, pemeliharaan, serta pembaruan fitur.
+• Pro — Rp 59.000/bulan atau Rp 590.000/tahun — semua fitur kasir, Analitik, Absensi, Supplier, PO, HPP, Smart Pricing, Profitabilitas, dan Loyalty. Outlet pertama termasuk.
+• Add-on Akuntansi — Rp 29.000/bulan atau Rp 290.000/tahun, opsional di atas Pro: Neraca, Laba Rugi, Jurnal, dan Buku Besar otomatis dari transaksi. Biaya ini sudah mencakup server cloud, penyimpanan dan backup data, sinkronisasi, keamanan, pemeliharaan, serta pembaruan fitur.
 
 Kalau belum berlangganan saat trial habis, akun masuk mode lihat saja: produk, pelanggan, riwayat transaksi, dan laporan tetap aman dan bisa dilihat kapan saja. Transaksi baru dan perubahan data bisa dilakukan lagi begitu langganan aktif.`,
   },
@@ -518,7 +519,7 @@ Contoh: 1 poin per Rp 1.000 belanja, 1 poin = Rp 100. Pelanggan belanja Rp 50.00
     category: "Loyalty & Pelanggan",
     question: "Apakah database pelanggan tersedia di semua paket?",
     answer:
-      `Ya. Database pelanggan (nama, telepon, email, alamat) tersedia di paket Pro — bulanan, tahunan, maupun 3 tahun — dan sudah bisa dipakai selama masa trial 14 hari.
+      `Ya. Database pelanggan (nama, telepon, email, alamat) tersedia di paket Pro — bulanan maupun tahunan — dan sudah bisa dipakai selama masa trial 14 hari.
 
 Di paket Pro, setiap pelanggan juga memiliki saldo poin loyalty yang bisa dipantau dan dikelola langsung dari Web Admin.`,
   },
@@ -684,7 +685,7 @@ Fitur ini mencegah kasir memiliki akses berlebihan sekaligus tidak mengganggu an
 • Trial 14 hari pertama — akses Pro penuh, sampai 5 outlet
 • Pro — multi-outlet tanpa batas; outlet pertama sudah termasuk harga paket, outlet tambahan dikenakan Rp 49.000/outlet/bulan
 
-Untuk jumlah karyawan (user), semua paket tidak membatasi jumlah karyawan yang bisa didaftarkan. Pindah antara paket bulanan, tahunan, dan 3 tahun bisa dilakukan kapan saja tanpa kehilangan data.`,
+Untuk jumlah karyawan (user), semua paket tidak membatasi jumlah karyawan yang bisa didaftarkan. Pindah antara paket bulanan dan tahunan bisa dilakukan kapan saja tanpa kehilangan data.`,
   },
   {
     category: "Teknis & Langganan",

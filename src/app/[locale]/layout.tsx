@@ -116,12 +116,6 @@ function buildJsonLd(locale: Locale) {
             price: '590000',
             priceCurrency: 'IDR',
           },
-          {
-            '@type': 'Offer',
-            name: 'Paket Pro 3 Tahun',
-            price: '1490000',
-            priceCurrency: 'IDR',
-          },
         ],
         brand: { '@type': 'Brand', name: 'Loka Kasir' },
         publisher: { '@id': publisherId },

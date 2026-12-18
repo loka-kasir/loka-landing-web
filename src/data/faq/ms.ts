@@ -47,7 +47,7 @@ Jika perniagaan anda menjual makanan, tambah juga meja dan hidupkan paparan dapu
 
 Satu perkara yang baik diketahui: 14 hari itu dikira dari jualan pertama anda, bukan dari hari anda mendaftar. Jadi anda boleh membuka akaun, mengambil masa memasukkan produk, dan memasang aplikasi apabila benar-benar bersedia — semuanya tidak memakan tempoh percubaan.
 
-Tiada pelan percuma. Apabila tempoh percubaan tamat, pilih langganan Pro — bulanan, tahunan, atau 3 tahun — untuk terus berniaga. Pro merangkumi semua ciri POS, berbilang cawangan, analitik, kehadiran, pembekal, pesanan belian, kos makanan, cadangan harga, keuntungan produk, dan kesetiaan pelanggan. Cawangan pertama disertakan.
+Tiada pelan percuma. Apabila tempoh percubaan tamat, pilih langganan Pro — bulanan atau tahunan — untuk terus berniaga. Pro merangkumi semua ciri POS, berbilang cawangan, analitik, kehadiran, pembekal, pesanan belian, kos makanan, cadangan harga, keuntungan produk, dan kesetiaan pelanggan. Cawangan pertama disertakan.
 
 Jika anda belum melanggan pada masa itu, akaun beralih ke mod lihat sahaja: produk, pelanggan, sejarah jualan, dan laporan kekal selamat dan boleh dilihat bila-bila masa. Jualan baharu dan perubahan data boleh dibuat semula sebaik sahaja anda melanggan.`,
   },
@@ -350,7 +350,7 @@ Tiada aplikasi keahlian berasingan terlibat; semuanya berlaku di kaunter.`,
     category: "Pelanggan & Kesetiaan",
     question: "Adakah rekod pelanggan ada pada semua pelan?",
     answer:
-      `Ya. Rekod pelanggan — nama, telefon, e-mel, alamat — disertakan dalam Pro, sama ada bulanan, tahunan, atau 3 tahun, dan sudah terbuka sepanjang tempoh percubaan 14 hari.
+      `Ya. Rekod pelanggan — nama, telefon, e-mel, alamat — disertakan dalam Pro, sama ada bulanan atau tahunan, dan sudah terbuka sepanjang tempoh percubaan 14 hari.
 
 Pada Pro, setiap pelanggan turut membawa baki mata kesetiaan yang boleh anda lihat dan laraskan dari Web Admin.`,
   },
@@ -463,7 +463,7 @@ Ia mengelakkan juruwang memerlukan kebenaran yang tidak sepatutnya, tanpa melamb
 • Tempoh percubaan 14 hari — akses Pro penuh, sehingga 5 cawangan
 • Pro — cawangan tanpa had; yang pertama sudah termasuk dan setiap tambahan dikenakan bayaran bulanan
 
-Pekerja tanpa had pada semua pelan, termasuk sepanjang tempoh percubaan. Anda boleh bertukar antara bayaran bulanan, tahunan, dan 3 tahun bila-bila masa tanpa kehilangan data.`,
+Pekerja tanpa had pada semua pelan, termasuk sepanjang tempoh percubaan. Anda boleh bertukar antara bayaran bulanan dan tahunan bila-bila masa tanpa kehilangan data.`,
   },
   {
     category: "Teknikal & Pelan",

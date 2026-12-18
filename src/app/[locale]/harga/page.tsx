@@ -51,7 +51,7 @@ export default async function HargaPage({ params }: { params: Promise<{ locale: 
 
       <section className="py-10 md:py-[72px]">
         <Container className="flex flex-col items-center">
-          <PricingPlans locale={locale} showThreeYear />
+          <PricingPlans locale={locale} />
         </Container>
       </section>
 

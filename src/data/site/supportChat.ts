@@ -70,7 +70,7 @@ export const technicalChatCopy = {
   choosePlatform: 'Printer terhubung ke perangkat apa?',
   chooseNearest: 'Saya belum yakin maksudnya. Mungkin salah satu dari ini?',
   price: (monthly: string, yearly: string) =>
-    `Paket Pro ${monthly} per bulan atau ${yearly} per tahun, semua fitur sudah termasuk. Akun baru bisa mencoba gratis 14 hari sejak transaksi pertama. Paket 3 tahun dan rinciannya ada di halaman harga.`,
+    `Paket Pro ${monthly} per bulan atau ${yearly} per tahun, semua fitur kasir sudah termasuk. Akuntansi (neraca, jurnal, buku besar) tersedia sebagai add-on Rp29.000 per bulan. Akun baru bisa mencoba gratis 14 hari sejak transaksi pertama. Rinciannya ada di halaman harga.`,
   handoff: 'Saya belum menemukan panduan untuk kendala ini. Kendala seperti ini bisa dibahas tuntas di live chat Tanya Loka AI setelah Anda masuk akun.',
   guide: 'Buka panduan lengkap',
   faq: 'Buka FAQ terkait',
@@ -283,7 +283,7 @@ export const supportChatCopy: Record<Locale, ChatCopy> = {
       pricing: {
         label: 'Pricing',
         matches: /\b(?:price|pricing|subscription|plans|per month|per year|how much does it cost)\b/u,
-        answer: 'Loka Kasir offers monthly, annual, and three-year Pro plans. Visit the pricing page to check rates and compare plans.',
+        answer: 'Loka Kasir offers monthly and annual Pro plans, plus an optional Accounting add-on. Visit the pricing page to check rates.',
         action: 'View pricing',
       },
       register: {
