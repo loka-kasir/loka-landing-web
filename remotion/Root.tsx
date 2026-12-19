@@ -1,10 +1,13 @@
 import { loadFont } from '@remotion/google-fonts/PlusJakartaSans';
-import { Composition } from 'remotion';
+import { Composition, Still } from 'remotion';
 
 import InstagramReel, { REEL_FEATURES, reelMeta, type ReelProps } from './InstagramReel';
 import Explainer, { EXPLAINER_IDS, explainerCalculateMetadata, explainerMeta, type ExplainerProps } from './Explainers';
+import IklanSatuKasirFeed, { FEED_HEIGHT, FEED_WIDTH } from './IklanSatuKasirFeed';
 import IklanSatuKasir, { satuKasirCalculateMetadata, satuKasirMeta, type SatuKasirProps } from './IklanSatuKasir';
 import IklanUangLaci, { iklanCalculateMetadata, iklanMeta, type IklanProps } from './IklanUangLaci';
+import TanyaLokaAI, { tanyaLokaCalculateMetadata, type TanyaLokaProps } from './TanyaLokaAI';
+import { StoreCompositions } from './store/StoreCompositions';
 import WhatsNewReel, { WHATS_NEW_FEATURES, whatsNewMeta, type WhatsNewProps } from './WhatsNewReel';
 import { FEATURE_VIDEOS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from '../src/components/site/videos/registry';
 
@@ -25,6 +28,8 @@ export const RemotionRoot = () => (
     ] as { id: string; props: ReelProps }[]).map(({ id, props }) => (
       <Composition key={id} id={id} component={InstagramReel} defaultProps={props} fps={VIDEO_FPS} {...reelMeta(props)} />
     ))}
+    {/* Reels: live chat Tanya Loka AI (percakapan asli akun demo). */}
+    <Composition id="TanyaLokaAI" component={TanyaLokaAI} defaultProps={{ vo: null } as TanyaLokaProps} fps={VIDEO_FPS} width={1080} height={1920} durationInFrames={1260} calculateMetadata={tanyaLokaCalculateMetadata} />
     {/* Update 1.40–1.46: rangkuman Reels 9:16, Threads/feed 4:5, dan satu Reels per fitur baru. */}
     {([
       { id: 'Update146-Reel', props: { format: 'reel' } },
@@ -37,6 +42,10 @@ export const RemotionRoot = () => (
     <Composition id="Iklan-UangLaci-Reel" component={IklanUangLaci} defaultProps={{} as IklanProps} fps={VIDEO_FPS} {...iklanMeta({})} calculateMetadata={iklanCalculateMetadata} />
     {/* Iklan berbayar Meta, Konsep B: "Satu kasir, semua usaha". */}
     <Composition id="Iklan-SatuKasir-Reel" component={IklanSatuKasir} defaultProps={{} as SatuKasirProps} fps={VIDEO_FPS} {...satuKasirMeta({})} calculateMetadata={satuKasirCalculateMetadata} />
+    {/* Gambar 4:5 pendamping Konsep B untuk feed Instagram & Threads. */}
+    {(['teks', 'foto', 'app'] as const).map(variant => (
+      <Still key={variant} id={`Iklan-SatuKasir-Feed-${variant}`} component={IklanSatuKasirFeed} defaultProps={{ variant }} width={FEED_WIDTH} height={FEED_HEIGHT} />
+    ))}
     {/* Tiga konten penjelas (satu fitur per video), Reels 9:16 dan Threads 4:5. */}
     {EXPLAINER_IDS.flatMap((ex, i) =>
       (['reel', 'threads'] as const).map(format => {
@@ -45,5 +54,7 @@ export const RemotionRoot = () => (
         return <Composition key={cid} id={cid} component={Explainer} defaultProps={props} fps={VIDEO_FPS} {...explainerMeta(props)} calculateMetadata={explainerCalculateMetadata} />;
       }),
     )}
+    {/* Listing Play Store & App Store: screenshot HP/tablet, feature graphic, video promo. */}
+    <StoreCompositions />
   </>
 );

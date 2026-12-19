@@ -275,7 +275,7 @@ function TapPath({ keys, sleeve, angle }: { keys: { f: number; x: number; y: num
  * Member gym (ilustrasi datar). `walk` 0..1 posisi berjalan, `raise` 0..1
  * mengangkat HP ke pemindai. Ukuran asli 400×960.
  */
-function Member({ walk, raise, scale = 1, style }: { walk: number; raise: number; scale?: number; style?: CSSProperties }) {
+export function Member({ walk, raise, scale = 1, style }: { walk: number; raise: number; scale?: number; style?: CSSProperties }) {
   const frame = useCurrentFrame();
   const moving = walk > 0 && walk < 1;
   const step = moving ? Math.sin(frame / 3.2) : 0;
@@ -356,7 +356,7 @@ function qrCells(size: number) {
 }
 
 /** Dua tangan memegang stik PS; jempol bergerak di analog. */
-function Controller({ scale = 1, style }: { scale?: number; style?: CSSProperties }) {
+export function Controller({ scale = 1, style }: { scale?: number; style?: CSSProperties }) {
   const frame = useCurrentFrame();
   const lx = Math.sin(frame / 5) * 7;
   const ly = Math.cos(frame / 7) * 5;

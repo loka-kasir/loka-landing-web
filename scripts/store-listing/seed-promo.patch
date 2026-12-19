@@ -1,0 +1,54 @@
+diff --git a/cmd/seed-demo/sales.go b/cmd/seed-demo/sales.go
+index deeda58..44dface 100644
+--- a/cmd/seed-demo/sales.go
++++ b/cmd/seed-demo/sales.go
+@@ -61,7 +61,7 @@ func (g *salesGen) run() (int, error) {
+ 	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, loc)
+ 
+ 	var lastShift uuid.UUID
+-	for d := demoDays; d >= 1; d-- {
++	for d := demoDays; d >= 0; d-- {
+ 		day := today.AddDate(0, 0, -d)
+ 		shiftID, err := g.dayOfSales(day)
+ 		if err != nil {
+@@ -133,6 +133,9 @@ func (g *salesGen) dayOfSales(day time.Time) (uuid.UUID, error) {
+ 	n := g.spec.TxPerDay[0] + g.rng.Intn(g.spec.TxPerDay[1]-g.spec.TxPerDay[0]+1)
+ 	for i := 0; i < n; i++ {
+ 		at := opened.Add(time.Duration(30+g.rng.Intn(12*60)) * time.Minute)
++		if at.After(time.Now().Add(-10 * time.Minute)) {
++			continue
++		}
+ 		lines := g.basket()
+ 		// Tempat sewa: sebagian nota berisi sewa meja bertimer.
+ 		var session *rentalSession
+diff --git a/cmd/seed-demo/specs.go b/cmd/seed-demo/specs.go
+index 92304be..5803462 100644
+--- a/cmd/seed-demo/specs.go
++++ b/cmd/seed-demo/specs.go
+@@ -142,8 +142,8 @@ func demoSpecs() []demoSpec {
+ 		{
+ 			Key:          "kuliner",
+ 			LegacyEmail:  "demo.kuliner@lokakasir.id",
+-			BusinessName: "Rumah Makan Sari Rasa",
+-			OutletName:   "Sari Rasa Pusat",
++			BusinessName: "Kedai Senja",
++			OutletName:   "Kedai Senja",
+ 			TypeCode:     "FNB",
+ 			VerticalCode: "RESTORAN",
+ 			Archetype:    "PREPARED_ORDER",
+@@ -153,9 +153,14 @@ func demoSpecs() []demoSpec {
+ 				demoStaff{Role: entity.RoleKitchen, Name: "Joko Susilo", Login: "dapur", Pin: PinDapur}),
+ 			Tables:       []string{"a1", "a2", "a3", "a4", "a5", "a6", "b1", "b2", "b3", "b4"},
+ 			OrderTypeDIN: true,
+-			TxPerDay:     [2]int{8, 14},
++			TxPerDay:     [2]int{48, 64},
+ 			Customers:    customers,
+ 			Products: []demoProduct{
++				{Name: "Es Kopi Susu Gula Aren", Category: "Minuman", Price: 22000, Cost: 7000, Weight: 9},
++				{Name: "Cappuccino", Category: "Minuman", Price: 26000, Cost: 8000, Weight: 4},
++				{Name: "Iced Latte", Category: "Minuman", Price: 25000, Cost: 8000, Weight: 4},
++				{Name: "Croissant Butter", Category: "Camilan", Price: 18000, Cost: 8000, Stock: 24, Weight: 3},
++				{Name: "Martabak Manis", Category: "Camilan", Price: 32000, Cost: 12000, Weight: 2},
+ 				{Name: "Nasi Goreng Spesial", Category: "Makanan", Price: 25000, Cost: 11000, Weight: 6},
+ 				{Name: "Ayam Goreng Crispy", Category: "Makanan", Price: 24000, Cost: 10000, Weight: 5},
+ 				{Name: "Ayam Geprek", Category: "Makanan", Price: 22000, Cost: 9500, Weight: 5},

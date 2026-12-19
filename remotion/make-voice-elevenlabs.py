@@ -13,6 +13,8 @@ loka-landing-web/.env / .env.local bila ada.
   python3 remotion/make-voice-elevenlabs.py --voices          # daftar suara (premade + library berbahasa Indonesia)
   VOICE_ID=<id> python3 remotion/make-voice-elevenlabs.py     # buat narasi
   CONCEPT=satukasir VOICE_ID=<id> python3 remotion/make-voice-elevenlabs.py  # iklan "Satu kasir, semua usaha"
+  CONCEPT=storepromo VOICE_ID=<id> python3 remotion/make-voice-elevenlabs.py # video promo Play Store
+  CONCEPT=storepromo_en LANGUAGE_CODE=en VOICE_ID=cjVigY5qzO86Huf0OWal python3 remotion/make-voice-elevenlabs.py  # versi English
 Opsional: MODEL_ID (bawaan eleven_v4), TEMPO (mis. 1.12: dipercepat lewat ffmpeg
 atempo tanpa mengubah nada; waktu kata ikut diskalakan).
 """
@@ -29,6 +31,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONCEPTS = {
     'uanglaci': ('narasi-iklan-uanglaci.json', 'IklanUangLaci'),
     'satukasir': ('narasi-iklan-satukasir.json', 'IklanSatuKasir'),
+    'tanyaloka': ('narasi-tanya-loka-ai.json', 'TanyaLokaAI'),
+    'storepromo': ('narasi-store-promo.json', 'StorePromo'),
+    'storepromo_en': ('narasi-store-promo-en.json', 'StorePromoEN'),
 }
 NARASI, VO_NAME = CONCEPTS[os.environ.get('CONCEPT', 'uanglaci')]
 OUT = os.path.join(HERE, 'public/audio/vo', VO_NAME)
@@ -104,7 +109,7 @@ def main():
             'next_text': ' '.join(lines[i + 1:]) or None,
         }
         if model != 'eleven_multilingual_v2':
-            body['language_code'] = 'id'
+            body['language_code'] = os.environ.get('LANGUAGE_CODE', 'id')
         res = call(f'/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128', body)
         mp3 = os.path.join(OUT, f'{i}.mp3')
         open(mp3, 'wb').write(base64.b64decode(res['audio_base64']))
