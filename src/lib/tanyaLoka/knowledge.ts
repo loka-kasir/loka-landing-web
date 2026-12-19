@@ -62,7 +62,7 @@ function pricingText() {
 const staticKnowledge = `
 # Tentang Loka Kasir
 Loka Kasir adalah aplikasi kasir (POS) untuk UMKM: kafe, resto, warung, toko ritel, jasa (laundry, salon, bengkel), rental (PS, biliar, lapangan), dan gym.
-- App Kasir: Android (Google Play / file APK untuk mesin POS), iPhone & iPad (App Store), Windows (Microsoft Store / installer .exe). Bisa transaksi saat offline lalu tersinkron otomatis.
+- App Kasir: Android (Google Play / file APK untuk mesin POS), iPhone & iPad (App Store), Windows (Microsoft Store, resmi dan diperbarui otomatis). Bisa transaksi saat offline lalu tersinkron otomatis.
 - Web Admin: ${siteDetails.dashboardUrl} di browser, untuk pemilik: laporan, produk, stok, karyawan, pengaturan. Daftar akun baru: ${siteDetails.dashboardUrl}/register.
 - Satu akun dipakai di semua perangkat. Kasir masuk memakai PIN 4 digit setelah perangkat terdaftar sebagai terminal.
 - Halaman situs: harga ${site}/harga, unduh ${site}/download, panduan ${site}/panduan, FAQ ${site}/faq, Buku Panduan PDF ${site}${PANDUAN_PDF}.

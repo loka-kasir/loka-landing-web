@@ -1,5 +1,5 @@
 {
-  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini). Ditambah: panduan 1.64.0 'Gaji per jam sesuai jadwal' (coach). Ditambah 7 Des 2026: bab Les renang & coach (1.68.0) — daftar online + 2 QR, menu Coach, catatan latihan, jadwal private, dan dasbor web. Ditambah 9 Des 2026: pembaruan lanjutan 1.68.0 — refund sebagian, tiket dapur & alasan batal, satuan kemasan bahan baku, paket timer berhenti sendiri, riwayat sewa & foto kondisi, Mulai Jaga/Buka Loket & absen otomatis, layar pelanggan di tablet/HP lain, QR ulasan Google, promo menu QR & layar pelanggan, dan suara pengumuman kasir. Ditambah 16 Des 2026: panduan 1.70.0 — peminjaman barang, tanggal terima barang, akun lawan Uang Masuk/Keluar, tanggal saldo awal kas & bank, Nilai Persediaan per tanggal, batas transaksi susulan, lokasi latihan kelas, foto coach di halaman daftar, dan Tanya Loka dengan AI.",
+  "_sumber": "Panduan 'Yang baru' aplikasi Loka Kasir (loka-kasir-app, lib/features/home/views/widgets/whats_new_sheet.dart), dikurasi 29 Okt 2026: jalur menu Pengaturan disesuaikan dengan pengelompokan 1.49; panduan 'Cetak surat jalan' 1.43 dilewati karena digantikan panduan dokumen 1.49; panduan yang sudah dibahas di Bagian 1 (pisah tagihan, member saat transaksi, paket, printer, logo & alamat struk) tidak diulang. Panduan 'Yang baru' 1.51.0 (kas & rekening, transfer ke rekening, kas dobel, pembelian tanpa PO, produksi, laporan keuangan) dimuat di Bagian 1 lewat src/data/site/panduan.ts, jadi tidak diulang di sini. Ditambah 3 Nov 2026: panduan 'Yang baru' 1.51.1 (bayar pakai Saldo Member dari QR) dan 1.51.2 (awalan nomor nota). Panduan 1.52.0 (kurangi stok, transaksi susulan, tulisan struk) dimuat di Bagian 1 lewat src/data/site/panduan.ts. Ditambah 19 Nov 2026: panduan 'Yang baru' 1.53.0 (buka kasir tanpa PIN, QR bernominal otomatis, keyboard Windows), 1.56.0 (ubah varian), 1.56.1 (biometrik), dan 1.57.0: bab Member gym ditulis lebih rinci dari panduan aplikasi (mulai pakai, check-in, cuti & kartu, perpanjang sendiri, kelas, Mode Kiosk, kuota), plus Latihan kasir dan Kesehatan perangkat. Ditambah 2 Des 2026: panduan 'Yang baru' 1.64.0 — Harga lain (Ecer/Reseller) dan bab Rental mobil (unit, sewa harian, serah terima & jaminan, pengembalian & denda, agenda Hari ini). Ditambah: panduan 1.64.0 'Gaji per jam sesuai jadwal' (coach). Ditambah 7 Des 2026: bab Les renang & coach (1.68.0) — daftar online + 2 QR, menu Coach, catatan latihan, jadwal private, dan dasbor web. Ditambah 9 Des 2026: pembaruan lanjutan 1.68.0 — refund sebagian, tiket dapur & alasan batal, satuan kemasan bahan baku, paket timer berhenti sendiri, riwayat sewa & foto kondisi, Mulai Jaga/Buka Loket & absen otomatis, layar pelanggan di tablet/HP lain, QR ulasan Google, promo menu QR & layar pelanggan, dan suara pengumuman kasir. Ditambah 16 Des 2026: panduan 1.70.0 — peminjaman barang, tanggal terima barang, akun lawan Uang Masuk/Keluar, tanggal saldo awal kas & bank, Nilai Persediaan per tanggal, batas transaksi susulan, lokasi latihan kelas, foto coach di halaman daftar, dan Tanya Loka dengan AI. Ditambah 19 Des 2026: panduan 1.71.0 — pintasan F5/F6, stok habis di Kasir, booking unit online, setor uang laci, Pro satu tagihan, dan Tanya Loka di Beranda.",
   "groups": [
     {
       "group": "Pesanan & pembayaran",
@@ -131,6 +131,15 @@
             "Pilih pelanggan atau ketik nama peminjam, tambahkan barang dan jumlahnya, lalu Simpan peminjaman. Peminjaman gratis dan tidak tercatat sebagai penjualan.",
             "Cetak Nota Peminjaman ke printer struk, atau Kirim PDF ke peminjam lewat WhatsApp. Nota memuat tanda tangan petugas dan peminjam.",
             "Stok berkurang selama barang dipinjam. Saat barang kembali, buka peminjamannya lalu ketuk Terima pengembalian, sebagian atau semua; stok bertambah lagi."
+          ]
+        },
+        {
+          "title": "Pilih pelanggan & ganti satuan pakai keyboard",
+          "since": "1.71.0",
+          "steps": [
+            "Di Kasir pada PC/laptop, tekan F5 untuk memilih pelanggan.",
+            "Tekan F6 untuk mengganti satuan barang terakhir di keranjang, mis. pcs ke dus/krat, atau harga Ecer ke Grosir. Jumlah dan catatannya tetap.",
+            "Bila stok tidak cukup untuk satuan tujuan, keranjang tidak diubah."
           ]
         }
       ]
@@ -275,6 +284,15 @@
             "Isi Tanggal terima sesuai hari barang datang, mis. 31 Oktober untuk PO akhir bulan yang baru dicatat sekarang. Bawaannya hari ini, paling awal tanggal PO.",
             "Stok, hutang supplier, dan saldo Persediaan di neraca ikut bertanggal itu. Pembelian langsung otomatis memakai tanggal belinya.",
             "Bila ada barang yang Lacak Stok-nya mati, muncul peringatan: stoknya tidak akan bertambah. Nyalakan Lacak Stok di Produk sebelum menerima barang."
+          ]
+        },
+        {
+          "title": "Produk Stok habis di Kasir",
+          "since": "1.71.0",
+          "steps": [
+            "Stok di Kasir kini diperbarui sendiri: stok masuk, penyesuaian, dan pembelian dari web atau HP lain muncul dalam beberapa menit.",
+            "Bila produk masih tampil Habis, ketuk sekali: stoknya langsung diperiksa ulang ke server.",
+            "Ketuk sekali lagi untuk membuka pilihan Catat stok masuk langsung dari Kasir, atau Tanya Loka kenapa produknya tidak bisa dijual."
           ]
         }
       ]
@@ -566,6 +584,15 @@
             "Meja atau unit dengan paket waktu kini berhenti otomatis saat paketnya habis dan bertanda WAKTU HABIS. Tagihannya tidak bertambah lagi.",
             "Bila tamu ingin lanjut, ketuk Tambah paket pada meja itu."
           ]
+        },
+        {
+          "title": "Booking unit online dari QR Unit Kosong",
+          "since": "1.71.0",
+          "steps": [
+            "Di halaman Meja, ketuk tombol TV (QR Unit Kosong), lalu nyalakan Booking online dan isi nomor WhatsApp toko (paket Pro).",
+            "Pelanggan memindai QR atau membuka link-nya, memilih unit dan jamnya. Bila QRIS online aktif, mereka bisa membayar di muka.",
+            "Pesanan masuk ke Pemesanan Unit bertanda Online dan kasir mendapat notifikasi. Uang muka otomatis dikurangkan dari tagihan saat unit dinyalakan."
+          ]
         }
       ]
     },
@@ -762,6 +789,24 @@
             "Pilih 7, 14, 30, 60, atau 90 hari. Bawaannya 7 hari.",
             "Penjualan yang lupa dicatat kini bisa diinput sampai sejauh itu lewat Waktu transaksi di layar bayar. Notanya tetap masuk ke shift kasir yang buka pada tanggal itu."
           ]
+        },
+        {
+          "title": "Setor uang laci saat tutup kasir",
+          "since": "1.71.0",
+          "steps": [
+            "Buka Tutup Kasir seperti biasa. Bila usaha memakai Kas & Rekening, ketuk Setor uang laci ke akun.",
+            "Kas Keluar terbuka dengan akun tujuan sudah terpilih (akun yang menerima Kas laci kasir di Pemetaan Akun, atau akun setoran terakhir). Isi nominal yang disetor, lalu Simpan.",
+            "Hitung sisa uang di laci, lalu Tutup Kasir. Penjualan tunai baru masuk ke mutasi akun setelah disetor, jadi jangan menutup selisih dengan Kas & Rekening lewat Catat masuk."
+          ]
+        },
+        {
+          "title": "Perpanjang Pro dalam satu tagihan",
+          "since": "1.71.0",
+          "steps": [
+            "Buka Langganan, lalu pilih Pro Bulanan atau Tahunan.",
+            "Di bagian Tambahan untuk paket ini, centang yang ingin ikut: outlet tambahan (outlet yang sudah ada otomatis ikut), pengguna, member aktif, atau add-on Akuntansi.",
+            "Bayar sekali; semuanya berlaku sampai akhir masa Pro. Bila pembayaran belum selesai, Beranda menampilkan tombol Lanjutkan."
+          ]
         }
       ]
     },
@@ -895,6 +940,15 @@
             "Ketuk Tanya Loka di aplikasi atau di Web Admin.",
             "Tanyakan cara pakai dengan bahasa sehari-hari, atau minta angka toko seperti \"bandingkan penjualan per metode bayar bulan ini\". Angkanya dibaca sesuai hak akses akun Anda.",
             "Setiap pengguna punya 50 pertanyaan AI per bulan; sisanya tampil di atas kolom ketik. Saat offline atau jatahnya habis, Tanya Loka tetap menjawab dengan jawaban bawaan."
+          ]
+        },
+        {
+          "title": "Tanya Loka di Beranda",
+          "since": "1.71.0",
+          "steps": [
+            "Di Beranda, ketik pertanyaan di kotak Tanya Loka, atau ketuk pertanyaan siap pakai yang menyesuaikan toko Anda.",
+            "Di bawah jawaban angka toko ada pertanyaan lanjutan seperti \"Kalau kemarin?\" atau \"7 hari terakhir\".",
+            "Di layar Printer, tombol Tanya Loka langsung menanyakan kendala printer untuk Anda."
           ]
         }
       ]

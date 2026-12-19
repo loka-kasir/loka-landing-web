@@ -22,7 +22,7 @@ const id = {
         key: 'windows' as const,
         title: 'Windows',
         steps: [
-          'Klik Download untuk Windows, lalu pasang lewat Microsoft Store atau file installer (.exe).',
+          'Klik Download untuk Windows, lalu pasang lewat Microsoft Store (resmi, terverifikasi Microsoft, dan diperbarui otomatis).',
           'Ikuti petunjuk pemasangan sampai selesai.',
           'Buka Loka Kasir dan masuk dengan akun Anda.',
           'Daftarkan perangkat sebagai terminal kasir, lalu kasir cukup login dengan PIN.',

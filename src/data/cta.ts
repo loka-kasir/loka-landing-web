@@ -219,12 +219,11 @@ export const windowsDirectDownload: {
   fileLabel: string;
   size: string;
   version: string;
-} | null = {
-  url: "https://github.com/Kreativita-Sinergi/loka-landing-web/releases/download/windows-v1.18.2/LokaKasir-Setup-1.18.2-x64.exe",
-  fileLabel: "Installer Windows (.exe)",
-  size: "17.1 MB",
-  version: "1.18.2",
-};
+} | null = null;
+// 19 Des 2026: installer 1.18.2 (belum ditandatangani Authenticode, SmartScreen
+// menampilkan "Unknown publisher", tertinggal >50 versi) diturunkan. Satu-satunya
+// unduhan Windows resmi kini Microsoft Store/winget, yang ditandatangani Microsoft
+// dan memperbarui dirinya sendiri. Isi lagi hanya dengan installer bertanda tangan.
 
 // APK langsung (di luar Google Play) untuk perangkat Android tanpa layanan
 // Google — terutama tablet/HP Huawei (HarmonyOS/EMUI + AppGallery) yang tidak
@@ -240,12 +239,12 @@ export const androidDirectDownload: {
   minAndroid: string;
   sha256: string;
 } | null = {
-  url: "https://github.com/loka-kasir/loka-landing-web/releases/download/android-v1.70.0/LokaKasir-1.70.0.apk",
+  url: "https://github.com/loka-kasir/loka-landing-web/releases/download/android-v1.71.0/LokaKasir-1.71.0.apk",
   fileLabel: "APK Android",
   size: "41 MB",
-  version: "1.70.0",
+  version: "1.71.0",
   minAndroid: "7.0",
-  sha256: "dfb3a39c87cc2d2be0114960b6917869e2edb5e97ff3e4013d0a752b008c7b97",
+  sha256: "7d14e7fea1c140b036afd585533ab5b483ee1810e22150eca269d72be4287f47",
 };
 
 // Detail untuk menghubungi tim Loka Kasir (bantuan pemasangan, pertanyaan, dll).
