@@ -7,8 +7,10 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import MetaPixel from "@/components/site/MetaPixel";
 import SupportChat from "@/components/site/SupportChat";
-import { getAppRequest } from '@/data/cta';
+import { APP_STORE_URL, getAppRequest } from '@/data/cta';
 import { siteLinks } from '@/data/site/links';
+import { ACCOUNTING_APP_URL } from '@/data/site/accounting';
+import { COMPANION_PRODUCTS_LIVE } from '@/data/site/products';
 import { siteDetails, getSiteMetadata, getHomeShareMetadata } from '@/data/siteDetails';
 import { HTML_LANG, LOCALES, OG_LOCALE, localePath, type Locale } from '@/data/localized';
 import { alternatesFor } from '@/lib/hreflang';
@@ -123,17 +125,23 @@ function buildJsonLd(locale: Locale) {
         // BUKAN `sameAs`. `sameAs` berarti "ini entitas yang sama di alamat lain";
         // memakainya di sini akan memberi tahu mesin pencari bahwa Loka Kasir dan
         // Loka Accounting adalah satu produk, lalu menggabungkan sinyal keduanya.
-        isRelatedTo: {
-          '@type': 'SoftwareApplication',
-          name: 'Loka Accounting',
-          applicationCategory: 'BusinessApplication',
-          url: 'https://lokatech.id',
-        },
+        // Hanya ditulis saat produk lain tampil (COMPANION_PRODUCTS_LIVE): sebelum
+        // itu alamat aplikasinya belum aktif dan mesin pencari akan menemui 404.
+        ...(COMPANION_PRODUCTS_LIVE
+          ? {
+              isRelatedTo: {
+                '@type': 'SoftwareApplication',
+                name: 'Loka Kasir Accounting',
+                applicationCategory: 'BusinessApplication',
+                url: ACCOUNTING_APP_URL,
+              },
+            }
+          : {}),
         sameAs: [
           siteDetails.social.instagramPage,
           siteDetails.social.youtubePage,
           'https://play.google.com/store/apps/details?id=id.lokakasir.app',
-          'https://apps.apple.com/app/id6840350923',
+          APP_STORE_URL,
           'https://apps.microsoft.com/detail/9mxbj5l6rdp8',
         ],
       },

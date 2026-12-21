@@ -156,7 +156,9 @@ const iosByLocale: Record<Locale, { label: string; note: string }> = {
   ja: { label: "App Store からダウンロード", note: "iPhone・iPad 対応 · iOS 15 以降 · 更新は App Store 経由" },
 };
 
-export const APP_STORE_URL = "https://apps.apple.com/app/id6840350923";
+// Pakai alamat toko Indonesia: aplikasi hanya terdaftar di storefront ID, jadi
+// alamat tanpa negara (apps.apple.com/app/id…) 404 di browser dari luar Indonesia.
+export const APP_STORE_URL = "https://apps.apple.com/id/app/loka-kasir-pos-inventory/id6840350923";
 
 export const getIosDownload = (locale: Locale) => ({
   url: APP_STORE_URL,
