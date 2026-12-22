@@ -60,7 +60,7 @@ export default async function FiturPage({ params }: { params: Promise<{ locale: 
       {/* Video fitur unggulan (Remotion) */}
       <section id="video-fitur" className="scroll-mt-24 py-12 md:scroll-mt-28 md:py-20">
         <Container className="flex flex-col gap-8 md:gap-12">
-          <SectionHeading eyebrow={c.videosEyebrow} title={c.videosTitle} desc={c.videosDesc} />
+          <SectionHeading title={c.videosTitle} desc={c.videosDesc} />
           <FeatureVideos />
         </Container>
       </section>
@@ -70,10 +70,7 @@ export default async function FiturPage({ params }: { params: Promise<{ locale: 
           <Container className={clsx('flex flex-col gap-8 lg:items-center lg:justify-between lg:gap-12', i % 2 ? 'lg:flex-row-reverse' : 'lg:flex-row')}>
             <div className="flex flex-col gap-4 md:gap-5 lg:w-[540px] lg:shrink-0">
               <span className="self-start"><IconTile size="lg">{featureIcon(cat.icon, 26)}</IconTile></span>
-              <div>
-                <p aria-hidden className="mb-1 text-[13px] font-bold tracking-[0.1em] text-mute tabular-nums">{String(i + 1).padStart(2, '0')} / {String(categories.length).padStart(2, '0')}</p>
-                <h2 className="text-[26px] leading-[1.25] font-bold tracking-[-0.015em] md:text-[40px]">{cat.title}</h2>
-              </div>
+              <h2 className="text-[26px] leading-[1.25] font-bold tracking-[-0.015em] md:text-[40px]">{cat.title}</h2>
               <p className="max-w-[500px] text-base leading-relaxed text-body md:text-[17px]">{cat.desc}</p>
               <ul className="grid gap-x-4 gap-y-2.5 pt-1 text-[15px] sm:grid-cols-2 md:gap-y-3.5 lg:text-[14.5px]">
                 {cat.items.map(it => (
@@ -88,7 +85,6 @@ export default async function FiturPage({ params }: { params: Promise<{ locale: 
               </ul>
             </div>
             <div className="relative lg:w-[580px]">
-              <div aria-hidden className="absolute -inset-[5%] -z-10 bg-[radial-gradient(closest-side,rgba(13,93,243,0.14),transparent)]" />
               <TabletFrame src={cat.image} alt={cat.imageAlt} />
             </div>
           </Container>
@@ -100,7 +96,7 @@ export default async function FiturPage({ params }: { params: Promise<{ locale: 
           <div className="card flex flex-col gap-3 rounded-2xl px-5 py-5 md:flex-row md:items-center md:gap-4 md:px-8 md:py-6">
             <MonitorSmartphone size={24} aria-hidden className="shrink-0 text-brand" />
             <p className="flex-1 text-[15px] leading-relaxed md:text-base">{c.platformNote}</p>
-            <Link href={l.webAdmin} className="text-sm font-semibold whitespace-nowrap text-brand hover:underline">{c.platformLink} →</Link>
+            <Link href={l.webAdmin} className="-my-3 py-3 text-sm font-semibold whitespace-nowrap text-brand hover:underline">{c.platformLink} →</Link>
           </div>
         </Container>
       </section>

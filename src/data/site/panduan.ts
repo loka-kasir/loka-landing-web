@@ -860,7 +860,6 @@ const copy = {
     startDesc: 'Alur harian kasir dari login sampai tutup shift. Ikuti urutannya dari atas.',
     moreTitle: 'Pengaturan & untuk pemilik',
     moreDesc: 'Jawaban lengkap dari tim Loka untuk hal yang paling sering ditanyakan.',
-    watch: 'Tonton videonya',
     stepOf: (n: number, total: number) => `Langkah ${n} dari ${total}`,
     stepsTitle: 'Langkah-langkahnya',
     tip: 'Tips:',

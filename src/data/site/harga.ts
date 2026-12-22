@@ -89,7 +89,6 @@ const harga = {
       ],
     },
     referral: {
-      eyebrow: 'Program referal',
       title: 'Ajak teman, langganan makin hemat',
       desc: 'Bagikan kode referal Anda. Teman dapat potongan di pembayaran Pro pertamanya, Anda dapat saldo yang otomatis memotong tagihan langganan berikutnya.',
       colPlan: 'Paket teman',

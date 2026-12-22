@@ -65,18 +65,8 @@ export function ButtonLink({ href, tone = 'primary', size = 'md', icon, block, e
 
 export const WhatsAppIcon = ({ size = 18 }: { size?: number }) => <FaWhatsapp size={size} aria-hidden />;
 
-export function Eyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
-  return (
-    <p className={clsx('inline-flex items-center gap-2.5 text-[13px] font-bold tracking-[0.1em] uppercase', light ? 'text-accent' : 'text-brand')}>
-      <span aria-hidden className={clsx('inline-block h-[2px] w-[22px] rounded-full', light ? 'bg-accent' : 'bg-brand')} />
-      {children}
-    </p>
-  );
-}
-
-/** Judul section: label kecil, judul, dan deskripsi opsional. */
+/** Judul section dan deskripsi opsional. */
 export function SectionHeading({
-  eyebrow,
   title,
   desc,
   align = 'left',
@@ -84,7 +74,6 @@ export function SectionHeading({
   className,
   titleClassName,
 }: {
-  eyebrow?: string;
   title: ReactNode;
   desc?: ReactNode;
   align?: 'left' | 'center';
@@ -94,7 +83,6 @@ export function SectionHeading({
 }) {
   return (
     <div className={clsx('flex flex-col gap-3.5', align === 'center' && 'items-center text-center', className)}>
-      {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
       <h2 className={clsx('text-[26px] leading-[1.25] font-bold tracking-[-0.015em] md:text-[40px]', light ? 'text-white' : 'text-ink', titleClassName)}>
         {title}
       </h2>
@@ -132,14 +120,12 @@ export function TabletFrame({ src, alt, className, priority }: { src: string; al
   );
 }
 
-/** Kepala halaman. `decorated`: latar kisi + cahaya lembut (statis) untuk halaman utama seperti Fitur & Harga. */
+/** Kepala halaman. `decorated`: latar kisi (statis) untuk halaman utama seperti Fitur & Harga. */
 export function PageHero({ crumbs, title, desc, children, decorated }: { crumbs?: { label: string; href?: string }[]; title: ReactNode; desc?: ReactNode; children?: ReactNode; decorated?: boolean }) {
   return (
     <section className={clsx('relative isolate border-b border-line/70 bg-soft', decorated && 'overflow-hidden')}>
       {decorated && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-32 right-[-8%] h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(13,93,243,0.14),transparent_65%)]" />
-          <div className="absolute -bottom-40 left-[-10%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,201,60,0.16),transparent_65%)]" />
           <div className="hero-grid absolute inset-0" />
         </div>
       )}
@@ -160,7 +146,7 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-2">
             {i > 0 && <span aria-hidden className="text-mute">›</span>}
-            {item.href ? <Link href={item.href} className="hover:text-brand">{item.label}</Link> : <span className="font-medium text-ink">{item.label}</span>}
+            {item.href ? <Link href={item.href} className="-my-3 py-3 hover:text-brand">{item.label}</Link> : <span className="font-medium text-ink">{item.label}</span>}
           </li>
         ))}
       </ol>

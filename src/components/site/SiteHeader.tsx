@@ -53,8 +53,6 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     { icon: <FaWindows size={20} />, title: 'Windows', sub: 'PC & laptop kasir', href: links.downloadWindows, platform: 'windows' as const },
     { icon: <FaAndroid size={20} />, title: 'File APK', sub: 'Perangkat POS tanpa Play Store', href: links.downloadAndroid, platform: 'android-apk' as const },
   ];
-  // Ikon toko yang tampil langsung di header desktop: Play Store, App Store, Windows.
-  const storeIcons = downloads.filter(d => d.platform !== 'android-apk').map(d => ({ ...d, icon: d.platform === 'android' ? <FaGooglePlay size={17} /> : d.platform === 'ios' ? <FaApple size={19} /> : <FaWindows size={17} /> }));
   // Panduan Pengguna PDF: diunduh langsung, bukan halaman — dan dicatat sebagai
   // unduhan panduan, bukan unduhan aplikasi.
   const guidePdf = (compact = false) => (
@@ -113,7 +111,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
       <div ref={bannerRef} className={isHome && COMPANION_PRODUCTS_LIVE ? 'bg-accent text-ink' : 'bg-ink px-5 py-2.5 text-center text-xs text-white md:text-[13px]'}>
         {isHome && COMPANION_PRODUCTS_LIVE ? (
           <a href="#produk-lain" onClick={() => setMenuOpen(false)} className="group mx-auto flex min-h-11 w-fit items-center gap-2.5 px-4 py-2 text-[13px] leading-snug sm:gap-3 sm:text-sm">
-            <span className="rounded bg-ink px-1.5 py-1 text-[10px] font-extrabold tracking-widest text-white uppercase">Baru</span>
+            <span className="rounded bg-ink px-1.5 py-1 text-[11px] font-bold text-white">Baru</span>
             <span className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
               <span><strong>HRIS</strong> untuk tim &amp; gaji</span>
               <span aria-hidden className="hidden sm:inline">·</span>
@@ -144,7 +142,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           </Link>
 
           <nav aria-label="Menu utama" className="hidden lg:block">
-            <ul className="flex items-center gap-5 text-[15px] font-medium xl:gap-6">
+            <ul className="flex items-center gap-6 text-[15px] font-medium xl:gap-8">
               {nav.map(item => (
                 <li key={item.label}>
                   <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className={clsx('transition-colors hover:text-brand', isActive(item.href) ? 'font-bold text-brand' : 'text-ink')}>
@@ -152,35 +150,16 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                   </Link>
                 </li>
               ))}
-              {/* Download tampil langsung (tanpa dropdown): label ke /download + ikon tiap toko. */}
-              <li className="flex items-center gap-2 border-l border-line pl-5 xl:pl-8">
-                <Link href={links.download} aria-current={pathname?.includes('/download') ? 'page' : undefined} className={clsx('mr-1 transition-colors hover:text-brand', pathname?.includes('/download') ? 'font-bold text-brand' : 'text-ink')}>
+              {/* Tombol tiap toko ada di halaman /download dan di menu ponsel. */}
+              <li>
+                <Link href={links.download} aria-current={pathname?.includes('/download') ? 'page' : undefined} className={clsx('transition-colors hover:text-brand', pathname?.includes('/download') ? 'font-bold text-brand' : 'text-ink')}>
                   Download
                 </Link>
-                {storeIcons.map(d => {
-                  const external = d.href.startsWith('http');
-                  const cls = 'inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-tint text-brand transition-colors hover:bg-brand hover:text-white';
-                  const onClick = () => trackDownloadClick('header', d.platform);
-                  const label = `Download Loka Kasir di ${d.title}`;
-                  return external ? (
-                    <a key={d.title} href={d.href} target="_blank" rel="noopener noreferrer" aria-label={label} title={d.title} className={cls} onClick={onClick}>{d.icon}</a>
-                  ) : (
-                    <Link key={d.title} href={d.href} aria-label={label} title={d.title} className={cls} onClick={onClick}>{d.icon}</Link>
-                  );
-                })}
-                {/* Panduan Pengguna PDF: diunduh langsung, dipisah garis dari ikon toko. */}
-                <span aria-hidden className="h-6 w-px bg-line" />
-                <a
-                  href={links.panduanPdf}
-                  download
-                  aria-label="Download Panduan Pengguna (PDF)"
-                  title="Download Panduan Pengguna (PDF)"
-                  className="inline-flex h-9 w-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-tint text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white xl:w-auto xl:px-3"
-                  onClick={() => trackGuidePdfClick('header')}
-                >
-                  <FileText size={16} aria-hidden />
-                  {/* Label teks hanya di layar lebar; di bawah xl header tidak muat. */}
-                  <span className="hidden xl:inline">Panduan Pengguna</span>
+              </li>
+              {/* PDF, diunduh langsung. */}
+              <li>
+                <a href={links.panduanPdf} download title="Download Panduan Pengguna (PDF)" className="text-ink transition-colors hover:text-brand" onClick={() => trackGuidePdfClick('header')}>
+                  Panduan (PDF)
                 </a>
               </li>
             </ul>

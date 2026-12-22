@@ -5,9 +5,10 @@ import clsx from 'clsx';
 import { CircleCheck, Minus, MousePointerClick, Plus } from 'lucide-react';
 
 import type { HomeCopy } from '@/data/site/home';
+import { AirMineralIcon, EsTehIcon, KopiSusuIcon, MieAyamIcon, NasiGorengIcon, RotiBakarIcon, type Icon } from '@/components/site/icons';
 
 const rupiah = (n: number) => 'Rp' + n.toLocaleString('id-ID');
-const initials = (name: string) => name.split(' ').map(w => w[0]).join('').toUpperCase();
+const productIcons: Record<string, Icon> = { kopi: KopiSusuIcon, teh: EsTehIcon, mie: MieAyamIcon, nasi: NasiGorengIcon, roti: RotiBakarIcon, air: AirMineralIcon };
 
 /**
  * Kasir mini yang bisa dicoba tanpa daftar: pilih menu → bayar → struk.
@@ -36,7 +37,6 @@ export default function DemoKasir({ copy }: { copy: HomeCopy['demo'] }) {
   return (
     <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex flex-col gap-5 lg:w-[400px]">
-        <p className="text-[13px] font-bold tracking-[0.1em] text-brand uppercase">{copy.eyebrow}</p>
         <h2 className="text-[26px] leading-tight font-bold tracking-[-0.015em] md:text-[40px]">{copy.title}</h2>
         <p className="text-base leading-relaxed text-body md:text-[17px]">{copy.desc}</p>
         <ol className="flex gap-2 lg:flex-col lg:gap-3.5">
@@ -67,6 +67,7 @@ export default function DemoKasir({ copy }: { copy: HomeCopy['demo'] }) {
           <div className="grid grid-cols-3 gap-2.5">
             {copy.products.map(p => {
               const q = cart[p.name] ?? 0;
+              const ProductIcon = productIcons[p.icon];
               return (
                 <button
                   key={p.name}
@@ -75,7 +76,7 @@ export default function DemoKasir({ copy }: { copy: HomeCopy['demo'] }) {
                   aria-label={`Tambah ${p.name}`}
                   className={clsx('relative flex flex-col gap-2 rounded-xl border p-2.5 text-left md:p-3', q ? 'border-brand ring-1 ring-brand' : 'border-line hover:border-[#c9d3e6] hover:bg-soft/60')}
                 >
-                  <span className={clsx('flex h-11 items-center justify-center rounded-lg text-sm font-bold md:h-16 md:text-lg', q ? 'bg-tint text-brand' : 'bg-soft text-mute')}>{initials(p.name)}</span>
+                  <span className={clsx('flex h-14 items-center justify-center rounded-lg text-brand md:h-16', q ? 'bg-tint' : 'bg-soft')}><ProductIcon size={32} /></span>
                   <span className="text-xs font-semibold md:text-[13px]">{p.name}</span>
                   <span className="text-[11px] text-body md:text-xs">{rupiah(p.price)}</span>
                   {q > 0 && (
@@ -120,8 +121,8 @@ export default function DemoKasir({ copy }: { copy: HomeCopy['demo'] }) {
                       <span className="text-xs text-body">{l.qty} x {l.price.toLocaleString('id-ID')}</span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <button type="button" aria-label={`Kurangi ${l.name}`} onClick={() => add(l.name, -1)} className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-line bg-white hover:bg-soft"><Minus size={12} /></button>
-                      <button type="button" aria-label={`Tambah ${l.name}`} onClick={() => add(l.name, 1)} className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-dark"><Plus size={12} /></button>
+                      <button type="button" aria-label={`Kurangi ${l.name}`} onClick={() => add(l.name, -1)} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white hover:bg-soft md:h-9 md:w-9"><Minus size={16} /></button>
+                      <button type="button" aria-label={`Tambah ${l.name}`} onClick={() => add(l.name, 1)} className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-dark md:h-9 md:w-9"><Plus size={16} /></button>
                     </span>
                   </li>
                 ))}
@@ -132,7 +133,7 @@ export default function DemoKasir({ copy }: { copy: HomeCopy['demo'] }) {
                   type="button"
                   disabled={!count}
                   onClick={() => setPaid(true)}
-                  className="rounded-[10px] bg-brand py-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-[#c9d6f2]"
+                  className="rounded-[10px] bg-brand py-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-line disabled:text-body"
                 >
                   {copy.pay}
                 </button>

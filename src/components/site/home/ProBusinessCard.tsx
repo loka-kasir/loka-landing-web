@@ -28,9 +28,6 @@ export default function ProBusinessCard({ business }: { business: ProBusiness })
         {business.businessType && (
           <span className="text-xs leading-relaxed font-medium text-brand">{business.businessType}</span>
         )}
-        {business.location && (
-          <span className="line-clamp-2 text-xs leading-relaxed text-body" title={business.location}>{business.location}</span>
-        )}
       </span>
     </li>
   );

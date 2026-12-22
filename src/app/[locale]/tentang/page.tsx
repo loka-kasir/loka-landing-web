@@ -79,7 +79,7 @@ export default async function TentangPage({ params }: { params: Promise<{ locale
         <Container className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <Image src="/images/site/foto-warung.webp" alt={c.story.imageAlt} width={1200} height={900} sizes="(min-width: 1024px) 560px, 100vw" className="h-[230px] w-full rounded-2xl object-cover md:h-[420px] md:rounded-3xl lg:w-[560px]" />
           <div className="flex flex-col gap-4 md:gap-5 lg:w-[560px]">
-            <SectionHeading eyebrow={c.story.eyebrow} title={c.story.title} />
+            <SectionHeading title={c.story.title} />
             {c.story.paragraphs.map(p => <p key={p} className="text-base leading-relaxed text-body md:text-[17px]">{p}</p>)}
           </div>
         </Container>
@@ -102,7 +102,7 @@ export default async function TentangPage({ params }: { params: Promise<{ locale
       {/* Kontak */}
       <section className="bg-soft py-14 md:py-[88px]">
         <Container className="flex flex-col gap-6 md:gap-10">
-          <SectionHeading eyebrow={c.contact.eyebrow} title={c.contact.title} desc={c.contact.desc} />
+          <SectionHeading title={c.contact.title} desc={c.contact.desc} />
           <div className="grid gap-3 md:grid-cols-3 md:gap-6">
             <ContactCard href={l.whatsapp(c.contact.whatsapp.message)} icon={<FaWhatsapp size={24} aria-hidden />} iconClass="bg-ok-soft text-ok" label={c.contact.whatsapp.label} value={WHATSAPP_DISPLAY} action={c.contact.whatsapp.action} />
             <ContactCard href={l.email} icon={<Mail size={22} aria-hidden />} iconClass="bg-tint text-brand" label={c.contact.email.label} value={SUPPORT_EMAIL} action={c.contact.email.action} />

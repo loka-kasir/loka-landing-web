@@ -6,13 +6,14 @@ import { ArrowRight, ArrowUpRight, BookOpen, Gamepad2, Play, Users } from 'lucid
 import type { Locale } from '@/data/localized';
 import type { HomeCopy } from '@/data/site/home';
 import { COMPANION_PRODUCTS_LIVE, companionProducts } from '@/data/site/products';
-import { ButtonLink, Container, Eyebrow } from '@/components/site/ui';
+import { ButtonLink, Container } from '@/components/site/ui';
+import { CocokkanKasIcon, JualanOfflineIcon, StokTerpotongIcon, type Icon } from '@/components/site/icons';
 import { ProBusinessProof } from './ProBusinesses';
 
+const benefitIcons: Record<string, Icon> = { offline: JualanOfflineIcon, stok: StokTerpotongIcon, kas: CocokkanKasIcon };
 const productIcons = { hris: Users, billing: Gamepad2, accounting: BookOpen };
 
 export default function Hero({ locale, copy, register, harga }: { locale: Locale; copy: HomeCopy['hero']; register: string; harga: string }) {
-  const fallback = <Eyebrow>{copy.eyebrow}</Eyebrow>;
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-white to-soft pt-10 pb-8 md:py-12">
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
@@ -20,8 +21,8 @@ export default function Hero({ locale, copy, register, harga }: { locale: Locale
         <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
           <div className="flex flex-col items-start gap-5 md:gap-6">
             <div className="flex min-h-11 items-center">
-              <Suspense fallback={fallback}>
-                <ProBusinessProof locale={locale} fallback={fallback} />
+              <Suspense fallback={null}>
+                <ProBusinessProof locale={locale} fallback={null} />
               </Suspense>
             </div>
             <h1 className="text-[clamp(30px,10vw,40px)] leading-[1.08] font-bold tracking-[-0.045em] sm:text-6xl xl:text-[68px]">
@@ -40,7 +41,7 @@ export default function Hero({ locale, copy, register, harga }: { locale: Locale
             </div>
             <p className="text-sm leading-relaxed text-body">
               {copy.trialNote}{' '}
-              <Link href={harga} className="inline-flex items-center gap-1 font-semibold text-brand hover:underline">{copy.pricing} <ArrowRight size={14} aria-hidden /></Link>
+              <Link href={harga} className="-my-3 py-3 inline-flex items-center gap-1 font-semibold text-brand hover:underline">{copy.pricing} <ArrowRight size={14} aria-hidden /></Link>
             </p>
             {COMPANION_PRODUCTS_LIVE && (
             <nav id="produk-lain" aria-labelledby="produk-lain-title" className="w-full max-w-[510px]">
@@ -67,15 +68,18 @@ export default function Hero({ locale, copy, register, harga }: { locale: Locale
           <Image src="/images/site/hero-perangkat.webp" alt={copy.imageAlt} width={1400} height={1344} sizes="(min-width: 520px) 480px, calc(100vw - 40px)" fetchPriority="high" loading="eager" className="mx-auto h-auto w-full max-w-[480px] mix-blend-multiply" />
         </div>
         <dl className="mt-8 grid gap-5 border-t border-line pt-6 md:mt-10 md:grid-cols-3 md:gap-8">
-          {copy.benefits.map((benefit, index) => (
-            <div key={benefit.title} className="relative pl-9">
-              <dt className="font-bold">
-                <span aria-hidden className="absolute left-0 pt-1 font-mono text-xs text-brand">0{index + 1}</span>
-                {benefit.title}
-              </dt>
-              <dd className="mt-1 text-sm leading-relaxed text-body">{benefit.desc}</dd>
-            </div>
-          ))}
+          {copy.benefits.map(benefit => {
+            const BenefitIcon = benefitIcons[benefit.icon];
+            return (
+              <div key={benefit.title} className="relative pl-12">
+                <dt className="font-bold">
+                  <BenefitIcon size={32} className="absolute top-0 left-0 text-brand" />
+                  {benefit.title}
+                </dt>
+                <dd className="mt-1 text-sm leading-relaxed text-body">{benefit.desc}</dd>
+              </div>
+            );
+          })}
         </dl>
       </Container>
     </section>

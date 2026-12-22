@@ -106,7 +106,7 @@ export default async function HargaPage({ params }: { params: Promise<{ locale: 
       <section id="referal" className="scroll-mt-28 pb-12 md:pb-[88px]">
         <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-14">
           <div className="flex flex-col gap-6 lg:w-[440px] lg:shrink-0">
-            <SectionHeading eyebrow={c.referral.eyebrow} title={c.referral.title} desc={c.referral.desc} />
+            <SectionHeading title={c.referral.title} desc={c.referral.desc} />
             <div className="card overflow-hidden rounded-2xl">
               <table className="w-full border-collapse text-left text-sm md:text-[15px]">
                 <thead className="bg-soft text-xs font-bold tracking-[0.06em] text-mute uppercase">
@@ -136,11 +136,11 @@ export default async function HargaPage({ params }: { params: Promise<{ locale: 
       <section className="bg-soft py-12 md:py-20">
         <Container className="flex flex-col gap-6 lg:flex-row lg:justify-between lg:gap-8">
           <div className="flex flex-col gap-3 lg:w-[400px]">
-            <SectionHeading eyebrow="FAQ" title={c.faqTitle} />
+            <SectionHeading title={c.faqTitle} />
             <Link href={l.faq} className="hidden text-sm font-semibold text-brand hover:underline lg:inline">{c.faqMore} →</Link>
           </div>
           <div className="lg:w-[720px]"><FaqList locale={locale} questions={c.faq} /></div>
-          <Link href={l.faq} className="text-sm font-semibold text-brand lg:hidden">{c.faqMore} →</Link>
+          <Link href={l.faq} className="-my-3 py-3 self-start text-sm font-semibold text-brand lg:hidden">{c.faqMore} →</Link>
         </Container>
       </section>
 

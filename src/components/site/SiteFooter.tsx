@@ -56,7 +56,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="h-px bg-[#2a2c33]" />
-        <div className="flex justify-between text-[13px] text-mute">
+        <div className="flex justify-between text-[13px]">
           <span>© {new Date().getFullYear()} Loka Kasir</span>
           <span>Dibuat dengan cinta</span>
         </div>

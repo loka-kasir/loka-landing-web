@@ -44,10 +44,9 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
       <section className="pt-8 pb-14 md:pt-16 md:pb-20">
         <Container className="flex flex-col gap-6">
           <DownloadCards locale={locale} bordered />
-          <p className="flex flex-wrap items-center gap-2 text-sm text-body md:text-[15px]">
-            <Globe size={18} className="text-brand" aria-hidden />
-            {c.webAdminLead}
-            <Link href={l.webAdmin} className="font-semibold text-brand hover:underline">{c.webAdminLink}</Link>
+          <p className="flex items-start gap-2 text-sm leading-relaxed text-body md:text-[15px]">
+            <Globe size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden />
+            <span>{c.webAdminLead} <Link href={l.webAdmin} className="py-3 font-semibold text-brand hover:underline">{c.webAdminLink}</Link></span>
           </p>
         </Container>
       </section>

@@ -63,7 +63,7 @@ export default async function BusinessPage({ params }: Params) {
       {/* Masalah & solusi */}
       <section className="py-14 md:py-[88px]">
         <Container className="flex flex-col gap-6 md:gap-10">
-          <SectionHeading eyebrow={c.painEyebrow} title={b.painTitle} titleClassName="md:max-w-[760px]" />
+          <SectionHeading title={b.painTitle} titleClassName="md:max-w-[760px]" />
           <ul className="grid gap-3.5 md:grid-cols-3 md:gap-6">
             {b.pains.map(p => (
               <li key={p.before} className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 md:rounded-[18px] md:p-7">
@@ -80,7 +80,7 @@ export default async function BusinessPage({ params }: Params) {
       <section className="bg-soft py-14 md:py-[88px]">
         <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-6 md:gap-8 lg:w-[580px]">
-            <SectionHeading eyebrow={c.featEyebrow} title={b.featTitle} />
+            <SectionHeading title={b.featTitle} />
             <ul className="grid gap-5 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-9">
               {b.feats.map(f => (
                 <li key={f.title} className="flex items-start gap-3.5 sm:flex-col sm:gap-2.5">
@@ -105,8 +105,7 @@ export default async function BusinessPage({ params }: Params) {
         <Container>
           <div className="flex flex-col gap-4 rounded-2xl border-2 border-brand p-5 md:flex-row md:items-center md:justify-between md:gap-8 md:rounded-[20px] md:px-10 md:py-8">
             <div className="flex flex-col gap-1.5">
-              <p className="text-[11px] font-bold tracking-[0.1em] text-brand uppercase md:text-[13px]">{c.planLabel}</p>
-              <p className="text-xl font-bold md:text-2xl">{b.planTitle}</p>
+              <h2 className="text-xl font-bold md:text-2xl">{b.planTitle}</h2>
               <p className="text-sm leading-relaxed text-body md:text-[15px]">{b.planNote}</p>
             </div>
             <ButtonLink href={l.harga} className="shrink-0">{c.planCta}</ButtonLink>
@@ -118,11 +117,11 @@ export default async function BusinessPage({ params }: Params) {
       <section className="pt-4 pb-4 md:pb-10">
         <Container className="flex flex-col gap-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col gap-4 lg:w-[400px]">
-            <SectionHeading eyebrow={c.faqEyebrow} title={`${c.faqTitle} ${b.short}`} />
+            <SectionHeading title={`${c.faqTitle} ${b.short}`} />
             <Link href={l.faq} className="hidden text-sm font-semibold text-brand hover:underline lg:inline">{c.faqMore} →</Link>
           </div>
           <div className="lg:w-[720px]"><FaqList locale={locale} questions={b.faq} /></div>
-          <Link href={l.faq} className="text-sm font-semibold text-brand lg:hidden">{c.faqMore} →</Link>
+          <Link href={l.faq} className="-my-3 py-3 self-start text-sm font-semibold text-brand lg:hidden">{c.faqMore} →</Link>
         </Container>
       </section>
 

@@ -1,0 +1,17 @@
+{"name":"loka-outline","grid":24,"live":20,"paint":"stroke","prefix":"lk",
+"stroke":{"width":2,"linecap":"round","linejoin":"round"},"radius":{"outer":2,"inner":1},
+"tones":{"line":{"fallbackOpacity":1},"accent":{"fallback":"palette","fallbackOpacity":1}},
+"palette":{"light":{
+"default":{"line":{"hex":"#0D5DF3","token":"--color-brand"},"accent":{"hex":"#FFC93C","token":"--color-accent"}},
+"hover":{"line":{"hex":"#0A47C0","token":"--color-brand-dark"},"accent":{"hex":"#FFC93C","token":"--color-accent"}},
+"active":{"line":{"hex":"#0D5DF3","token":"--color-brand"},"accent":{"hex":"#FFC93C","token":"--color-accent"}},
+"disabled":{"line":{"hex":"#8A8F99","token":"--color-mute"},"accent":{"hex":"#E6E8EE","token":"--color-line"}}},
+"dark":{"default":{"line":"#FFFFFF","accent":"#FFC93C"},"hover":{"line":"#DCE7FF","accent":"#FFC93C"},"active":{"line":"#FFFFFF","accent":"#FFC93C"},"disabled":{"line":"#5A5F6B","accent":"#34363D"}}},
+"sizes":[16,20,24,32],"darkMode":"class","darkSelector":[".dark"],
+"context":{"font":"'Plus Jakarta Sans', system-ui, sans-serif","radius":12,"brand":"#0D5DF3","onBrand":"#FFFFFF","surface":"#FFFFFF","sidebar":"#F6F8FC","text":"#231F20","border":"#E6E8EE","surfaceDark":"#17181C","sidebarDark":"#231F20","textDark":"#FFFFFF","borderDark":"#3A3C44"},
+"rationale":[
+{"decision":"Garis 2, ujung bulat, grid 24","because":"Lucide dipakai di 37 file dengan strokeWidth bawaan 2","source":"scan; src/components/site/ui.tsx:4"},
+{"decision":"Radius luar 2","because":"Kartu dan tombol 10-16 px, x0.2, disamakan dengan Lucide","source":"src/components/site/ui.tsx"},
+{"decision":"Garis = --color-brand","because":"Ikon di IconTile selalu text-brand","source":"src/components/site/ui.tsx"},
+{"decision":"Satu isian kuning per ikon","because":"Kuning adalah aksen merek dan garis bawah judul hero","source":"src/app/globals.css:12"},
+{"decision":"Varian gelap hanya untuk pita CTA dan footer","because":"Situs tidak punya mode gelap","source":"src/app/globals.css (color-scheme: light)"}]}

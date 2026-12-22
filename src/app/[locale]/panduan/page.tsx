@@ -64,7 +64,6 @@ export default async function PanduanPage({ params }: { params: Promise<{ locale
         </a>
         <div className="flex flex-col gap-5 md:gap-6">
           <div className="flex flex-col gap-2">
-            <p className="text-[13px] font-bold tracking-[0.1em] text-brand uppercase">{start.title}</p>
             <h2 className="text-2xl leading-tight font-bold md:text-[28px]">{c.startTitle}</h2>
             <p className="text-[15px] leading-relaxed text-body md:text-base">{c.startDesc}</p>
           </div>
@@ -79,10 +78,7 @@ export default async function PanduanPage({ params }: { params: Promise<{ locale
                   )}
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white sm:hidden">{i + 1}</span>
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="flex items-center gap-2 text-[12px] font-semibold text-mute">
-                      <span className="hidden sm:inline">{c.stepOf(i + 1, start.guides.length)}</span>
-                      {g.youtubeId && <span className="inline-flex items-center gap-1"><span className="hidden sm:inline">·</span><PlayCircle size={13} aria-hidden />{c.watch}</span>}
-                    </span>
+                    <span className="hidden text-xs font-semibold text-mute sm:block">{c.stepOf(i + 1, start.guides.length)}</span>
                     <span className="text-base font-bold group-hover:text-brand md:text-[17px]">{g.title}</span>
                     <span className="text-[13px] leading-snug text-body md:text-sm">{g.desc}</span>
                     {g.youtubeId && <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand"><PlayCircle size={13} aria-hidden/>Video tablet &amp; ponsel</span>}

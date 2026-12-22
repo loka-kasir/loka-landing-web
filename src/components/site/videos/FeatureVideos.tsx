@@ -104,7 +104,7 @@ export default function FeatureVideos({ ids }: { ids?: FeatureVideoId[] }) {
                 <span className="flex flex-col">
                   <span className={clsx('flex items-center gap-2 text-sm font-bold whitespace-nowrap lg:text-base', on ? 'text-ink' : 'text-body')}>
                     {m.tab}
-                    {m.isNew && <span className="rounded-full bg-accent px-1.5 py-px text-[10px] font-extrabold tracking-wide text-ink uppercase">Baru</span>}
+                    {m.isNew && <span className="rounded-full bg-accent px-1.5 py-px text-[11px] font-bold text-ink">Baru</span>}
                   </span>
                   {on && <span className="hidden pt-1.5 text-sm leading-relaxed text-body lg:block">{m.desc}</span>}
                 </span>

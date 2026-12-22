@@ -96,14 +96,14 @@ export function formatPrice(minorAmount: number, currency: string, country: stri
  * merender karena API sedang bermasalah kehilangan calon pelanggan, sementara
  * halaman yang menampilkan harga bawaan tetap berguna.
  */
-export async function fetchPrices(country: string): Promise<SubscriptionPrice[] | null> {
+export async function fetchPrices(country: string, init?: RequestInit): Promise<SubscriptionPrice[] | null> {
   // Cadangan URL produksi mengikuti pola yang sudah dipakai `lib/publicStats.ts`.
   // Tanpa itu, halaman harga akan diam-diam berhenti berfungsi di lingkungan yang
   // tidak menyetel env var — dan kegagalannya tak terlihat, karena harga rupiah
   // cadangan tetap tampil dengan wajar.
   const base = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.lokakasir.id'
   try {
-    const res = await fetch(`${base}/subscription-prices?country=${encodeURIComponent(country)}`)
+    const res = await fetch(`${base}/subscription-prices?country=${encodeURIComponent(country)}`, init)
     if (!res.ok) return null
     const body = (await res.json()) as { data?: SubscriptionPrice[] }
     return body.data ?? null

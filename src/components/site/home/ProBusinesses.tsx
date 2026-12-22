@@ -4,7 +4,7 @@ import { ArrowDownRight } from 'lucide-react';
 import type { Locale } from '@/data/localized';
 import { getProBusinessesCopy } from '@/data/site/proBusinesses';
 import { fetchProBusinesses } from '@/lib/proBusinesses';
-import { Container, Eyebrow } from '@/components/site/ui';
+import { Container } from '@/components/site/ui';
 import ProBusinessList from './ProBusinessList';
 
 const getSubscribers = cache(fetchProBusinesses);
@@ -32,8 +32,7 @@ export default async function ProBusinesses({ locale }: { locale: Locale }) {
     <section id="pelanggan" aria-labelledby="pelanggan-title" className="border-y border-brand/15 bg-gradient-to-br from-tint via-white to-soft py-8 md:py-10">
       <Container className="flex flex-col gap-5">
         <div>
-          <Eyebrow>{copy.eyebrow}</Eyebrow>
-          <h2 id="pelanggan-title" aria-label={copy.title} className="mt-2 flex items-center gap-3 md:gap-4">
+          <h2 id="pelanggan-title" aria-label={copy.title} className="flex items-center gap-3 md:gap-4">
             <span className="text-5xl leading-none font-extrabold tracking-[-0.06em] text-brand tabular-nums md:text-7xl">{copy.number}</span>
             <span className="max-w-[22ch] text-lg leading-tight font-bold text-ink md:text-3xl">{copy.label}</span>
           </h2>

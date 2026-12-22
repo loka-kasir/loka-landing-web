@@ -1,7 +1,6 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import clsx from 'clsx';
-import { ChartColumn, Download, Globe, HeartHandshake, Minus, Package, Plus, Quote, ShoppingCart, TriangleAlert, Users, Utensils } from 'lucide-react';
+import { ChartColumn, Download, HeartHandshake, Minus, Package, Plus, Quote, ShoppingCart, TriangleAlert, Users, Utensils } from 'lucide-react';
 import { FaAndroid, FaApple, FaGooglePlay, FaWindows } from 'react-icons/fa';
 import type { ReactNode } from 'react';
 
@@ -54,27 +53,6 @@ export function DownloadCards({ locale, bordered }: { locale: Locale; bordered?:
   );
 }
 
-export function DownloadSection({ locale, copy }: { locale: Locale; copy: { eyebrow: string; title: string; desc: string; owner: string; ownerLink: string } }) {
-  const l = siteLinks(locale);
-  return (
-    <section id="download" className="relative isolate overflow-hidden bg-brand py-14 md:py-24">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-40 -left-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.18),transparent_65%)]" />
-        <div className="absolute -right-24 -bottom-48 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(255,201,60,0.22),transparent_65%)]" />
-      </div>
-      <Container className="flex flex-col gap-8 md:items-center md:gap-12">
-        <SectionHeading eyebrow={copy.eyebrow} title={copy.title} desc={copy.desc} align="center" light className="md:items-center" />
-        <DownloadCards locale={locale} />
-        <p className="flex flex-wrap items-center gap-2 text-sm text-[#dce7ff] md:text-[15px]">
-          <Globe size={18} className="text-white" />
-          {copy.owner}
-          <Link href={l.webAdmin} className="font-semibold text-white hover:underline">{copy.ownerLink}</Link>
-        </p>
-      </Container>
-    </section>
-  );
-}
-
 /** FAQ ringkas berbentuk akordion. Jawaban diambil dari data FAQ asli. */
 export function FaqList({ locale, questions, openFirst = true }: { locale: Locale; questions?: string[]; openFirst?: boolean }) {
   const all = getFaqs(locale);
@@ -108,10 +86,6 @@ export function CtaBand({ locale, photo }: { locale: Locale; photo?: boolean }) 
     <section className="py-10 md:py-24">
       <Container>
         <div className="relative isolate flex flex-col overflow-hidden rounded-[20px] bg-ink md:flex-row md:items-stretch md:rounded-[28px]">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute -top-32 left-[10%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(13,93,243,0.42),transparent_65%)]" />
-            <div className="absolute -bottom-40 left-[40%] h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,201,60,0.16),transparent_65%)]" />
-          </div>
           <div className="flex flex-1 flex-col justify-center gap-4 p-6 md:gap-5 md:py-14 md:pl-16">
             <h2 className="text-2xl font-bold text-white md:text-[40px] md:leading-tight">{photo ? 'Mulai jualan lebih rapi hari ini' : 'Siap mencoba Loka Kasir?'}</h2>
             <p className="text-[15px] text-[#c9cbd1] md:text-[17px]">Gratis 14 hari untuk semua fitur Pro. Tidak ada komitmen.</p>
@@ -122,7 +96,7 @@ export function CtaBand({ locale, photo }: { locale: Locale; photo?: boolean }) 
           </div>
           {photo && (
             <div className="relative hidden w-[480px] shrink-0 overflow-hidden md:block">
-              <Image src="/images/site/foto-toko.webp" alt="Pemilik toko buah tersenyum di kiosnya" fill sizes="480px" className="object-cover" />
+              <Image src="/images/site/foto-kasir-kafe.webp" alt="Kasir kedai kopi mencatat pesanan di meja kasir" fill sizes="480px" className="object-cover object-[40%_72%]" />
               <div aria-hidden className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-ink to-transparent" />
             </div>
           )}
@@ -139,10 +113,10 @@ export function CtaBand({ locale, photo }: { locale: Locale; photo?: boolean }) 
 export function Testimonials() {
   if (TESTIMONIALS_ARE_DUMMY && process.env.NODE_ENV === 'production') return null;
   return (
-    <section className="bg-soft py-14 md:py-24">
+    <section className="bg-soft pt-4 pb-14 md:pt-8 md:pb-24">
       <Container className="flex flex-col gap-8 md:gap-12">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow="Pelanggan" title="Kata pemilik usaha yang sudah pakai Loka" titleClassName="md:max-w-[640px]" />
+          <SectionHeading title="Kata pemilik usaha yang sudah pakai Loka" titleClassName="md:max-w-[640px]" />
           {TESTIMONIALS_ARE_DUMMY && (
             <p className="flex items-center gap-2 self-start rounded-lg bg-warn-soft px-3 py-2 text-[13px] font-semibold text-[#8a5a0b]">
               <TriangleAlert size={16} className="text-[#b7791f]" />

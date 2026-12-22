@@ -105,7 +105,7 @@ export default async function AccountingPage({ params }: { params: Promise<{ loc
       <section className="py-14 md:py-20">
         <Container className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
           <div className="flex flex-col gap-5 rounded-2xl border-2 border-brand bg-white p-6 md:rounded-[20px] md:p-8">
-            <h2 className="text-sm font-semibold tracking-wide text-brand uppercase">{c.pricingTitle}</h2>
+            <h2 className="text-lg font-bold md:text-xl">{c.pricingTitle}</h2>
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span className="text-4xl font-bold tracking-tight md:text-[44px]">{c.pricingAmount}</span>
               <span className="text-body">{c.pricingUnit}</span>

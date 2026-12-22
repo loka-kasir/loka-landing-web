@@ -140,7 +140,7 @@ export default async function WebAdminPage({ params }: { params: Promise<{ local
               <p className="font-bold">{page.crossSellTitle}</p>
               <p className="text-sm leading-relaxed text-body">{page.crossSellBody}</p>
             </div>
-            <Link href={l.download} className="inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-brand hover:underline">
+            <Link href={l.download} className="-my-3 py-3 inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-brand hover:underline">
               {c.downloadLink} <ArrowRight size={16} aria-hidden />
             </Link>
           </div>

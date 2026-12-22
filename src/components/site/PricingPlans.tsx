@@ -46,7 +46,7 @@ export default function PricingPlans({ locale }: { locale: Locale }) {
             type="button"
             aria-pressed={annual === isAnnual}
             onClick={() => setAnnual(isAnnual)}
-            className={clsx('flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold md:flex-none', annual === isAnnual ? 'bg-ink text-white' : 'text-body hover:text-ink')}
+            className={clsx('flex flex-1 items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold whitespace-nowrap md:flex-none md:px-5', annual === isAnnual ? 'bg-ink text-white' : 'text-body hover:text-ink')}
           >
             <span className="relative">{isAnnual ? plans.yearly : plans.monthly}</span>
             {isAnnual && <span className={clsx('relative text-xs font-bold', annual ? 'text-[#86efac]' : 'text-ok')}>{plans.yearlySave}</span>}
@@ -59,7 +59,7 @@ export default function PricingPlans({ locale }: { locale: Locale }) {
         <div className="flex w-full rounded-[22px] bg-gradient-to-br from-brand via-[#5b8cff] to-accent p-[2px] shadow-[0_30px_70px_-34px_rgba(13,93,243,0.55)] md:w-[440px] md:rounded-[24px]">
         <article className="flex w-full flex-col gap-6 rounded-[20px] bg-white p-6 md:rounded-[22px] md:p-9">
           <div className="flex items-center justify-between">
-            <h3 className="text-xl font-bold">{plans.pro.name}</h3>
+            <h2 className="text-xl font-bold">{plans.pro.name}</h2>
             <span className="rounded-full bg-accent px-3 py-1.5 text-xs font-bold">{plans.pro.badge}</span>
           </div>
           <div className="flex flex-col gap-1.5">
