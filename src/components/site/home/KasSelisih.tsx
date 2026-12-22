@@ -3,33 +3,9 @@ import { ArrowRight } from 'lucide-react';
 
 import type { HomeCopy } from '@/data/site/home';
 import { Container, SectionHeading } from '@/components/site/ui';
+import ClosingSlip from './ClosingSlip';
 
 type Copy = HomeCopy['kas'];
-
-/** Slip tutup kasir (HTML, bukan screenshot) supaya angkanya terbaca di ponsel. */
-function ClosingSlip({ slip }: { slip: Copy['slip'] }) {
-  return (
-    <figure className="flex w-full max-w-[400px] flex-col gap-3">
-      <div className="drop-shadow-[0_16px_24px_rgba(16,24,40,0.12)]">
-        <div className="receipt-edge flex flex-col gap-4 bg-white px-6 pt-6 pb-9">
-          <div>
-            <p className="text-lg font-bold">{slip.title}</p>
-            <p className="text-sm text-body">{slip.shift}</p>
-          </div>
-          <dl className="flex flex-col gap-2 text-sm tabular-nums">
-            {slip.rows.map(r => (
-              <div key={r.label} className="flex justify-between gap-4"><dt className="text-body">{r.label}</dt><dd>{r.value}</dd></div>
-            ))}
-            <div className="mt-2 flex justify-between gap-4 border-t border-dashed border-[#cdd2dc] pt-4 font-semibold"><dt>{slip.expected.label}</dt><dd>{slip.expected.value}</dd></div>
-            <div className="flex justify-between gap-4 font-semibold"><dt>{slip.counted.label}</dt><dd>{slip.counted.value}</dd></div>
-            <div className="mt-2 flex items-baseline justify-between gap-4 text-danger"><dt className="text-base font-bold">{slip.diff.label}</dt><dd className="text-3xl font-bold tracking-tight">{slip.diff.value}</dd></div>
-          </dl>
-        </div>
-      </div>
-      <figcaption className="text-center text-[13px] text-body">{slip.note}</figcaption>
-    </figure>
-  );
-}
 
 /** Pembuka masalah: selisih kas saat tutup toko, lalu pertanyaan pemilik lainnya. */
 export default function KasSelisih({ copy, fitur }: { copy: Copy; fitur: string }) {

@@ -113,7 +113,7 @@ export function CtaBand({ locale, photo }: { locale: Locale; photo?: boolean }) 
 export function Testimonials() {
   if (TESTIMONIALS_ARE_DUMMY && process.env.NODE_ENV === 'production') return null;
   return (
-    <section className="bg-soft pt-4 pb-14 md:pt-8 md:pb-24">
+    <section className="bg-soft py-12 md:py-20">
       <Container className="flex flex-col gap-8 md:gap-12">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <SectionHeading title="Kata pemilik usaha yang sudah pakai Loka" titleClassName="md:max-w-[640px]" />

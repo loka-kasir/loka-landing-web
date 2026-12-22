@@ -31,6 +31,12 @@ type ButtonLinkProps = {
   children: ReactNode;
 } & Omit<ComponentProps<'a'>, 'href' | 'className' | 'children'>;
 
+const sizes = { sm: 'px-4 py-2.5 text-sm', md: 'px-6 py-3.5 text-[15px]', lg: 'px-7 py-4 text-base' };
+const buttonBase = 'items-center justify-center gap-2 rounded-[10px] font-semibold whitespace-nowrap transition-colors duration-150';
+
+/** Kelas tombol untuk elemen yang tidak bisa memakai `ButtonLink`. */
+export const buttonClass = (tone: Tone, size: keyof typeof sizes) => clsx('inline-flex', buttonBase, sizes[size], tones[tone]);
+
 /** Tombol berbentuk tautan. Alamat luar dibuka di tab baru. */
 export function ButtonLink({ href, tone = 'primary', size = 'md', icon, block, external, className, children, ...rest }: ButtonLinkProps) {
   // `hidden` dari pemanggil harus menang atas display bawaan, jadi display hanya
@@ -38,10 +44,8 @@ export function ButtonLink({ href, tone = 'primary', size = 'md', icon, block, e
   const display = className?.split(' ').includes('hidden') ? '' : 'inline-flex';
   const cls = clsx(
     display,
-    'items-center justify-center gap-2 rounded-[10px] font-semibold whitespace-nowrap transition-colors duration-150',
-    size === 'sm' && 'px-4 py-2.5 text-sm',
-    size === 'md' && 'px-6 py-3.5 text-[15px]',
-    size === 'lg' && 'px-7 py-4 text-base',
+    buttonBase,
+    sizes[size],
     block && 'w-full',
     tones[tone],
     className,

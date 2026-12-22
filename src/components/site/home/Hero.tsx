@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen, Gamepad2, Play, Users } from 'lucide-react';
@@ -6,26 +5,28 @@ import { ArrowRight, ArrowUpRight, BookOpen, Gamepad2, Play, Users } from 'lucid
 import type { Locale } from '@/data/localized';
 import type { HomeCopy } from '@/data/site/home';
 import { COMPANION_PRODUCTS_LIVE, companionProducts } from '@/data/site/products';
-import { ButtonLink, Container } from '@/components/site/ui';
+import { ButtonLink, buttonClass, Container } from '@/components/site/ui';
 import { CocokkanKasIcon, JualanOfflineIcon, StokTerpotongIcon, type Icon } from '@/components/site/icons';
+import DemoLink from './DemoLink';
+import HeroKasir from './HeroKasir';
 import { ProBusinessProof } from './ProBusinesses';
 
 const benefitIcons: Record<string, Icon> = { offline: JualanOfflineIcon, stok: StokTerpotongIcon, kas: CocokkanKasIcon };
 const productIcons = { hris: Users, billing: Gamepad2, accounting: BookOpen };
 
-export default function Hero({ locale, copy, register, harga }: { locale: Locale; copy: HomeCopy['hero']; register: string; harga: string }) {
+export default function Hero({ locale, copy, demo, register, harga }: { locale: Locale; copy: HomeCopy['hero']; demo: HomeCopy['demo']; register: string; harga: string }) {
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-white to-soft pt-10 pb-8 md:py-12">
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
       <Container>
-        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-10">
           <div className="flex flex-col items-start gap-5 md:gap-6">
             <div className="flex min-h-11 items-center">
               <Suspense fallback={null}>
                 <ProBusinessProof locale={locale} fallback={null} />
               </Suspense>
             </div>
-            <h1 className="text-[clamp(30px,10vw,40px)] leading-[1.08] font-bold tracking-[-0.045em] sm:text-6xl xl:text-[68px]">
+            <h1 className="text-[clamp(30px,10vw,40px)] leading-[1.08] font-bold tracking-[-0.045em] sm:text-6xl lg:text-[46px] xl:text-[60px]">
               {copy.titleA}{' '}
               <span className="relative block w-fit text-brand">
                 {copy.titleB}
@@ -37,7 +38,7 @@ export default function Hero({ locale, copy, register, harga }: { locale: Locale
             <p className="max-w-[510px] leading-relaxed text-body md:text-lg">{copy.desc}</p>
             <div className="flex w-full flex-col gap-2.5 sm:flex-row">
               <ButtonLink href={register} size="lg">{copy.primary}</ButtonLink>
-              <ButtonLink href="#demo-kasir" tone="secondary" size="lg" icon={<Play size={16} aria-hidden />}>{copy.secondary}</ButtonLink>
+              <DemoLink className={buttonClass('secondary', 'lg')}><Play size={16} aria-hidden />{copy.secondary}</DemoLink>
             </div>
             <p className="text-sm leading-relaxed text-body">
               {copy.trialNote}{' '}
@@ -65,7 +66,7 @@ export default function Hero({ locale, copy, register, harga }: { locale: Locale
             </nav>
             )}
           </div>
-          <Image src="/images/site/hero-perangkat.webp" alt={copy.imageAlt} width={1400} height={1344} sizes="(min-width: 520px) 480px, calc(100vw - 40px)" fetchPriority="high" loading="eager" className="mx-auto h-auto w-full max-w-[480px] mix-blend-multiply" />
+          <HeroKasir copy={demo} />
         </div>
         <dl className="mt-8 grid gap-5 border-t border-line pt-6 md:mt-10 md:grid-cols-3 md:gap-8">
           {copy.benefits.map(benefit => {

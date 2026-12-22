@@ -13,7 +13,6 @@ import type { BusinessSlug } from '@/data/site/usaha';
 import { Container, SectionHeading } from '@/components/site/ui';
 import { businessIcons } from '@/components/site/usaha/businessIcons';
 import { CtaBand, FaqList, Testimonials } from '@/components/site/sections';
-import DemoKasir from '@/components/site/home/DemoKasir';
 import Hero from '@/components/site/home/Hero';
 import KasSelisih from '@/components/site/home/KasSelisih';
 import MulaiPakai from '@/components/site/home/MulaiPakai';
@@ -55,7 +54,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const l = siteLinks(locale);
   return (
     <>
-      <Hero locale={locale} copy={c.hero} register={l.register} harga={l.harga} />
+      <Hero locale={locale} copy={c.hero} demo={c.demo} register={l.register} harga={l.harga} />
 
       <Suspense fallback={null}>
         <ProBusinesses locale={locale} />
@@ -64,11 +63,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <KasSelisih copy={c.kas} fitur={l.fitur} />
       <SehariDiToko copy={c.sehari} />
 
-      <section id="demo-kasir" className="py-12 md:py-16">
-        <Container><DemoKasir copy={c.demo} /></Container>
-      </section>
-
-      <section id="jenis-usaha" className="bg-soft py-12 md:py-16">
+      <section id="jenis-usaha" className="py-12 md:py-20">
         <Container className="flex flex-col gap-7">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <SectionHeading title={c.business.title} titleClassName="md:max-w-[640px]" />
