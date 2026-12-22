@@ -20,13 +20,18 @@ export const featureIcon = (name: FeatureCategory['icon'], size = 22): ReactNode
     chart: <ChartColumn size={size} />,
   })[name];
 
-const downloadIcon = (key: DownloadOption['key'], size = 30) =>
+export const downloadIcon = (key: DownloadOption['key'], size = 30) =>
   key === 'play' ? <FaGooglePlay size={size - 4} /> : key === 'ios' ? <FaApple size={size} /> : key === 'windows' ? <FaWindows size={size - 4} /> : <FaAndroid size={size} />;
+
+/** Tujuan tiap unduhan. Windows dan APK lewat halaman panduannya dulu. */
+export function downloadHrefs(locale: Locale): Record<DownloadOption['key'], string> {
+  const l = siteLinks(locale);
+  return { play: l.playStore, ios: l.appStore, windows: l.downloadWindows, apk: l.downloadAndroid };
+}
 
 /** Empat kartu unduhan: Google Play, App Store, Windows, APK. */
 export function DownloadCards({ locale, bordered }: { locale: Locale; bordered?: boolean }) {
-  const l = siteLinks(locale);
-  const hrefs = { play: l.playStore, ios: l.appStore, windows: l.downloadWindows, apk: l.downloadAndroid };
+  const hrefs = downloadHrefs(locale);
   return (
     <div className="grid gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-4">
       {getDownloadOptions().map(d => (

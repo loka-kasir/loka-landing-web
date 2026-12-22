@@ -24,3 +24,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Waktu ketukan di video = waktu log `input tap` + ~1,2 dtk (jeda mulai screenrecord); cocokkan dengan `ffmpeg -vf "select='gt(scene,0.002)',showinfo"`.
 - Audio video promo: narasi `CONCEPT=storepromo VOICE_ID=0y2lh9AdQANoJIRtEsRp python3 remotion/make-voice-elevenlabs.py` (teks di `remotion/narasi-store-promo.json`, satu kalimat per adegan; panjang adegan mengikuti `meta.json`), efek suara `python3 remotion/make-sfx-elevenlabs.py` → `remotion/public/audio/sfx/` (puncak dinormalkan ke −1 dB).
 - App Store: layar dari iOS Simulator (build `flutter build ios --simulator --debug --flavor development -t lib/main_development.dart`, ketuk lewat `idb ui tap` dari `pip install fb-idb` + `/opt/homebrew/bin/idb_companion`; tangkap `xcrun simctl io <udid> screenshot|recordVideo`). Simulator iPad "Hening iPad 13" berorientasi landscape-left tanpa Simulator.app: ketuk di koordinat portrait (`x' = 1032 - y`, `y' = x`) dan putar screenshot 90°. Folder: `public/store/ip|ipad|iprec[-en]/`, komposisi `AppStore-*` memakai `DevCtx` = 'ios'. Render: `./scripts/store-listing/render.sh appstore`.
+
+## Gerakan di beranda
+
+- Hanya tiga tempat yang bergerak, dan semuanya menjelaskan produk: `HeroKasir` (transaksi contoh), `ClosingSlip` (hitungan selisih kas), `SehariDiToko` (layar HP mengikuti langkah). Efek hias (reveal, parallax, 3D, count-up) sengaja dihapus November 2026; jangan dikembalikan.
+- GSAP lewat `src/lib/motion.ts` (dimuat setelah halaman selesai; dilewati saat `prefers-reduced-motion` atau hemat data). HTML awal selalu berisi keadaan akhir yang utuh.
+- Layar `public/images/site/sehari/` dan `public/videos/dapur.mp4` berasal dari `remotion/public/store/hp|rec` dengan status bar dipotong (128 px dari 2400); jamnya digambar di halaman. Kalau gambarnya diganti, ukur ulang `mark` di `src/data/site/home.ts`.
+- Setelah `build:vinext`, nyalakan ulang wrangler dengan `--persist-to <folder baru>`; cache lama menyajikan HTML build sebelumnya.

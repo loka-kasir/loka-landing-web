@@ -122,3 +122,10 @@ a.card:hover {
   from { visibility: visible; }
   to { visibility: visible; transform: translateY(-28px) rotate(3deg); opacity: 0; }
 }
+
+/* HP di section "Satu hari di toko": ikut mengecil di layar yang pendek supaya
+   bagian yang ditandai tetap terlihat. */
+.phone { width: 272px; }
+@media (min-width: 1024px) {
+  .phone { width: min(350px, calc((100vh - 9rem) * 0.53)); }
+}

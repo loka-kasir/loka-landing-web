@@ -7,6 +7,7 @@ import type { HomeCopy } from '@/data/site/home';
 import { COMPANION_PRODUCTS_LIVE, companionProducts } from '@/data/site/products';
 import { ButtonLink, buttonClass, Container } from '@/components/site/ui';
 import { CocokkanKasIcon, JualanOfflineIcon, StokTerpotongIcon, type Icon } from '@/components/site/icons';
+import { downloadHrefs, downloadIcon } from '@/components/site/sections';
 import DemoLink from './DemoLink';
 import HeroKasir from './HeroKasir';
 import { ProBusinessProof } from './ProBusinesses';
@@ -15,6 +16,7 @@ const benefitIcons: Record<string, Icon> = { offline: JualanOfflineIcon, stok: S
 const productIcons = { hris: Users, billing: Gamepad2, accounting: BookOpen };
 
 export default function Hero({ locale, copy, demo, register, harga }: { locale: Locale; copy: HomeCopy['hero']; demo: HomeCopy['demo']; register: string; harga: string }) {
+  const hrefs = downloadHrefs(locale);
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-white to-soft pt-10 pb-8 md:py-12">
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
@@ -44,6 +46,18 @@ export default function Hero({ locale, copy, demo, register, harga }: { locale: 
               {copy.trialNote}{' '}
               <Link href={harga} className="-my-3 py-3 inline-flex items-center gap-1 font-semibold text-brand hover:underline">{copy.pricing} <ArrowRight size={14} aria-hidden /></Link>
             </p>
+            <ul aria-label={copy.devicesLabel} className="-ml-2 flex flex-wrap sm:-ml-2.5 sm:gap-x-1">
+              {copy.devices.map(d => {
+                const href = hrefs[d.key as keyof typeof hrefs];
+                return (
+                  <li key={d.key}>
+                    <a href={href} {...(/^https?:/.test(href) && { target: '_blank', rel: 'noopener noreferrer' })} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-2 text-[13px] font-semibold sm:gap-2 sm:px-2.5 sm:text-sm hover:bg-tint hover:text-brand">
+                      <span aria-hidden className="text-brand">{downloadIcon(d.key as keyof typeof hrefs, 20)}</span>{d.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
             {COMPANION_PRODUCTS_LIVE && (
             <nav id="produk-lain" aria-labelledby="produk-lain-title" className="w-full max-w-[510px]">
               <h2 id="produk-lain-title" className="mb-2 text-sm font-bold text-ink">{copy.productsLabel}</h2>

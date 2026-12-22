@@ -15,6 +15,12 @@ const id = {
     secondary: 'Coba demo kasir',
     trialNote: 'Gratis sejak transaksi pertama. Setelah 14 hari, pilih paket.',
     pricing: 'Lihat harga',
+    devicesLabel: 'Download aplikasi',
+    devices: [
+      { key: 'play', label: 'Android' },
+      { key: 'ios', label: 'iPhone/iPad' },
+      { key: 'windows', label: 'Windows' },
+    ],
     productsLabel: 'Produk lain dari Loka Kasir',
     benefits: [
       { icon: 'offline', title: 'Jualan saat offline', desc: 'Transaksi tunai tetap tersimpan. Data tersinkron saat internet kembali.' },
@@ -40,22 +46,60 @@ const id = {
       diff: { label: 'Kurang', value: 'Rp20.000' },
       note: 'Contoh dengan data toko demo',
     },
+    gap: '20?',
     moreTitle: 'Pertanyaan lain yang bisa Anda cek sendiri',
     questions: [
-      { q: 'Ramai terus, tapi untungnya berapa?', a: 'Isi modal atau resep tiap produk. Laporan menampilkan laba per produk, jadi kelihatan menu mana yang untungnya tipis.' },
-      { q: 'Siapa saja yang masih punya bon?', a: 'Buku Bon merekap utang per pelanggan, lengkap dengan batas bon dan pengingat lewat WhatsApp.' },
-      { q: 'Kasir mana yang paling sering batal nota?', a: 'Radar Kebocoran membandingkan batal nota, refund, diskon manual, dan selisih kas antar kasir.' },
-      { q: 'Cabang sebelah laku berapa hari ini?', a: 'Buka Web Admin dari browser. Penjualan tiap outlet bisa dipantau dari sana.' },
+      { q: 'Ramai terus, tapi untungnya berapa?', a: 'Isi modal atau resep tiap produk. Laporan menampilkan laba per produk, jadi kelihatan menu mana yang untungnya tipis.', visual: 'profit' },
+      { q: 'Siapa saja yang masih punya bon?', a: 'Buku Bon merekap utang per pelanggan, lengkap dengan batas bon dan pengingat lewat WhatsApp.', visual: 'debts' },
+      { q: 'Kasir mana yang paling sering batal nota?', a: 'Radar Kebocoran membandingkan batal nota, refund, diskon manual, dan selisih kas antar kasir.', visual: 'radar' },
+      { q: 'Cabang sebelah laku berapa hari ini?', a: 'Buka Web Admin dari browser. Penjualan tiap outlet bisa dipantau dari sana.', visual: 'branch' },
     ],
     link: 'Lihat semua fitur kasir',
+    // Angka contoh; istilahnya sama dengan di aplikasi (Laba kotor, Sisa bon, Radar Kebocoran).
+    answers: {
+      note: 'Angka di atas adalah contoh.',
+      profit: {
+        margin: 'Margin',
+        thin: 'tipis',
+        items: [
+          { name: 'Kopi susu', profit: 'Rp10.800', margin: 60, thin: false },
+          { name: 'Nasi goreng', profit: 'Rp11.500', margin: 46, thin: false },
+          { name: 'Mie ayam', profit: 'Rp3.000', margin: 15, thin: true },
+        ],
+      },
+      debts: {
+        label: 'Sisa bon',
+        total: 'Rp297.000',
+        remind: 'Ingatkan via WhatsApp',
+        items: [
+          { name: 'Bu Yanti', bills: '3 nota', amount: 'Rp185.000' },
+          { name: 'Pak Rudi', bills: '1 nota', amount: 'Rp72.000' },
+          { name: 'Mbak Sari', bills: '1 nota', amount: 'Rp40.000' },
+        ],
+      },
+      radar: {
+        unit: 'batal',
+        finding: 'Dimas sering membatalkan nota. Cek notanya, lalu tanyakan baik-baik.',
+        items: [
+          { name: 'Rina', voids: 2, high: false },
+          { name: 'Dimas', voids: 9, high: true },
+          { name: 'Ayu', voids: 1, high: false },
+        ],
+      },
+      branch: { outlet: 'Cabang Pasar Baru', label: 'Penjualan hari ini', total: 'Rp3.158.000', count: '57 transaksi', hours: [30, 48, 62, 78, 100, 84, 58, 66, 74, 40] },
+    },
   },
   sehari: {
     title: 'Satu hari di toko yang pakai Loka',
+    video: { play: 'Putar', pause: 'Jeda' },
+    // Layar asli toko demo "Kedai Senja" tanpa status bar; jamnya digambar di halaman.
+    // `mark` = bagian yang ditandai (persen dari gambar). `shift` = di ponsel gambarnya
+    // digeser melewati judul layar supaya bagian yang ditandai tidak terpotong.
     steps: [
-      { time: '07.00', title: 'Buka kasir, catat modal awal', desc: 'Kasir masuk dengan PIN 4 angka, memilih shift, lalu mengisi uang modal di laci. Transaksi berikutnya tercatat ke shift itu.', image: '/images/site/app-bukakasir.webp', alt: 'Layar Persiapan Kasir dengan pilihan cabang, kasir, shift, dan modal awal' },
-      { time: '12.00', title: 'Pesanan makan siang masuk ke dapur', desc: 'Pesanan dari meja muncul di layar dapur. Kasir dan pelayan melihat mana yang menunggu, dimasak, dan siap diantar.', image: '/images/site/app-dapur.webp', alt: 'Layar Pesanan Berjalan dengan status siap diantar, dimasak, dan menunggu dapur' },
-      { time: '15.00', title: 'Cek stok sebelum pembeli yang bertanya', desc: 'Stok berkurang setiap ada penjualan, dengan peringatan saat mulai menipis. Produk yang habis langsung kelihatan di daftar.', image: '/images/site/app-produk.webp', alt: 'Daftar produk dengan stok, harga, dan satu produk berstatus habis' },
-      { time: '21.00', title: 'Pemilik melihat jam ramai dari rumah', desc: 'Rekap 30 hari menunjukkan jam paling ramai dan paling sepi untuk mengatur jadwal karyawan. Tiap Senin pukul 08.00 WIB, Rapor Toko datang membawa nilai dan saran.', image: '/images/site/app-jamramai.webp', alt: 'Layar Jam Ramai dengan jumlah pesanan per jam, paling ramai pukul 19.00' },
+      { time: '07.00', title: 'Buka kasir, catat modal awal', desc: 'Kasir masuk dengan PIN 4 angka, memilih shift, lalu mengisi uang modal di laci. Transaksi berikutnya tercatat ke shift itu.', image: '/images/site/sehari/buka-kasir.webp', alt: 'Beranda aplikasi dengan status Kasir Sedang Buka dan modal awal Rp500.000', video: undefined, shift: false, mark: { x: 5.6, y: 23.5, w: 44.6, h: 3.6 } },
+      { time: '12.00', title: 'Pesanan makan siang masuk ke dapur', desc: 'Pesanan dari meja muncul di layar dapur. Kasir dan pelayan melihat mana yang menunggu, dimasak, dan siap diantar.', image: '/images/site/sehari/dapur.webp', alt: 'Layar Pesanan Dapur dengan pesanan yang masuk, dimasak, dan siap saji', video: '/videos/dapur.mp4', shift: false, mark: undefined },
+      { time: '15.00', title: 'Cek stok sebelum pembeli yang bertanya', desc: 'Stok berkurang setiap ada penjualan, dengan peringatan saat mulai menipis. Sisa donat tinggal tiga, kelihatan langsung di daftar.', image: '/images/site/sehari/stok.webp', alt: 'Daftar menu dengan harga dan stok, Donat Gula tersisa 3', video: undefined, shift: true, mark: { x: 2.8, y: 61.7, w: 94.4, h: 9.0 } },
+      { time: '21.00', title: 'Pemilik melihat jam ramai dari rumah', desc: 'Rekap 30 hari menunjukkan jam paling ramai dan paling sepi untuk mengatur jadwal karyawan. Tiap Senin pukul 08.00 WIB, Rapor Toko datang membawa nilai dan saran.', image: '/images/site/sehari/jam-ramai.webp', alt: 'Layar Jam Ramai dengan jumlah pesanan per jam, paling ramai pukul 13.00', video: undefined, shift: false, mark: { x: 5.1, y: 39.7, w: 89.8, h: 3.3 } },
     ],
   },
   mulai: {
@@ -74,6 +118,19 @@ const id = {
     ],
     help: 'Minta dibantu lewat WhatsApp',
     helpMessage: 'Halo tim Loka, saya mau dibantu setup Loka Kasir untuk toko saya.',
+  },
+  pasang: {
+    title: 'Pasang di perangkat yang sudah ada di toko',
+    desc: 'Satu akun untuk semuanya. Kasir di tablet, pelayan di HP, dan pemilik di laptop melihat data yang sama.',
+    imageAlt: 'Loka Kasir di terminal kasir, mesin kasir genggam, dan tablet, dengan printer struk di sampingnya',
+    devices: {
+      play: 'HP dan tablet Android 8 ke atas',
+      ios: 'iPhone dan iPad, iOS 15 ke atas',
+      windows: 'PC dan laptop Windows 10 (1809) atau 11',
+      apk: 'Mesin POS atau Android tanpa Play Store',
+    },
+    owner: 'Pemilik bisa memantau dari browser, tanpa memasang apa pun.',
+    ownerLink: 'Lihat Web Admin',
   },
   faq: {
     title: 'Yang sering ditanyakan sebelum mulai',

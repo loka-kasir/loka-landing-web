@@ -34,12 +34,15 @@ export default function ClosingSlip({ slip }: { slip: Slip }) {
       const expected = one('expected');
       const counted = one('counted');
       const diff = one('diff');
+      // Lembar yang hilang di laci muncul bersamaan dengan selisihnya.
+      const gap = el.closest('[data-kas="panel"]')?.querySelector<HTMLElement>('[data-kas="gap"]');
       const write = (node: HTMLElement, text: string) => () => { node.textContent = text; };
 
       const ctx = gsap.context(() => {
         const tl = gsap.timeline({ paused: true, defaults: { duration: 0.32, ease: 'power3.out' } });
         gsap.set(rows, { autoAlpha: 0, x: -14 });
         gsap.set(diff, { autoAlpha: 0, y: 14 });
+        if (gap) gsap.set(gap, { autoAlpha: 0, y: 24 });
         expected.textContent = rupiah(0);
         counted.textContent = 'Rp';
 
@@ -56,6 +59,7 @@ export default function ClosingSlip({ slip }: { slip: Slip }) {
         [...digits].forEach((_, i) => tl.call(write(counted, rupiah(Number(digits.slice(0, i + 1)))), undefined, i ? '+=0.11' : '+=0.45'));
 
         tl.to(diff, { autoAlpha: 1, y: 0, duration: 0.45 }, '+=0.55');
+        if (gap) tl.to(gap, { autoAlpha: 1, y: 0, duration: 0.45 }, '<0.1');
 
         const io = new IntersectionObserver(([e]) => {
           if (!e.isIntersecting) return;
@@ -77,7 +81,7 @@ export default function ClosingSlip({ slip }: { slip: Slip }) {
   }, [slip]);
 
   return (
-    <figure ref={root} className="flex w-full max-w-[400px] flex-col gap-3">
+    <figure ref={root} className="text-ink flex w-full max-w-[400px] flex-col gap-3">
       <div className="drop-shadow-[0_16px_24px_rgba(16,24,40,0.12)]">
         <div className="receipt-edge flex flex-col gap-4 bg-white px-6 pt-6 pb-9">
           <div>
@@ -94,7 +98,7 @@ export default function ClosingSlip({ slip }: { slip: Slip }) {
           </dl>
         </div>
       </div>
-      <figcaption className="text-center text-[13px] text-body">{slip.note}</figcaption>
+      <figcaption className="text-center text-[13px] text-[#e3ecff]">{slip.note}</figcaption>
     </figure>
   );
 }

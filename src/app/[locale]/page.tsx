@@ -16,6 +16,7 @@ import { CtaBand, FaqList, Testimonials } from '@/components/site/sections';
 import Hero from '@/components/site/home/Hero';
 import KasSelisih from '@/components/site/home/KasSelisih';
 import MulaiPakai from '@/components/site/home/MulaiPakai';
+import PasangAplikasi from '@/components/site/home/PasangAplikasi';
 import SehariDiToko from '@/components/site/home/SehariDiToko';
 import ProBusinesses from '@/components/site/home/ProBusinesses';
 
@@ -90,8 +91,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <Testimonials />
       <MulaiPakai locale={locale} copy={c.mulai} />
+      <PasangAplikasi locale={locale} copy={c.pasang} />
 
-      <section id="tanya-jawab" className="bg-soft py-12 md:py-20">
+      <section id="tanya-jawab" className="pt-12 md:pt-20">
         <Container className="grid gap-6 lg:grid-cols-[380px_1fr] lg:gap-16">
           <div className="flex flex-col items-start gap-4">
             <SectionHeading title={c.faq.title} />
