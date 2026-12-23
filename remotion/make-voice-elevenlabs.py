@@ -34,6 +34,8 @@ CONCEPTS = {
     'tanyaloka': ('narasi-tanya-loka-ai.json', 'TanyaLokaAI'),
     'storepromo': ('narasi-store-promo.json', 'StorePromo'),
     'storepromo_en': ('narasi-store-promo-en.json', 'StorePromoEN'),
+    # Tujuh Reels pembaruan 1.71 (23-29 Des 2026).
+    **{f'171_{k}': (f'narasi-171/{k}.json', f'Update171/{k}') for k in ('booking', 'laci', 'struk', 'stok', 'laporan', 'kasbon', 'rekap', 'tanya')},
 }
 NARASI, VO_NAME = CONCEPTS[os.environ.get('CONCEPT', 'uanglaci')]
 OUT = os.path.join(HERE, 'public/audio/vo', VO_NAME)

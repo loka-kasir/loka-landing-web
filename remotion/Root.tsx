@@ -8,6 +8,7 @@ import IklanSatuKasir, { satuKasirCalculateMetadata, satuKasirMeta, type SatuKas
 import IklanUangLaci, { iklanCalculateMetadata, iklanMeta, type IklanProps } from './IklanUangLaci';
 import TanyaLokaAI, { tanyaLokaCalculateMetadata, type TanyaLokaProps } from './TanyaLokaAI';
 import { StoreCompositions } from './store/StoreCompositions';
+import Update171, { U171_IDS, u171Metadata, type U171Props } from './Update171';
 import WhatsNewReel, { WHATS_NEW_FEATURES, whatsNewMeta, type WhatsNewProps } from './WhatsNewReel';
 import { FEATURE_VIDEOS, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from '../src/components/site/videos/registry';
 
@@ -30,6 +31,10 @@ export const RemotionRoot = () => (
     ))}
     {/* Reels: live chat Tanya Loka AI (percakapan asli akun demo). */}
     <Composition id="TanyaLokaAI" component={TanyaLokaAI} defaultProps={{ vo: null } as TanyaLokaProps} fps={VIDEO_FPS} width={1080} height={1920} durationInFrames={1260} calculateMetadata={tanyaLokaCalculateMetadata} />
+    {/* Reels pembaruan 1.71.0–1.71.3 (23–29 Des 2026). */}
+    {U171_IDS.map(id => (
+      <Composition key={id} id={`Update171-${id}`} component={Update171} defaultProps={{ id, vo: null } as U171Props} fps={VIDEO_FPS} width={1080} height={1920} durationInFrames={750} calculateMetadata={u171Metadata} />
+    ))}
     {/* Update 1.40–1.46: rangkuman Reels 9:16, Threads/feed 4:5, dan satu Reels per fitur baru. */}
     {([
       { id: 'Update146-Reel', props: { format: 'reel' } },
