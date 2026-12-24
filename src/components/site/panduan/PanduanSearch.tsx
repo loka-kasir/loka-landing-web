@@ -28,7 +28,7 @@ export default function PanduanSearch({ items, placeholder, label, empty }: { it
         onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}
         placeholder={placeholder}
         aria-label={label}
-        aria-controls={listId}
+        aria-controls={show ? listId : undefined}
         className="w-full rounded-[10px] border border-line bg-white py-3 pr-4 pl-11 text-[15px] text-ink placeholder:text-mute focus:border-brand focus:outline-none"
       />
       {show && (

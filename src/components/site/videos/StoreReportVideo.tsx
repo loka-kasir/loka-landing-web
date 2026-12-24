@@ -26,7 +26,7 @@ const SCORE = 78;
 const TONES = {
   Tambah: { bg: C.okSoft, fg: C.ok },
   Peluang: { bg: C.tint, fg: C.brand },
-  Benahi: { bg: '#fff4d6', fg: '#a16207' },
+  Benahi: { bg: '#fff4d6', fg: '#8f5606' },
   Kurangi: { bg: '#fde8e8', fg: C.danger },
 } as const;
 
@@ -84,7 +84,7 @@ function GradeScreen() {
                 <div key={p.n}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, fontWeight: 700, color: C.body }}>
                     <span>{p.n}</span>
-                    <span style={{ color: weak ? '#a16207' : C.ink, fontVariantNumeric: 'tabular-nums' }}>{Math.round(p.v * g)}</span>
+                    <span style={{ color: weak ? '#8f5606' : C.ink, fontVariantNumeric: 'tabular-nums' }}>{Math.round(p.v * g)}</span>
                   </div>
                   <div style={{ height: 9, borderRadius: 9, background: C.soft, marginTop: 5 }}>
                     <div style={{ height: '100%', width: `${p.v * g}%`, borderRadius: 9, background: weak ? C.accent : C.brand }} />
@@ -162,7 +162,7 @@ function GuardScreen() {
           <div style={{ fontSize: 13, fontWeight: 700, color: C.body, marginTop: 8 }}>PPh Final 0,5% · Oktober</div>
           <div style={{ fontSize: 34, fontWeight: 900, color: C.ink, marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>Rp{Math.round(tax).toLocaleString('id-ID')}</div>
           <div style={{ fontSize: 12.5, fontWeight: 600, color: C.mute, marginTop: 2 }}>dari omzet Rp19,2 jt</div>
-          <div style={{ marginTop: 14, display: 'flex', alignItems: 'center', gap: 8, padding: '9px 11px', borderRadius: 11, background: '#fff4d6', color: '#a16207', fontSize: 13, fontWeight: 800 }}>🔔 Setor paling lambat 16 Nov</div>
+          <div style={{ marginTop: 14, display: 'flex', alignItems: 'center', gap: 8, padding: '9px 11px', borderRadius: 11, background: '#fff4d6', color: '#8f5606', fontSize: 13, fontWeight: 800 }}>🔔 Setor paling lambat 16 Nov</div>
           <div style={{ marginTop: 8, fontSize: 11.5, fontWeight: 600, color: C.mute }}>Pengingat tiap tanggal 10</div>
         </div>
       </div>

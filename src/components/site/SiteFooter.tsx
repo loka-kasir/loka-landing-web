@@ -40,7 +40,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
             </p>
             <div className="flex gap-2.5">
               {social.map(s => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3a3c44] text-white transition-colors hover:border-brand hover:bg-brand">
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="inline-flex size-11 items-center justify-center rounded-full border border-[#3a3c44] text-white transition-colors hover:border-brand hover:bg-brand">
                   {s.icon}
                 </a>
               ))}

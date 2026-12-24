@@ -38,7 +38,7 @@ export function DownloadCards({ locale, bordered }: { locale: Locale; bordered?:
         <div key={d.key} className={clsx('flex flex-col gap-5 rounded-2xl bg-white p-6 shadow-[0_24px_48px_-28px_rgba(8,30,90,0.45)] md:rounded-[20px] md:p-8', bordered && 'border border-line')}>
           <IconTile size="lg">{downloadIcon(d.key)}</IconTile>
           <div className="flex flex-col gap-2">
-            <h3 className="text-[22px] font-bold">{d.title}</h3>
+            <h2 className="text-[22px] font-bold">{d.title}</h2>
             <p className="text-[15px] leading-relaxed text-body">{d.desc}</p>
           </div>
           <ul className="flex flex-col gap-2.5 text-sm">

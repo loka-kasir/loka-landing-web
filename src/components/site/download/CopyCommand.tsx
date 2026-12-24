@@ -19,7 +19,7 @@ export default function CopyCommand({ command, copyLabel = 'Salin', copiedLabel 
 
   return (
     <div className="flex items-center gap-3 rounded-xl bg-night py-2.5 pr-2.5 pl-4">
-      <code className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] whitespace-nowrap text-[#e6e8ee] md:text-sm">{command}</code>
+      <code tabIndex={0} className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] whitespace-nowrap text-[#e6e8ee] md:text-sm">{command}</code>
       <button
         type="button"
         onClick={copy}

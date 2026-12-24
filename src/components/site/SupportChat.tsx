@@ -215,7 +215,7 @@ export default function SupportChat({ locale, links, embedded = false }: { local
   );
 
   return (
-    <div className={embedded ? 'h-dvh w-full' : clsx('fixed right-5 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] flex items-center gap-3 md:right-8 md:bottom-[calc(2rem+env(safe-area-inset-bottom))]', open ? 'z-50' : 'z-30')}>
+    <div role={embedded ? undefined : 'complementary'} aria-label={embedded ? undefined : copy.title} className={embedded ? 'h-dvh w-full' : clsx('fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] flex items-center gap-2 md:right-8 md:gap-3 md:bottom-[calc(2rem+env(safe-area-inset-bottom))]', open ? 'z-50' : 'z-30')}>
       {!embedded && <button
         ref={launcher}
         type="button"
@@ -223,10 +223,11 @@ export default function SupportChat({ locale, links, embedded = false }: { local
         aria-haspopup="dialog"
         aria-controls={open ? panelId : undefined}
         onClick={() => open ? closeChat() : setOpen(true)}
-        className="inline-flex h-14 items-center gap-2 rounded-full bg-brand px-4 text-sm font-bold text-white shadow-[0_8px_24px_rgba(13,93,243,0.26)] transition-colors hover:bg-brand-dark"
+        className="inline-flex size-12 items-center justify-center gap-2 rounded-full bg-brand text-sm font-bold text-white shadow-[0_8px_24px_rgba(13,93,243,0.26)] transition-colors hover:bg-brand-dark md:h-14 md:w-auto md:px-4"
       >
         <MessageCircle size={21} aria-hidden />
-        {copy.title}
+        {/* Di HP cukup ikon: tombol berlabel menutupi isi halaman di belakangnya. */}
+        <span className="max-md:sr-only">{copy.title}</span>
       </button>}
       {open && (
         <section

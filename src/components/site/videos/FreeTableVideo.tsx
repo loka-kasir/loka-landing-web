@@ -96,7 +96,7 @@ function Floor() {
                   <div style={{ fontSize: 12, fontWeight: 800, color: C.brand, fontVariantNumeric: 'tabular-nums' }}>⏳ sisa {clock(left)}</div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <div style={{ fontSize: 10.5, fontWeight: 800, color: '#a16207' }}>Bayar dulu · 2 jam</div>
+                    <div style={{ fontSize: 10.5, fontWeight: 800, color: '#8f5606' }}>Bayar dulu · 2 jam</div>
                     <div style={{ padding: '5px 0', borderRadius: 8, background: C.brand, color: '#fff', fontSize: 11, fontWeight: 900, textAlign: 'center', transform: `scale(${press(T.payFirst)})` }}>Lunas {rupiah(s.price)}</div>
                   </div>
                 )

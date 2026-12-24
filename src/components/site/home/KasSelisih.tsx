@@ -12,11 +12,11 @@ type Answers = Copy['answers'];
 /** Laci uang yang terbuka. Satu lembar yang hilang sama dengan selisih di slip. */
 function CashDrawer({ gap }: { gap: string }) {
   const notes = [
-    { label: '100', height: 'h-[104px] sm:h-[132px]', color: 'bg-[#e0707a]' },
-    { label: '50', height: 'h-[88px] sm:h-[112px]', color: 'bg-[#6fa3f5]' },
+    { label: '100', height: 'h-[104px] sm:h-[132px]', color: 'bg-[#f0a3aa]' },
+    { label: '50', height: 'h-[88px] sm:h-[112px]', color: 'bg-[#9cc0fa]' },
     null,
-    { label: '10', height: 'h-[96px] sm:h-[122px]', color: 'bg-[#a98be0]' },
-    { label: '5', height: 'h-[80px] sm:h-[102px]', color: 'bg-[#d8a866]' },
+    { label: '10', height: 'h-[96px] sm:h-[122px]', color: 'bg-[#c9b5ef]' },
+    { label: '5', height: 'h-[80px] sm:h-[102px]', color: 'bg-[#e6c08a]' },
   ];
   return (
     <div aria-hidden className="relative">
@@ -24,7 +24,7 @@ function CashDrawer({ gap }: { gap: string }) {
         {notes.map(n => n ? (
           <span key={n.label} className={clsx('relative flex-1 rounded-t-md', n.height, n.color)}>
             <span className="absolute inset-x-0 -top-1.5 h-3 rounded-t-md bg-inherit brightness-90" />
-            <span className="absolute inset-x-1 top-3 rounded-sm border border-white/50 py-1 text-center text-sm font-bold text-white sm:inset-x-1.5 sm:text-lg">{n.label}</span>
+            <span className="absolute inset-x-1 top-3 rounded-sm border border-[#06296f]/40 py-1 text-center text-sm font-bold text-[#06296f] sm:inset-x-1.5 sm:text-lg">{n.label}</span>
           </span>
         ) : (
           <span key="gap" data-kas="gap" className="relative h-[100px] flex-[1.25] rounded-t-md border-2 border-b-0 border-dashed border-accent bg-accent/10 pt-3 text-center text-sm font-bold text-accent sm:h-[126px] sm:text-lg">{gap}</span>
