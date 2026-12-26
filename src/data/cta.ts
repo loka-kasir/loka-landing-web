@@ -4,22 +4,22 @@ const ctaByLocale: Record<Locale, { heading: string; subheading: string }> = {
   id: {
     heading: "Gratis 14 Hari Pertama — Tanpa Risiko",
     subheading:
-      "Daftar gratis langsung dari browser ini, atau dari aplikasinya — akunnya sama. Pakai semua fitur Pro selama 14 hari, dihitung sejak transaksi pertama. Setelah itu pilih paket langganan, mulai Rp 59.000/bulan, untuk terus berjualan. Data Anda tetap aman dan bisa dilihat kapan saja.",
+      "Daftar gratis langsung dari browser ini, atau dari aplikasinya — akunnya sama. Pakai semua fitur Pro selama 14 hari, dihitung sejak transaksi pertama. Setelah itu pilih paket langganan, mulai Rp 59.000/bulan, untuk terus berjualan. Data Anda tetap aman dan bisa diunduh.",
   },
   en: {
     heading: "Your First 14 Days Are Free",
     subheading:
-      "Create your account right here in the browser, or from inside the app — it's the same account either way. Every Pro feature is open for the first 14 days. After that, pick a subscription to keep selling. Your data stays safe and you can still view it anytime.",
+      "Create your account right here in the browser, or from inside the app — it's the same account either way. Every Pro feature is open for the first 14 days. After that, pick a subscription to keep selling. Your data stays safe and can be downloaded.",
   },
   ms: {
     heading: "14 Hari Pertama Percuma",
     subheading:
-      "Daftar terus dari pelayar ini, atau dari dalam aplikasi — akaunnya sama. Semua ciri Pro terbuka untuk 14 hari pertama. Selepas itu, pilih pelan langganan untuk terus berniaga. Data anda kekal selamat dan boleh dilihat bila-bila masa.",
+      "Daftar terus dari pelayar ini, atau dari dalam aplikasi — akaunnya sama. Semua ciri Pro terbuka untuk 14 hari pertama. Selepas itu, pilih pelan langganan untuk terus berniaga. Data anda kekal selamat dan boleh dimuat turun.",
   },
   ja: {
     heading: "最初の14日間は無料です",
     subheading:
-      "このブラウザからでも、アプリからでも登録できます（アカウントは同じです）。14日間はすべてのPro機能をお使いいただけます。その後も販売を続けるには、ご希望の有料プランをお選びください。データは安全に保管され、いつでも閲覧できます。",
+      "このブラウザからでも、アプリからでも登録できます（アカウントは同じです）。14日間はすべてのPro機能をお使いいただけます。その後も販売を続けるには、ご希望の有料プランをお選びください。データは安全に保管され、ダウンロードできます。",
   },
 };
 

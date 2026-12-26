@@ -54,7 +54,7 @@ One detail worth knowing: the 14 days are counted from your first sale, not from
 
 There's no free plan. When the trial ends, pick a Pro subscription — monthly or yearly — to keep selling. Pro covers every POS feature, multiple outlets, analytics, attendance, suppliers, purchase orders, food cost, price suggestions, profitability, and loyalty. The first outlet is included. Accounting (balance sheet, profit & loss, journal, ledger) is an optional add-on on top of Pro.
 
-If you haven't subscribed by then, your account switches to view-only: products, customers, sales history, and reports stay safe and you can still look at them anytime. New sales and changes open up again as soon as you subscribe.`,
+If you haven't subscribed by then, your account closes until you do. Products, customers, sales history, and reports stay saved, and you can download them. Everything opens again as soon as you subscribe. The exact end date and time are shown in the Subscription menu.`,
   },
   {
     category: "Getting Started",

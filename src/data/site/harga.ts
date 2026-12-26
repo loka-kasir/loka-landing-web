@@ -75,7 +75,7 @@ const harga = {
         'Multi-outlet hingga 5 cabang',
         'Dihitung dari transaksi pertama, bukan saat daftar',
         'Setelah itu pilih Pro bulanan atau tahunan untuk terus berjualan',
-        'Data tetap aman dan bisa dilihat kapan saja, walau belum berlangganan',
+        'Data tetap aman dan bisa diunduh, walau belum berlangganan',
       ],
     },
     costs: {

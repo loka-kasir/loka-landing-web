@@ -48,7 +48,7 @@ Loka Kasir tidak punya paket gratis. Setelah masa trial habis, pilih paket langg
 • Pro — Rp 59.000/bulan atau Rp 590.000/tahun — semua fitur kasir, Analitik, Absensi, Supplier, PO, HPP, Smart Pricing, Profitabilitas, dan Loyalty. Outlet pertama termasuk.
 • Add-on Akuntansi — Rp 29.000/bulan atau Rp 290.000/tahun, opsional di atas Pro: Neraca, Laba Rugi, Jurnal, dan Buku Besar otomatis dari transaksi. Biaya ini sudah mencakup server cloud, penyimpanan dan backup data, sinkronisasi, keamanan, pemeliharaan, serta pembaruan fitur.
 
-Kalau belum berlangganan saat trial habis, akun masuk mode lihat saja: produk, pelanggan, riwayat transaksi, dan laporan tetap aman dan bisa dilihat kapan saja. Transaksi baru dan perubahan data bisa dilakukan lagi begitu langganan aktif.`,
+Kalau belum berlangganan saat trial habis, akun ditutup sampai kamu berlangganan. Produk, pelanggan, riwayat transaksi, dan laporan tetap tersimpan dan bisa kamu unduh. Begitu langganan aktif, semuanya langsung terbuka lagi. Tanggal dan jam berakhirnya tertulis di menu Langganan.`,
   },
   {
     category: "Memulai",

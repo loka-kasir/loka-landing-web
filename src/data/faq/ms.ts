@@ -49,7 +49,7 @@ Satu perkara yang baik diketahui: 14 hari itu dikira dari jualan pertama anda, b
 
 Tiada pelan percuma. Apabila tempoh percubaan tamat, pilih langganan Pro — bulanan atau tahunan — untuk terus berniaga. Pro merangkumi semua ciri POS, berbilang cawangan, analitik, kehadiran, pembekal, pesanan belian, kos makanan, cadangan harga, keuntungan produk, dan kesetiaan pelanggan. Cawangan pertama disertakan.
 
-Jika anda belum melanggan pada masa itu, akaun beralih ke mod lihat sahaja: produk, pelanggan, sejarah jualan, dan laporan kekal selamat dan boleh dilihat bila-bila masa. Jualan baharu dan perubahan data boleh dibuat semula sebaik sahaja anda melanggan.`,
+Jika anda belum melanggan pada masa itu, akaun ditutup sehingga anda melanggan. Produk, pelanggan, sejarah jualan, dan laporan kekal tersimpan dan boleh dimuat turun. Semuanya dibuka semula sebaik sahaja anda melanggan. Tarikh dan masa tamat tertera di menu Langganan.`,
   },
   {
     category: "Bermula",

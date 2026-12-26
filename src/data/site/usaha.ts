@@ -158,7 +158,7 @@ const id: Record<BusinessSlug, BusinessPage> = {
       { icon: 'chart', title: 'Laporan harian', desc: 'Lihat penjualan hari ini langsung di beranda.' },
     ],
     planTitle: 'Coba gratis 14 hari, lalu Rp59.000/bulan',
-    planNote: 'Semua fitur Pro terbuka selama 14 hari sejak transaksi pertama. Setelah itu pilih paket langganan untuk terus berjualan — data tetap aman dan bisa dilihat kapan saja.',
+    planNote: 'Semua fitur Pro terbuka selama 14 hari sejak transaksi pertama. Setelah itu pilih paket langganan untuk terus berjualan — data tetap aman dan bisa diunduh.',
     faq: [
       'Apakah ada masa percobaan gratis?',
       'Bagaimana jika koneksi internet terputus saat transaksi?',
